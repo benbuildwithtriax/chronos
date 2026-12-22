@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { MotionProvider } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { Splash } from "@/components/splash";
+import { splashBootScript } from "@/lib/splash-boot";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -63,8 +65,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${display.variable} ${body.variable} antialiased`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${display.variable} ${body.variable} antialiased`}>
+      <head>
+        {/* Decides before first paint whether the opening sequence shows (homepage, once a session). */}
+        <script dangerouslySetInnerHTML={{ __html: splashBootScript }} />
+      </head>
       <body className="grain flex min-h-dvh flex-col">
+        <Splash />
         <noscript>
           {/* Without JavaScript, scroll-reveal content must simply be visible. */}
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
@@ -77,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>
           <SiteHeader />
-          <main id="main" className="flex-1">
+          <main id="main" className="flex-1" data-behind-splash>
             {children}
           </main>
           <SiteFooter />

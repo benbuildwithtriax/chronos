@@ -8,7 +8,8 @@ import { JsonLd } from "@/components/json-ld";
 import { Enter, Reveal } from "@/components/motion";
 import { TodayInHistory } from "@/components/on-this-day";
 import { SectionHeading } from "@/components/page-hero";
-import { TimeDial } from "@/components/time-dial";
+import { AfricaThroughTime, AnotherJourney, EverydayLifeTeaser, FeaturedJourney } from "@/components/home-sections";
+import { TimeNavigator } from "@/components/time-navigator";
 import { YearForm } from "@/components/year-form";
 import { compactCalendar } from "@/lib/calendar-compact";
 import {
@@ -70,43 +71,32 @@ export default function HomePage() {
       />
 
       {/* ── The portal ── */}
-      <section className="group relative isolate flex min-h-dvh items-end overflow-hidden">
+      <section id="top" className="group relative isolate flex min-h-dvh items-center overflow-hidden">
         <Backdrop image={hero} priority />
         {!hero && (
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgb(201_165_92/0.14),transparent_60%)]" aria-hidden="true" />
         )}
-        <div className="container-page relative grid w-full gap-12 pb-14 pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-end lg:gap-16 lg:pb-20">
+        <div className="container-page relative w-full pb-16 pt-28 lg:pb-24 lg:pt-32">
           <Enter>
-            <p className="eyebrow">The internet time machine</p>
-            <h1 className="display mt-5 text-balance text-6xl text-parchment sm:text-7xl lg:text-[6.5rem]">
-              Step into <em className="font-normal text-gold-bright">any year</em> of the modern world
-            </h1>
-            <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-parchment/85">
-              An interactive museum of history. Walk through thirteen decades, follow the events that shaped them from
-              Lagos to the Moon, and see the world as it was the year you were born.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link href="/decades" className="btn btn-primary">
-                Explore the decades <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/timeline" className="btn btn-ghost">
-                Open the timeline
-              </Link>
-            </div>
-          </Enter>
-          <Enter delay={0.2}>
-            <TimeDial
+            <TimeNavigator
               min={site.firstYear}
               max={site.lastYear}
               initial={1960}
               headlines={headlines}
-              decades={decades.map((d) => ({
-                slug: d.slug,
-                startYear: d.startYear,
-                title: d.title,
-                accent: decadeTheme(d.slug).accent,
-              }))}
-            />
+              decades={decades.map((d) => {
+                const theme = decadeTheme(d.slug);
+                return { slug: d.slug, startYear: d.startYear, title: d.title, mood: theme.mood, accent: theme.accent };
+              })}
+            >
+              <p className="eyebrow">The internet time machine</p>
+              <h1 className="display mt-4 text-balance text-[2.6rem] leading-[1.02] text-parchment sm:text-6xl xl:text-7xl">
+                Turn the dial. Step into <em className="font-normal text-gold-bright">any year</em> of the modern world.
+              </h1>
+              <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-parchment/85 sm:text-lg">
+                An interactive museum of history. Move the hand through {site.lastYear - site.firstYear + 1} years, from
+                Lagos to the Moon, and open the door on any one of them.
+              </p>
+            </TimeNavigator>
           </Enter>
         </div>
         {hero && (
@@ -115,6 +105,9 @@ export default function HomePage() {
           </p>
         )}
       </section>
+
+      {/* ── Featured journey ── */}
+      <FeaturedJourney slug="nigeria-making-of-a-nation" />
 
       {/* ── Decades ── */}
       <section aria-labelledby="decades-h" className="container-page mt-24 md:mt-32">
@@ -275,6 +268,12 @@ export default function HomePage() {
         </ol>
       </section>
 
+      {/* ── Africa and Nigeria ── */}
+      <AfricaThroughTime />
+
+      {/* ── Everyday life ── */}
+      <EverydayLifeTeaser />
+
       {/* ── Time machine + What if ── */}
       <section className="container-page mt-24 grid gap-6 md:mt-32 lg:grid-cols-2" aria-label="More experiences">
         <Reveal className="plaque p-8 md:p-12">
@@ -360,6 +359,8 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <AnotherJourney years={[1914, 1945, 1960, 1977, 1989, 1999, 2007]} />
     </>
   );
 }

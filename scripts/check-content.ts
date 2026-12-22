@@ -60,5 +60,22 @@ for (let y = site.firstYear; y <= site.lastYear; y++) {
 let days = 0, entries = 0;
 for (const [k, v] of calendar) { days++; entries += v.length; for (const en of v as any[]) { if (en.event && !getEvent(en.event)) bad(`day ${k}: event ${en.event}`); if (en.person && !getPerson(en.person)) bad(`day ${k}: person ${en.person}`); } }
 console.log(`events ${events.length}, people ${people.length}, decades ${decades.length}, tech ${techCategories.reduce((n,c)=>n+c.items.length,0)}, what-if ${whatIfScenarios.length}, eras ${eras.length}, calendar days ${days} / entries ${entries}`);
+// Journeys, African histories and everyday-life features
+import { civilizations, journeys, lifeFeatures, resolveStep } from "../src/lib/content";
+import { journeys as rawJourneys } from "../src/content/journeys";
+for (const j of rawJourneys) {
+  if (j.steps.length < 4) bad(`journey ${j.slug}: fewer than four steps`);
+  for (const st of j.steps) { if (!resolveStep(st)) bad(`journey ${j.slug}: ${st.kind} ${st.ref} does not resolve`); if (!st.link.trim()) bad(`journey ${j.slug}: ${st.ref} has no stated link`); }
+}
+for (const c of civilizations) {
+  if (!c.references.length) bad(`civilization ${c.slug}: no references`);
+  for (const r of c.relatedEvents) if (!getEvent(r)) bad(`civilization ${c.slug}: event ${r}`);
+}
+for (const f of lifeFeatures) {
+  if (!f.references.length) bad(`life ${f.slug}: no references`);
+  if (!f.sections.some((x) => x.certainty === "established")) bad(`life ${f.slug}: no established section`);
+  for (const r of f.relatedEvents) if (!getEvent(r)) bad(`life ${f.slug}: event ${r}`);
+}
+console.log(`journeys ${journeys.length}, civilizations ${civilizations.length}, everyday-life ${lifeFeatures.length}`);
 console.log(problems.length ? problems.join("\n") : "No integrity problems.");
 process.exit(problems.length ? 1 : 0);

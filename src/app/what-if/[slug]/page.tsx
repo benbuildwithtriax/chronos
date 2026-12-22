@@ -105,6 +105,56 @@ export default async function WhatIfScenarioPage({ params }: PageProps<"/what-if
           <p className="mt-6 text-sm text-fuchsia-100/80">From here on, this page describes events that did not happen.</p>
         </Reveal>
 
+        {/* The fork, drawn: one solid line for the record, one dashed for the branch that never was. */}
+        <Reveal as="section" aria-labelledby="fork-h" data-testid="branch-diagram">
+          <h2 id="fork-h" className="eyebrow">
+            The fork in the road
+          </h2>
+          <div className="mt-6 overflow-x-auto pb-2" tabIndex={0} role="region" aria-label="Diagram of the real and hypothetical timelines">
+            <div className="min-w-[46rem]">
+              <div className="grid grid-cols-[11rem_minmax(0,1fr)]">
+                <div className="relative border-b-2 border-gold pb-4 pr-6">
+                  <p className="text-[0.66rem] uppercase tracking-[0.18em] text-gold">Documented history</p>
+                  <p className="mt-1 font-serif text-xl text-parchment">Up to {s.divergence.date}</p>
+                  <span className="absolute -bottom-[7px] -right-[6px] z-10 h-3 w-3 rotate-45 border-2 border-gold bg-ink-900" aria-hidden="true" />
+                </div>
+                <div className="border-b-2 border-gold pb-4 pl-8">
+                  <p className="text-[0.66rem] uppercase tracking-[0.18em] text-gold">What actually happened</p>
+                  <a href="#real" className="mt-1 inline-block font-serif text-xl text-parchment hover:text-gold-bright">
+                    The real course of events →
+                  </a>
+                </div>
+              </div>
+              <div className="grid grid-cols-[11rem_minmax(0,1fr)]">
+                <div className="flex items-start justify-end pr-1 pt-3 text-[0.66rem] uppercase tracking-[0.18em] text-fuchsia-200">Point of departure</div>
+                <ol className="ml-[-1px] flex border-l-2 border-dashed border-fuchsia-300/60 pt-10" style={{ borderBottomLeftRadius: "1.5rem" }}>
+                  {s.timeline.map((step, i) => {
+                    const p = plausibility[step.plausibility];
+                    return (
+                      <li key={step.title} className="relative flex-1 border-t-2 border-dashed border-fuchsia-300/60 pl-5 pr-3 pt-5">
+                        <span
+                          className="absolute -top-[7px] left-5 h-3 w-3 rounded-full border-2 border-fuchsia-200"
+                          style={{ background: `rgb(245 208 254 / ${p.level / 3})` }}
+                          aria-hidden="true"
+                        />
+                        <p className="text-xs text-fuchsia-100">{step.period}</p>
+                        <p className="mt-1 font-serif text-lg leading-tight text-parchment">{step.title}</p>
+                        <p className="mt-2 text-[0.66rem] uppercase tracking-[0.16em] text-fuchsia-100/80">
+                          {i + 1} · {p.label}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            </div>
+          </div>
+          <p className="mt-4 max-w-[70ch] text-xs leading-relaxed text-dim">
+            The solid line is the record. The dashed line never happened. Paler points are further from the evidence: likely, then plausible, then
+            speculative.
+          </p>
+        </Reveal>
+
         <section aria-labelledby="timeline">
           <Reveal>
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-fuchsia-300/40 pb-5">

@@ -28,14 +28,18 @@ so canonical URLs, the sitemap and Open Graph tags point at it.
 
 | Route | Experience |
 | --- | --- |
-| `/` | The Time Portal: year dial, decades, today in history, featured events |
+| `/` | The Time Portal: the circular Time Navigator (drag, keys, travel through the years), a featured journey, decades, today in history, Africa, everyday life |
 | `/decades`, `/decades/[slug]` | The Decade Explorer, 1900s–2020s |
-| `/timeline`, `/events/[slug]` | World Events Timeline with category filters; one page per event |
+| `/timeline`, `/events/[slug]` | World Events Timeline with theme, region, decade and text filters, year jump and three zoom levels, all kept in the URL; one page per event |
+| `/africa`, `/africa/[slug]` | Africa through time: fourteen kingdoms, empires and histories before 1900 |
+| `/everyday-life`, `/everyday-life/[slug]` | What ordinary days were like, with fact kept apart from the general picture |
+| `/journeys`, `/journeys/[slug]` | Curated pathways through connected events, each step with its stated reason |
 | `/technology`, `/technology/[category]` | Technology museum with side-by-side comparison |
 | `/on-this-day`, `/on-this-day/[day]` | A Day in History (`/on-this-day/july-20`) |
 | `/what-if`, `/what-if/[slug]` | Alternate histories, labelled as speculation |
 | `/time-machine`, `/time-machine/[year]` | Personal Time Machine (shareable, with its own social card) |
-| `/eras`, `/people`, `/search`, `/about`, `/credits` | The long view, biographies, search, method, image credits |
+| `/search` | Search that understands plain questions, years and decades. It retrieves archive records only; it never generates answers |
+| `/eras`, `/people`, `/about`, `/credits` | The long view, biographies, method, image credits |
 
 `sitemap.xml`, `robots.txt`, a web manifest, canonical URLs, Open Graph metadata and JSON-LD
 structured data are generated from the content.
@@ -68,6 +72,22 @@ npx tsx scripts/check-content.ts     # every internal cross-link, spec field and
 
 Requests every reference URL in the content and reports dead links. Some institutions refuse
 automated requests; those are listed separately for checking by hand.
+
+Claims that could not be confirmed against a primary source are listed in
+[`src/content/EDITORIAL_REVIEW.md`](src/content/EDITORIAL_REVIEW.md) for an editor to settle.
+
+### Tests
+
+```bash
+npm run build && npm test             # Playwright, desktop and mobile, against the production build
+```
+
+The suite covers the Time Navigator (drag, touch, keyboard, travel, speed, boundaries, direct entry),
+the opening sequence (first visit, skip, returning visitor, reduced motion, no JavaScript), search,
+the timeline, journeys, and a quality pass over the main routes (one `h1`, no console errors, no
+horizontal overflow, no broken images or links). It uses the installed Microsoft Edge by default;
+set `PW_CHANNEL=chrome` to use Chrome.
+
 
 ## Images
 

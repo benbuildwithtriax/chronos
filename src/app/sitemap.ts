@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { calendar, decades, eras, events, people, techCategories, whatIfScenarios } from "@/lib/content";
+import { calendar, civilizations, decades, eras, events, journeys, lifeFeatures, people, techCategories, whatIfScenarios } from "@/lib/content";
 import { daySlug } from "@/lib/dates";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -20,6 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/on-this-day", 0.8, "daily"),
     page("/what-if", 0.8),
     page("/time-machine", 0.8),
+    page("/africa", 0.9),
+    page("/journeys", 0.8),
+    page("/everyday-life", 0.8),
+    page("/search", 0.5),
     page("/eras", 0.7),
     page("/people", 0.7),
     page("/about", 0.4),
@@ -27,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...decades.map((d) => page(`/decades/${d.slug}`, 0.9)),
     ...events.map((e) => page(`/events/${e.slug}`, 0.8)),
     ...techCategories.map((c) => page(`/technology/${c.slug}`, 0.8)),
+    ...civilizations.map((c) => page(`/africa/${c.slug}`, 0.8)),
+    ...journeys.map((j) => page(`/journeys/${j.slug}`, 0.8)),
+    ...lifeFeatures.map((f) => page(`/everyday-life/${f.slug}`, 0.7)),
     ...people.map((p) => page(`/people/${p.slug}`, 0.7)),
     ...eras.map((e) => page(`/eras/${e.slug}`, 0.7)),
     ...whatIfScenarios.map((s) => page(`/what-if/${s.slug}`, 0.7)),

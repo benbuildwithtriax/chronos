@@ -18,7 +18,7 @@ interface PageHeroProps {
 /** Shared cinematic header for index and detail pages. */
 export function PageHero({ eyebrow, title, lede, trail, image, children, tall }: PageHeroProps) {
   return (
-    <header className={`group relative isolate overflow-hidden ${tall && image ? "min-h-[78vh]" : ""} flex items-end`}>
+    <header data-testid="page-hero" className={`group relative isolate overflow-hidden ${tall && image ? "min-h-[78vh]" : ""} flex items-end`}>
       <Backdrop image={image} priority />
       {!image && (
         <div

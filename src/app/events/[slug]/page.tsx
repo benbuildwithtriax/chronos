@@ -7,6 +7,7 @@ import { EventCard } from "@/components/event-card";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
 import { PageHero } from "@/components/page-hero";
+import { JourneyThread } from "@/components/journey-thread";
 import { References } from "@/components/references";
 import {
   adjacentEvents,
@@ -302,6 +303,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </div>
         </section>
       )}
+
+      <JourneyThread kind="event" id={event.slug} />
 
       <div className="container-page mt-24">
         <References references={event.references} />

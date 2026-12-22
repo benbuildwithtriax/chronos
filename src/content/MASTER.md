@@ -106,3 +106,28 @@ computers, mobile-phones, internet, artificial-intelligence, gaming, transportat
 ## Eras (slug)
 
 ancient-world, classical-age, medieval-world, early-modern-world, age-of-empire-and-industry, twentieth-century, contemporary-era
+
+## Events added in part-4 (slug)
+
+nigerian-first-republic, nigeria-1966-coups, nigerian-oil-boom, nigeria-second-republic,
+living-in-bondage-nollywood, algerian-independence, congo-independence-and-crisis,
+mau-mau-uprising-kenya-independence, mozambique-angola-independence, green-belt-movement-founded,
+abuja-becomes-capital, nigeria-rebased-gdp-2014, african-tech-startups-rise, afrobeats-goes-global
+
+## Africa through time (slug) — `civilizations.ts`, pages at /africa/<slug>
+
+ancient-egypt, kush-and-nubia, aksum, ghana-wagadu, swahili-coast, ife-and-yoruba-city-states,
+great-zimbabwe, benin-kingdom, mali-empire, ethiopian-empire, oyo-empire, songhai-empire,
+transatlantic-slave-trade, sokoto-caliphate
+
+## Everyday life (slug) — `everyday-life.ts`, pages at /everyday-life/<slug>
+
+working-life-1920s-factory-and-farm, market-day-west-africa, school-in-colonial-west-africa,
+listening-to-radio-1950s, television-arrives, lagos-1960, travel-between-nigerian-cities-1975,
+cooking-and-food-1970s, household-1980, communication-before-mobile-phones,
+getting-online-1990s-2000s, first-mobile-phone-nigeria-2000s
+
+## Journeys (slug) — `journeys.ts`, pages at /journeys/<slug>
+
+nigeria-making-of-a-nation, africa-wins-its-freedom, the-connected-world, reaching-for-space,
+the-fight-against-disease, machines-that-think, the-cold-war

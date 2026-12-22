@@ -26,12 +26,15 @@ export const primaryNav = [
   { href: "/decades", label: "Decades", description: "Thirteen decades, 1900s to 2020s" },
   { href: "/timeline", label: "Timeline", description: "World events in order" },
   { href: "/technology", label: "Technology", description: "The evolution of machines" },
+  { href: "/africa", label: "Africa", description: "Five thousand years, on its own terms" },
   { href: "/on-this-day", label: "On This Day", description: "A date in history" },
   { href: "/what-if", label: "What If?", description: "Alternate histories" },
   { href: "/time-machine", label: "Time Machine", description: "The year you were born" },
 ] as const;
 
 export const secondaryNav = [
+  { href: "/journeys", label: "Journeys" },
+  { href: "/everyday-life", label: "Everyday Life" },
   { href: "/eras", label: "Eras" },
   { href: "/people", label: "People" },
   { href: "/search", label: "Search" },

@@ -43,7 +43,7 @@ export function SiteHeader() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header
+    <header data-behind-splash
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
         open
           ? // No backdrop-filter while the menu is open: it would make this header the

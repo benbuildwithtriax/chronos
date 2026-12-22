@@ -1153,7 +1153,7 @@ export const eventsPart3: HistoricalEvent[] = [
       {
         title: "Timeline: WHO’s COVID-19 response",
         publisher: "World Health Organization",
-        url: "https://www.who.int/news/item/29-06-2020-covidtimeline",
+        url: "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/interactive-timeline",
         kind: "institution",
       },
       {

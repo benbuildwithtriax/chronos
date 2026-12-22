@@ -6,6 +6,7 @@
 import { eventsPart1 } from "@/content/events/part-1";
 import { eventsPart2 } from "@/content/events/part-2";
 import { eventsPart3 } from "@/content/events/part-3";
+import { eventsPart4 } from "@/content/events/part-4";
 import { decadesEarly } from "@/content/decades/early";
 import { decadesMid } from "@/content/decades/mid";
 import { decadesLate } from "@/content/decades/late";
@@ -16,14 +17,21 @@ import { techCategories as techData } from "@/content/technology";
 import { eras as erasData } from "@/content/eras";
 import { whatIfScenarios as whatIfData } from "@/content/what-if";
 import { onThisDayEntries } from "@/content/on-this-day";
+import { civilizations as civilizationData } from "@/content/civilizations";
+import { lifeFeatures as lifeData } from "@/content/everyday-life";
+import { journeys as journeyData } from "@/content/journeys";
 import imageIndex from "@/content/images.generated.json";
 import { dateSortKey, decadeSlugOf, formatDate, monthDayKey, parseDate } from "./dates";
 import type {
   ArchiveImage,
+  Civilization,
   Decade,
   Era,
   EventCategory,
   HistoricalEvent,
+  Journey,
+  JourneyStep,
+  LifeFeature,
   OnThisDayKind,
   Person,
   Reference,
@@ -36,7 +44,7 @@ import type {
 
 /* ───────────────────────────── Events ───────────────────────────── */
 
-export const events: HistoricalEvent[] = [...eventsPart1, ...eventsPart2, ...eventsPart3].sort(
+export const events: HistoricalEvent[] = [...eventsPart1, ...eventsPart2, ...eventsPart3, ...eventsPart4].sort(
   (a, b) => dateSortKey(a.date) - dateSortKey(b.date),
 );
 
@@ -297,14 +305,112 @@ export function allImages(): { key: string; image: ArchiveImage }[] {
   return Object.entries(images).map(([key, image]) => ({ key, image }));
 }
 
+/* ───────────────────── Africa gallery and everyday life ───────────────────── */
+
+export const civilizations: Civilization[] = [...civilizationData].sort((a, b) => a.startYear - b.startYear);
+
+export function getCivilization(slug: string): Civilization | undefined {
+  return civilizations.find((c) => c.slug === slug);
+}
+
+export const lifeFeatures: LifeFeature[] = [...lifeData].sort((a, b) => a.year - b.year);
+
+export function getLifeFeature(slug: string): LifeFeature | undefined {
+  return lifeFeatures.find((f) => f.slug === slug);
+}
+
+/* ───────────────────────────── Journeys ───────────────────────────── */
+
+export interface ResolvedStep {
+  step: JourneyStep;
+  title: string;
+  /** Display date or period. */
+  when: string;
+  href: string;
+  summary: string;
+  kindLabel: string;
+  imageKey?: string;
+}
+
+/** Turns a journey step into something a page can render, or undefined if its target is not in the archive. */
+export function resolveStep(step: JourneyStep): ResolvedStep | undefined {
+  if (step.kind === "event") {
+    const e = getEvent(step.ref);
+    return e && { step, title: e.title, when: formatDate(e.date), href: `/events/${e.slug}`, summary: e.summary, kindLabel: "Event", imageKey: `event:${e.slug}` };
+  }
+  if (step.kind === "tech") {
+    const found = allTechItems().find((t) => t.item.id === step.ref);
+    return (
+      found && {
+        step,
+        title: found.item.name,
+        when: String(found.item.year),
+        href: `/technology/${found.category.slug}#${found.item.id}`,
+        summary: found.item.summary,
+        kindLabel: `Technology · ${found.category.name}`,
+        imageKey: `tech:${found.item.id}`,
+      }
+    );
+  }
+  if (step.kind === "civilization") {
+    const c = getCivilization(step.ref);
+    return c && { step, title: c.name, when: c.period, href: `/africa/${c.slug}`, summary: c.summary, kindLabel: "Africa through time", imageKey: `civilization:${c.slug}` };
+  }
+  const f = getLifeFeature(step.ref);
+  return f && { step, title: f.title, when: f.period, href: `/everyday-life/${f.slug}`, summary: f.summary, kindLabel: "Everyday life", imageKey: `life:${f.slug}` };
+}
+
+export const journeys: (Journey & { stops: ResolvedStep[] })[] = journeyData.map((j) => ({
+  ...j,
+  stops: j.steps.map(resolveStep).filter((s): s is ResolvedStep => Boolean(s)),
+}));
+
+export function getJourney(slug: string) {
+  return journeys.find((j) => j.slug === slug);
+}
+
+/** Journeys that pass through an item, with the stops either side of it. */
+export function journeysThrough(kind: JourneyStep["kind"], ref: string) {
+  return journeys.flatMap((journey) => {
+    const index = journey.stops.findIndex((s) => s.step.kind === kind && s.step.ref === ref);
+    if (index < 0) return [];
+    return [{ journey, index, current: journey.stops[index], previous: journey.stops[index - 1], next: journey.stops[index + 1] }];
+  });
+}
+
+/** Events on the timeline that connect to a civilization or everyday-life feature. */
+export function eventsBySlugs(slugs: string[]): HistoricalEvent[] {
+  return slugs.map(getEvent).filter((e): e is HistoricalEvent => Boolean(e));
+}
+
 /* ───────────────────────────── Search ───────────────────────────── */
 
+export type SearchType =
+  | "Event"
+  | "Person"
+  | "Technology"
+  | "Decade"
+  | "Year"
+  | "Africa"
+  | "Everyday life"
+  | "Journey"
+  | "What If?"
+  | "Era";
+
 export interface SearchRecord {
-  type: "Event" | "Decade" | "Person" | "Technology" | "What If?" | "Era";
+  type: SearchType;
   title: string;
   text: string;
   href: string;
   meta: string;
+  /** Extra searchable words that are not displayed: places, themes, names. */
+  keywords: string;
+  /** Year (or first year) this record belongs to, for year and decade filtering. */
+  year?: number;
+  /** For Year records: the Nigeria and Africa lines, used to answer "what was happening in … when …". */
+  nigeria?: string[];
+  africa?: string[];
+  world?: string[];
 }
 
 export function buildSearchIndex(): SearchRecord[] {
@@ -315,13 +421,15 @@ export function buildSearchIndex(): SearchRecord[] {
       text: e.summary,
       href: `/events/${e.slug}`,
       meta: `${formatDate(e.date)} · ${e.location}`,
-    })),
-    ...decades.map((d) => ({
-      type: "Decade" as const,
-      title: `The ${d.slug}: ${d.title}`,
-      text: d.tagline,
-      href: `/decades/${d.slug}`,
-      meta: `${d.startYear}–${d.startYear + 9}`,
+      keywords: [
+        ...e.categories.map((c) => categoryMeta[c].label),
+        regionLabel[e.region],
+        e.nigeria ? "Nigeria Nigerian" : "",
+        isAfrican(e) ? "Africa African" : "",
+        ...(e.people ?? []).map((p) => getPerson(p)?.name ?? ""),
+        decadeSlugOf(eventYear(e)),
+      ].join(" "),
+      year: eventYear(e),
     })),
     ...people.map((p) => ({
       type: "Person" as const,
@@ -329,6 +437,7 @@ export function buildSearchIndex(): SearchRecord[] {
       text: p.summary,
       href: `/people/${p.slug}`,
       meta: `${p.lifespan} · ${p.country}`,
+      keywords: `${p.country} person people leader figure ${eventsForPerson(p.slug).map((e) => e.title).join(" ")}`,
     })),
     ...techCategories.flatMap((c) =>
       c.items.map((i) => ({
@@ -337,14 +446,75 @@ export function buildSearchIndex(): SearchRecord[] {
         text: i.summary,
         href: `/technology/${c.slug}#${i.id}`,
         meta: `${i.year} · ${c.name}`,
+        keywords: `${c.name} technology invention machine evolve evolution ${i.maker} ${i.origin} ${decadeSlugOf(i.year)}`,
+        year: i.year,
       })),
     ),
+    ...techCategories.map((c) => ({
+      type: "Technology" as const,
+      title: `${c.name}: the gallery`,
+      text: c.tagline,
+      href: `/technology/${c.slug}`,
+      meta: `${c.items[0].year}–${c.items[c.items.length - 1].year} · ${c.items.length} exhibits`,
+      keywords: `${c.name} technology evolve evolution history develop development gallery museum`,
+      year: c.items[0].year,
+    })),
+    ...decades.map((d) => ({
+      type: "Decade" as const,
+      title: `The ${d.slug}: ${d.title}`,
+      text: d.tagline,
+      href: `/decades/${d.slug}`,
+      meta: `${d.startYear}–${d.startYear + 9}`,
+      keywords: `${d.themes.join(" ")} decade fashion music everyday life`,
+      year: d.startYear,
+    })),
+    ...availableYears.map((y) => {
+      const e = getYear(y)!;
+      return {
+        type: "Year" as const,
+        title: `The world in ${y}`,
+        text: e.world[0] ?? "",
+        href: `/time-machine/${y}`,
+        meta: `Personal Time Machine · ${decadeSlugOf(y)}`,
+        keywords: `${y} year born birth ${e.world.join(" ")} ${e.nigeria.join(" ")} ${e.africa.join(" ")} ${e.technology.join(" ")} ${e.music.join(" ")}`,
+        year: y,
+        nigeria: e.nigeria,
+        africa: e.africa,
+        world: e.world,
+      };
+    }),
+    ...civilizations.map((c) => ({
+      type: "Africa" as const,
+      title: c.name,
+      text: c.summary,
+      href: `/africa/${c.slug}`,
+      meta: `${c.period} · ${c.region}`,
+      keywords: `Africa African kingdom empire civilisation ${c.region} ${c.modernCountries.join(" ")} ${c.keyFacts.map((f) => f.value).join(" ")}`,
+    })),
+    ...lifeFeatures.map((f) => ({
+      type: "Everyday life" as const,
+      title: f.question,
+      text: f.summary,
+      href: `/everyday-life/${f.slug}`,
+      meta: `${f.place} · ${f.period}`,
+      keywords: `everyday daily life ordinary people lived ${f.themes.join(" ")} ${f.place} ${f.title}`,
+      year: f.year,
+    })),
+    ...journeys.map((j) => ({
+      type: "Journey" as const,
+      title: j.title,
+      text: j.summary,
+      href: `/journeys/${j.slug}`,
+      meta: `A journey in ${j.stops.length} stops`,
+      keywords: `journey pathway story history evolve evolution how ${j.short} ${j.stops.map((s) => s.title).join(" ")}`,
+    })),
     ...whatIfScenarios.map((s) => ({
       type: "What If?" as const,
       title: s.title,
       text: s.summary,
       href: `/what-if/${s.slug}`,
-      meta: "Alternate history",
+      meta: "Alternate history · speculation",
+      keywords: "what if alternate history counterfactual",
     })),
     ...eras.map((e) => ({
       type: "Era" as const,
@@ -352,6 +522,7 @@ export function buildSearchIndex(): SearchRecord[] {
       text: e.tagline,
       href: `/eras/${e.slug}`,
       meta: e.range,
+      keywords: "era age period long view",
     })),
   ];
 }

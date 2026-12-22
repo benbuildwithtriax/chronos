@@ -5,7 +5,7 @@ import { LogoMark, Wordmark } from "./logo";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line bg-ink-950">
+    <footer data-behind-splash className="mt-24 border-t border-line bg-ink-950">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 text-gold-bright" aria-label="CHRONOS — home">

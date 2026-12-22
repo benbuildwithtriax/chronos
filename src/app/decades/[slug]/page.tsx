@@ -404,6 +404,28 @@ export default async function DecadePage({ params }: PageProps<"/decades/[slug]"
         <References references={decade.references} title="Sources for this decade" />
       </div>
 
+      {/* The whole century at a glance, with this decade marked */}
+      <nav aria-label="All decades" className="container-page mt-16" data-testid="decade-strip">
+        <p className="eyebrow">Move through the century</p>
+        <ol className="no-scrollbar mt-5 flex overflow-x-auto border-t border-line-strong">
+          {decades.map((d) => {
+            const here = d.slug === slug;
+            return (
+              <li key={d.slug} className="relative min-w-[5.5rem] flex-1">
+                <span className={`absolute -top-[5px] left-0 h-[9px] w-[9px] rotate-45 border border-gold ${here ? "bg-gold" : "bg-ink-900"}`} aria-hidden="true" />
+                <Link
+                  href={`/decades/${d.slug}`}
+                  aria-current={here ? "page" : undefined}
+                  className={`block pb-2 pr-3 pt-5 font-serif text-xl transition-colors hover:text-gold-bright ${here ? "text-gold-bright" : "text-parchment/70"}`}
+                >
+                  {d.slug}
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
       <nav aria-label="Other decades" className="container-page mt-16 grid gap-px border border-line bg-line sm:grid-cols-2">
         {previous ? (
           <Link

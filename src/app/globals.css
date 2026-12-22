@@ -264,6 +264,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .splash-ring {
+    stroke-dashoffset: 0 !important;
+  }
+  .splash-fade {
+    opacity: 1 !important;
+  }
   /* Never leave scroll-revealed content hidden waiting for an animation. */
   [data-reveal] {
     opacity: 1 !important;
@@ -289,37 +295,122 @@ body {
   }
 }
 
-/* The homepage time dial: a diamond thumb on a hairline track. */
-.time-dial::-webkit-slider-runnable-track {
-  height: 2.75rem;
-  background: transparent;
+/* ── The Time Navigator ── */
+.navigator-shell {
+  filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.55));
 }
-.time-dial::-moz-range-track {
-  height: 2.75rem;
-  background: transparent;
+.nav-hand,
+.nav-gear {
+  transform-origin: 300px 300px;
+  transform-box: view-box;
+  transition: transform 0.28s var(--ease-museum);
 }
-.time-dial::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.8rem;
-  transform: rotate(45deg);
-  border: 2px solid var(--color-ink-950);
-  background: var(--thumb, var(--color-gold));
-  box-shadow: 0 0 0 1px var(--thumb, var(--color-gold));
-  transition: transform 0.2s var(--ease-museum);
+.nav-gear {
+  transition-duration: 0.45s;
 }
-.time-dial::-moz-range-thumb {
-  width: 0.95rem;
-  height: 0.95rem;
-  transform: rotate(45deg);
-  border: 2px solid var(--color-ink-950);
-  border-radius: 0;
-  background: var(--thumb, var(--color-gold));
-  box-shadow: 0 0 0 1px var(--thumb, var(--color-gold));
+.nav-year {
+  animation: nav-year-in 0.22s var(--ease-museum);
 }
-.time-dial:hover::-webkit-slider-thumb,
-.time-dial:focus-visible::-webkit-slider-thumb {
-  transform: rotate(45deg) scale(1.25);
+@keyframes nav-year-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+}
+.nav-decade-arc {
+  animation: nav-arc-in 0.7s var(--ease-museum);
+}
+@keyframes nav-arc-in {
+  from {
+    stroke-width: 12;
+    stroke-opacity: 0.2;
+  }
+}
+.nav-context-line {
+  animation: nav-line-in 0.3s var(--ease-museum) backwards;
+}
+.nav-context-line:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.nav-context-line:nth-child(3) {
+  animation-delay: 0.1s;
+}
+@keyframes nav-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ── Opening sequence ──
+   Shown only when the inline script in <head> has put `splash` on <html>
+   (first visit of a session, homepage only). The page content is always in
+   the document underneath, so nothing here affects indexing, and the
+   fail-safe animation removes the overlay even if scripts never run. */
+.splash-screen {
+  display: none;
+}
+html.splash {
+  overflow: hidden;
+}
+html.splash .splash-screen {
+  display: flex;
+  animation: splash-failsafe 0.8s 14s forwards;
+}
+html.splash .splash-screen.is-leaving {
+  animation: splash-leave 0.7s var(--ease-museum) forwards;
+}
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@keyframes splash-leave {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+  }
+}
+.splash-ring {
+  fill: none;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: splash-draw var(--dur, 1.6s) var(--delay, 0s) var(--ease-museum) forwards;
+}
+@keyframes splash-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.splash-fade {
+  opacity: 0;
+  animation: splash-in var(--dur, 0.9s) var(--delay, 0s) var(--ease-museum) forwards;
+}
+@keyframes splash-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.splash-spin {
+  transform-origin: 300px 300px;
+  transform-box: view-box;
+  animation: splash-spin 40s linear infinite;
+}
+@keyframes splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+html.splash-returning .splash-ring,
+html.splash-returning .splash-fade {
+  --dur: 0.5s;
+  animation-delay: 0s;
 }

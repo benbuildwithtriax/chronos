@@ -320,3 +320,86 @@ export interface ArchiveImage {
   /** Page of the file at the source archive. */
   sourceUrl: string;
 }
+
+/** A titled block of prose carrying its own certainty label. */
+export interface LabelledSection {
+  heading: string;
+  certainty: Certainty;
+  paragraphs: string[];
+}
+
+/** A kingdom, empire or long historical process in African history (the Africa gallery). */
+export interface Civilization {
+  slug: string;
+  name: string;
+  /** e.g. "West Africa", "Nile Valley", "Horn of Africa" */
+  region: string;
+  /** Human-readable dating, e.g. "c. 1235 – c. 1600" */
+  period: string;
+  /** Approximate start year for ordering; negative for BCE. */
+  startYear: number;
+  /** Present-day countries the territory touches. */
+  modernCountries: string[];
+  /** One or two sentences. */
+  summary: string;
+  keyFacts: { label: string; value: string }[];
+  sections: LabelledSection[];
+  /** What endured: short statements. */
+  legacy: string[];
+  /** Slugs of events in the timeline that connect to this entry (may be empty). */
+  relatedEvents: string[];
+  references: Reference[];
+}
+
+export type LifeTheme =
+  | "food"
+  | "housing"
+  | "transport"
+  | "fashion"
+  | "communication"
+  | "education"
+  | "entertainment"
+  | "work"
+  | "family"
+  | "technology";
+
+/** An everyday-life feature answering one concrete question about how people lived. */
+export interface LifeFeature {
+  slug: string;
+  /** The question, e.g. "How did people communicate before mobile phones?" */
+  question: string;
+  title: string;
+  place: string;
+  /** e.g. "1960" or "1970s" */
+  period: string;
+  /** Representative year, for ordering and linking to the Time Machine. */
+  year: number;
+  themes: LifeTheme[];
+  summary: string;
+  /** "established" for documented facts; "interpretation" for generalised, illustrative description. */
+  sections: LabelledSection[];
+  relatedEvents: string[];
+  references: Reference[];
+}
+
+/** One stop on a journey: an existing piece of the archive plus the reason it follows the stop before. */
+export interface JourneyStep {
+  kind: "event" | "tech" | "civilization" | "life";
+  /** Event slug, technology item id, civilization slug or everyday-life slug. */
+  ref: string;
+  /** One sentence: how this stop connects to the story so far. Documented linkage only. */
+  link: string;
+}
+
+/** A curated pathway through connected history. Every connection is stated, never implied. */
+export interface Journey {
+  /** Image key for the page header; defaults to the first stop that has a photograph. */
+  heroKey?: string;
+  slug: string;
+  title: string;
+  /** Short label for chips, e.g. "Nigeria". */
+  short: string;
+  summary: string;
+  intro: string[];
+  steps: JourneyStep[];
+}

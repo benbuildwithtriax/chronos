@@ -17,13 +17,17 @@ interface RevealProps {
   /** Vertical travel in pixels. */
   y?: number;
   as?: "div" | "section" | "li" | "article";
+  id?: string;
+  /** aria-* and data-* attributes are passed through to the element. */
+  [attribute: `aria-${string}` | `data-${string}`]: string | undefined;
 }
 
 /** Fades content up once as it enters the viewport. */
-export function Reveal({ children, className, delay = 0, y = 22, as = "div" }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 22, as = "div", ...rest }: RevealProps) {
   const Tag = motion[as];
   return (
     <Tag
+      {...rest}
       data-reveal
       className={className}
       initial={{ opacity: 0, y }}

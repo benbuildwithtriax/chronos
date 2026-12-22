@@ -1114,5 +1114,77 @@
     "file": "Online N'ko classroom via WhatsApp (cropped).jpg",
     "alt": "A hand holds a smartphone showing a WhatsApp group chat.",
     "caption": "A language class conducted in a WhatsApp group, 2019."
+  },
+  {
+    "key": "civilization:ancient-egypt",
+    "file": "All Gizah Pyramids.jpg",
+    "alt": "Three large stone pyramids and several smaller ones standing in open desert.",
+    "caption": "The pyramids of Giza, built for kings of Egypt’s Fourth Dynasty in the third millennium BCE."
+  },
+  {
+    "key": "civilization:kush-and-nubia",
+    "file": "Archaeological Sites of the Island of Meroe-114973.jpg",
+    "alt": "Steep-sided stone pyramids on a sandy ridge.",
+    "caption": "Royal pyramids at Meroë, in present-day Sudan, burial place of Kushite rulers."
+  },
+  {
+    "key": "civilization:aksum",
+    "file": "Rome Stele.jpg",
+    "alt": "A tall, narrow carved stone stela standing against the sky.",
+    "caption": "The great carved stela of Aksum, Ethiopia. Taken to Rome in 1937, it was returned and re-erected at Aksum in 2008."
+  },
+  {
+    "key": "civilization:swahili-coast",
+    "file": "Gerezani, Kilwa Kisiwani.jpg",
+    "alt": "The round stone bastion of a fort, with a palm tree and the sea behind it.",
+    "caption": "The Gereza, a later fort on Kilwa Kisiwani, Tanzania, one of the great Swahili trading towns. Photographed in 2021."
+  },
+  {
+    "key": "civilization:ife-and-yoruba-city-states",
+    "file": "Arte yoruba, nigeria, testa da ife, 12-15mo secolo.JPG",
+    "alt": "A naturalistic cast-metal head with fine vertical lines on the face and a crown.",
+    "caption": "A cast head from Ife, Nigeria, dated to about the twelfth to fifteenth century."
+  },
+  {
+    "key": "civilization:great-zimbabwe",
+    "file": "Wall of the great enclosure, Great Zimbabwe.JPG",
+    "alt": "A high, curving wall of fitted granite blocks built without mortar.",
+    "caption": "The outer wall of the Great Enclosure at Great Zimbabwe, photographed in 2010."
+  },
+  {
+    "key": "civilization:benin-kingdom",
+    "file": "Benin Bronzes.jpg",
+    "alt": "Two cast brass plaques showing armed figures in high relief, mounted in a museum case.",
+    "caption": "Brass plaques from the royal palace of Benin, on display in the British Museum. They were taken during the British expedition of 1897."
+  },
+  {
+    "key": "civilization:mali-empire",
+    "file": "Djenne great mud mosque.jpg",
+    "alt": "A large mud-brick mosque with three towers studded with wooden beams.",
+    "caption": "The Great Mosque of Djenné, Mali. The present building dates from 1907 and stands on the site of a much older mosque."
+  },
+  {
+    "key": "civilization:songhai-empire",
+    "file": "Tombeau askia.jpg",
+    "alt": "A mud-brick mound bristling with wooden stakes behind a wall, with a sign reading Tombeau des Askia.",
+    "caption": "The Tomb of Askia at Gao, Mali, traditionally dated to the reign of Askia Muhammad at the end of the fifteenth century."
+  },
+  {
+    "key": "civilization:transatlantic-slave-trade",
+    "file": "Cape Coast Castle, Cape Coast, Ghana.JPG",
+    "alt": "A whitewashed coastal fort with cannon facing the sea.",
+    "caption": "Cape Coast Castle, Ghana, one of the forts on the Gold Coast through which enslaved Africans were shipped across the Atlantic."
+  },
+  {
+    "key": "civilization:sokoto-caliphate",
+    "file": "View of Sokoto (1890).jpg",
+    "alt": "An engraving of a walled town standing on a rise above low ground.",
+    "caption": "A view of Sokoto published in 1890."
+  },
+  {
+    "key": "civilization:ethiopian-empire",
+    "file": "Lalibela, san giorgio, esterno 24.jpg",
+    "alt": "A church in the shape of a cross, cut downwards into solid rock.",
+    "caption": "The rock-hewn Church of Saint George at Lalibela, Ethiopia."
   }
 ]

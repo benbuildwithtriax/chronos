@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { MapPin, X } from "lucide-react";
+import { MapPin, Search, Star, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { EventCategory } from "@/lib/types";
 
 export interface TimelineEvent {
@@ -18,19 +18,32 @@ export interface TimelineEvent {
   categories: EventCategory[];
   african: boolean;
   nigeria: boolean;
+  region: string;
+  /** Many other entries in the archive point to this event. */
+  landmark: boolean;
   image?: { src: string; alt: string };
 }
 
 interface Props {
   events: TimelineEvent[];
   categories: { slug: EventCategory; label: string }[];
+  regions: { slug: string; label: string }[];
 }
+
+type Zoom = "century" | "decade" | "year";
+const ZOOMS: { slug: Zoom; label: string; hint: string }[] = [
+  { slug: "century", label: "Century", hint: "Every event on one line" },
+  { slug: "decade", label: "Decade", hint: "Events grouped by decade" },
+  { slug: "year", label: "Year", hint: "Events grouped by year" },
+];
+const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /**
  * Filterable chronological timeline. The active filters live in the URL
- * (?category=space,medicine&nigeria=1) so any view can be bookmarked or shared.
+ * (?category=space,medicine&nigeria=1&region=africa&decade=1960&q=lagos&zoom=year&major=1)
+ * so any view can be bookmarked, shared or refreshed.
  */
-export function TimelineExplorer({ events, categories }: Props) {
+export function TimelineExplorer({ events, categories, regions }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -44,31 +57,90 @@ export function TimelineExplorer({ events, categories }: Props) {
     );
   }, [params, categories]);
   const nigeriaOnly = params.get("nigeria") === "1";
+  const majorOnly = params.get("major") === "1";
+  const region = regions.some((r) => r.slug === params.get("region")) ? params.get("region")! : "";
+  const decade = /^(19|20)\d0$/.test(params.get("decade") ?? "") ? Number(params.get("decade")) : undefined;
+  const zoom: Zoom = ZOOMS.some((z) => z.slug === params.get("zoom")) ? (params.get("zoom") as Zoom) : "decade";
+  const urlQuery = params.get("q") ?? "";
+  const [text, setText] = useState(urlQuery);
+  const [jump, setJump] = useState("");
+  const [jumpNote, setJumpNote] = useState("");
 
-  const update = (next: Set<EventCategory>, nigeria: boolean) => {
-    const q = new URLSearchParams();
-    if (next.size) q.set("category", [...next].join(","));
-    if (nigeria) q.set("nigeria", "1");
+  // The most recently requested query string; the router applies it a moment later.
+  const latest = useRef(params.toString());
+  useEffect(() => {
+    latest.current = params.toString();
+  }, [params]);
+
+  /** Change any part of the view; everything else is kept. */
+  const set = (changes: Record<string, string | undefined>) => {
+    // Build on the latest requested view, so two quick changes do not overwrite each other.
+    const q = new URLSearchParams(latest.current);
+    for (const [k, v] of Object.entries(changes)) {
+      if (v) q.set(k, v);
+      else q.delete(k);
+    }
     const qs = q.toString();
+    latest.current = qs;
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
+  const clearAll = () => {
+    setText("");
+    latest.current = zoom === "decade" ? "" : `zoom=${zoom}`;
+    router.replace(zoom === "decade" ? pathname : `${pathname}?zoom=${zoom}`, { scroll: false });
+  };
+
+  // Typing updates the address after a short pause.
+  useEffect(() => {
+    if (text.trim() === urlQuery) return;
+    const t = setTimeout(() => set({ q: text.trim() || undefined }), 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
 
   const toggle = (slug: EventCategory) => {
     const next = new Set(active);
     if (next.has(slug)) next.delete(slug);
     else next.add(slug);
-    update(next, nigeriaOnly);
+    set({ category: [...next].join(",") || undefined });
   };
 
-  const filtered = useMemo(
-    () =>
-      events.filter((e) => {
-        if (nigeriaOnly && !e.nigeria) return false;
-        if (active.size === 0) return true;
-        return e.categories.some((c) => active.has(c));
-      }),
-    [events, active, nigeriaOnly],
-  );
+  const filtered = useMemo(() => {
+    const words = norm(urlQuery).split(/\s+/).filter(Boolean);
+    return events.filter((e) => {
+      if (nigeriaOnly && !e.nigeria) return false;
+      if (majorOnly && !e.landmark) return false;
+      if (region && e.region !== region) return false;
+      if (decade !== undefined && (e.year < decade || e.year > decade + 9)) return false;
+      if (words.length) {
+        const hay = norm(`${e.title} ${e.summary} ${e.location} ${e.date}`);
+        if (!words.every((w) => hay.includes(w))) return false;
+      }
+      if (active.size === 0) return true;
+      return e.categories.some((c) => active.has(c));
+    });
+  }, [events, active, nigeriaOnly, majorOnly, region, decade, urlQuery]);
+
+  const decadeOptions = useMemo(() => [...new Set(events.map((e) => Math.floor(e.year / 10) * 10))].sort((a, b) => a - b), [events]);
+
+  /** Scroll to the first visible event in or after a year. */
+  const jumpToYear = (e: React.FormEvent) => {
+    e.preventDefault();
+    const y = Number(jump);
+    if (!Number.isInteger(y) || jump.trim().length !== 4) {
+      setJumpNote("Enter a four-digit year.");
+      return;
+    }
+    const target = filtered.find((ev) => ev.year >= y) ?? filtered[filtered.length - 1];
+    if (!target) {
+      setJumpNote("No events in this view.");
+      return;
+    }
+    setJumpNote(target.year === y ? "" : `Nothing listed for ${y} in this view; showing ${target.year}.`);
+    const el = document.getElementById(`e-${target.slug}`);
+    el?.scrollIntoView({ block: "center" });
+    el?.querySelector("a")?.focus({ preventScroll: true });
+  };
 
   const groups = useMemo(() => {
     const map = new Map<number, TimelineEvent[]>();
@@ -85,11 +157,17 @@ export function TimelineExplorer({ events, categories }: Props) {
     return c;
   }, [events]);
 
-  const hasFilters = active.size > 0 || nigeriaOnly;
+  const hasFilters = active.size > 0 || nigeriaOnly || majorOnly || Boolean(region) || decade !== undefined || Boolean(urlQuery);
+  const byYear = useMemo(() => {
+    const map = new Map<number, TimelineEvent[]>();
+    for (const e of filtered) map.set(e.year, [...(map.get(e.year) ?? []), e]);
+    return [...map.entries()].sort((a, b) => a[0] - b[0]);
+  }, [filtered]);
+  const selectClass = "border border-line-strong bg-ink-900 px-2.5 py-2 text-xs text-parchment focus-visible:border-gold";
 
   return (
     <div className="container-page">
-      <div className="sticky top-[4.5rem] z-30 -mx-5 border-y border-line bg-ink-900/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+      <div className="top-[4.5rem] z-30 -mx-5 lg:sticky border-y border-line bg-ink-900/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         <div className="flex items-center gap-4">
           <p id="filter-label" className="hidden shrink-0 text-[0.7rem] uppercase tracking-[0.2em] text-dim md:block">
             Filter
@@ -123,17 +201,102 @@ export function TimelineExplorer({ events, categories }: Props) {
             <button
               type="button"
               aria-pressed={nigeriaOnly}
-              onClick={() => update(active, !nigeriaOnly)}
+              onClick={() => set({ nigeria: nigeriaOnly ? undefined : "1" })}
               className={`shrink-0 whitespace-nowrap border px-3.5 py-2 text-xs transition-colors ${
                 nigeriaOnly
                   ? "border-copper bg-copper text-ink-950"
                   : "border-line text-parchment/85 hover:border-copper hover:text-copper-bright"
               }`}
             >
-              Nigeria only
+              Nigerian history
+              <span className={`ml-2 tabular-nums ${nigeriaOnly ? "text-ink-950/70" : "text-dim"}`}>{events.filter((e) => e.nigeria).length}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={majorOnly}
+              onClick={() => set({ major: majorOnly ? undefined : "1" })}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border px-3.5 py-2 text-xs transition-colors ${
+                majorOnly ? "border-gold bg-gold text-ink-950" : "border-line text-parchment/85 hover:border-gold hover:text-gold-bright"
+              }`}
+            >
+              <Star className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" /> Landmarks only
             </button>
           </div>
         </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="relative min-w-40 flex-1 sm:max-w-xs">
+            <label htmlFor="tl-q" className="sr-only">
+              Search the timeline
+            </label>
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-dim" aria-hidden="true" />
+            <input
+              id="tl-q"
+              type="search"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Search the timeline"
+              className="w-full border border-line-strong bg-ink-900 py-2 pl-9 pr-3 text-xs text-parchment placeholder:text-dim focus-visible:border-gold"
+            />
+          </div>
+          <label className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.16em] text-dim">
+            Region
+            <select value={region} onChange={(e) => set({ region: e.target.value || undefined })} className={selectClass} data-testid="tl-region">
+              <option value="">Everywhere</option>
+              {regions.map((r) => (
+                <option key={r.slug} value={r.slug}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.16em] text-dim">
+            Decade
+            <select value={decade ?? ""} onChange={(e) => set({ decade: e.target.value || undefined })} className={selectClass} data-testid="tl-decade">
+              <option value="">All</option>
+              {decadeOptions.map((d) => (
+                <option key={d} value={d}>
+                  {d}s
+                </option>
+              ))}
+            </select>
+          </label>
+          <form onSubmit={jumpToYear} className="flex items-center gap-2">
+            <label htmlFor="tl-year" className="text-[0.68rem] uppercase tracking-[0.16em] text-dim">
+              Go to year
+            </label>
+            <input
+              id="tl-year"
+              inputMode="numeric"
+              maxLength={4}
+              value={jump}
+              onChange={(e) => setJump(e.target.value.replace(/\D/g, ""))}
+              placeholder="1960"
+              className="w-16 border border-line-strong bg-ink-900 px-2.5 py-2 text-xs text-parchment placeholder:text-dim focus-visible:border-gold"
+            />
+            <button type="submit" className="border border-line-strong px-3 py-2 text-xs text-parchment hover:border-gold hover:text-gold-bright">
+              Go
+            </button>
+          </form>
+          <div role="group" aria-label="Zoom level" className="ml-auto flex border border-line-strong">
+            {ZOOMS.map((z) => (
+              <button
+                key={z.slug}
+                type="button"
+                aria-pressed={zoom === z.slug}
+                title={z.hint}
+                onClick={() => set({ zoom: z.slug === "decade" ? undefined : z.slug })}
+                className={`px-3 py-2 text-xs transition-colors ${zoom === z.slug ? "bg-gold text-ink-950" : "text-parchment/85 hover:text-gold-bright"}`}
+              >
+                {z.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {jumpNote && (
+          <p role="status" className="mt-2 text-xs text-copper-bright">
+            {jumpNote}
+          </p>
+        )}
         <div className="mt-3 flex items-center justify-between gap-4 text-xs text-muted">
           <p aria-live="polite">
             Showing <span className="tabular-nums text-parchment">{filtered.length}</span> of {events.length} events
@@ -141,7 +304,7 @@ export function TimelineExplorer({ events, categories }: Props) {
           {hasFilters && (
             <button
               type="button"
-              onClick={() => update(new Set(), false)}
+              onClick={clearAll}
               className="inline-flex items-center gap-1.5 text-gold-bright hover:underline"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters
@@ -164,21 +327,48 @@ export function TimelineExplorer({ events, categories }: Props) {
         <div className="py-24 text-center">
           <p className="font-serif text-3xl text-parchment">No events match these filters.</p>
           <p className="mt-3 text-muted">Try removing a filter to widen the view.</p>
-          <button type="button" className="btn btn-ghost mt-8" onClick={() => update(new Set(), false)}>
+          <button type="button" className="btn btn-ghost mt-8" onClick={clearAll}>
             Clear filters
           </button>
         </div>
       )}
 
-      <div className="mt-10">
-        {groups.map(([decade, list]) => (
+      {zoom === "century" && (
+        <div className="mt-10" data-testid="tl-view-century">
+          {groups.map(([d, list]) => (
+            <section key={d} id={`d${d}`} aria-labelledby={`d${d}-h`} className="grid gap-x-10 border-t border-line py-6 md:grid-cols-[9rem_minmax(0,1fr)]">
+              <h2 id={`d${d}-h`} className="display text-4xl text-gold">
+                {d}s
+              </h2>
+              <ol className="mt-3 md:mt-1">
+                {list.map((e) => (
+                  <li key={e.slug} id={`e-${e.slug}`} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-4 py-1.5">
+                    <span className="text-sm tabular-nums text-dim">{e.year}</span>
+                    <Link href={`/events/${e.slug}`} className={`font-serif text-lg leading-snug hover:text-gold-bright ${e.landmark ? "text-gold-bright" : "text-parchment/90"}`}>
+                      {e.landmark && <Star className="mr-1.5 inline h-3.5 w-3.5 -translate-y-0.5" strokeWidth={1.5} aria-label="Landmark event" />}
+                      {e.title}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {zoom !== "century" && (
+      <div className="mt-10" data-testid={`tl-view-${zoom}`}>
+        {(zoom === "year" ? byYear : groups).map(([decade, list]) => (
           <section key={decade} id={`d${decade}`} aria-labelledby={`d${decade}-h`} className="relative grid gap-x-10 md:grid-cols-[9rem_minmax(0,1fr)]">
             <div className="md:sticky md:top-56 md:self-start md:pb-10">
               <h2 id={`d${decade}-h`} className="display text-5xl text-gold md:text-6xl">
-                {decade}s
+                {zoom === "year" ? decade : `${decade}s`}
               </h2>
-              <Link href={`/decades/${decade}s`} className="mt-2 inline-block text-xs uppercase tracking-[0.18em] text-muted hover:text-gold-bright">
-                Enter the decade
+              <Link
+                href={zoom === "year" ? `/time-machine/${decade}` : `/decades/${decade}s`}
+                className="mt-2 inline-block text-xs uppercase tracking-[0.18em] text-muted hover:text-gold-bright"
+              >
+                {zoom === "year" ? "The world this year" : "Enter the decade"}
               </Link>
             </div>
             <ol className="relative mb-16 mt-6 border-l border-line-strong md:mt-3">
@@ -186,20 +376,30 @@ export function TimelineExplorer({ events, categories }: Props) {
                 {list.map((e) => (
                   <motion.li
                     key={e.slug}
+                    id={`e-${e.slug}`}
                     layout
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="group relative pb-10 pl-7 md:pl-10"
+                    className="group relative scroll-mt-64 pb-10 pl-7 md:pl-10"
                   >
                     <span
-                      className="absolute -left-[5px] top-2 h-[9px] w-[9px] rotate-45 border border-gold bg-ink-900 transition-colors group-hover:bg-gold"
+                      className={`absolute top-2 rotate-45 border border-gold transition-colors group-hover:bg-gold ${
+                        e.landmark ? "-left-[7px] h-[13px] w-[13px] bg-gold" : "-left-[5px] h-[9px] w-[9px] bg-ink-900"
+                      }`}
                       aria-hidden="true"
                     />
                     <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:items-start">
                       <div>
-                        <p className="text-xs uppercase tracking-[0.18em] text-gold">{e.date}</p>
+                        <p className="flex flex-wrap items-center gap-x-3 text-xs uppercase tracking-[0.18em] text-gold">
+                          {e.date}
+                          {e.landmark && (
+                            <span className="inline-flex items-center gap-1 text-[0.62rem] text-gold-bright">
+                              <Star className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> Landmark
+                            </span>
+                          )}
+                        </p>
                         <h3 className="mt-1.5 font-serif text-2xl leading-tight text-parchment md:text-3xl">
                           <Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 group-hover:text-gold-bright">
                             {e.title}
@@ -231,6 +431,12 @@ export function TimelineExplorer({ events, categories }: Props) {
           </section>
         ))}
       </div>
+      )}
+      <p className="mt-6 text-xs leading-relaxed text-dim">
+        <Star className="mr-1 inline h-3 w-3 -translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
+        Landmark marks events that several other entries in this archive lead to or from. It is a measure of how connected an event is here, not a ranking of
+        historical importance.
+      </p>
     </div>
   );
 }

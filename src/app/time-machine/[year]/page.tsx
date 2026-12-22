@@ -9,7 +9,7 @@ import { EventCard } from "@/components/event-card";
 import { Enter, Reveal } from "@/components/motion";
 import { ShareBar } from "@/components/share-bar";
 import { YearForm } from "@/components/year-form";
-import { eventsInYear, getDecade, getImage, getYear } from "@/lib/content";
+import { allTechItems, eventsInYear, getDecade, getImage, getYear, lifeFeatures, techCategories } from "@/lib/content";
 import { decadeSlugOf } from "@/lib/dates";
 import { decadeTheme } from "@/lib/decade-themes";
 import { site } from "@/lib/site";
@@ -92,6 +92,17 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
   const milestones = [10, 18, 30, 50]
     .map((age) => ({ age, year: year + age, headline: getYear(year + age)?.world[0] }))
     .filter((m): m is { age: number; year: number; headline: string } => Boolean(m.headline));
+
+  // The newest exhibit in each gallery that already existed, and the next one still to come.
+  const tech = techCategories
+    .map((category) => {
+      const items = [...category.items].sort((a, b) => a.year - b.year);
+      return { category, latest: items.filter((i) => i.year <= year).at(-1), next: items.find((i) => i.year > year) };
+    })
+    .filter((t) => t.latest || t.next);
+  const existing = allTechItems().filter((t) => t.item.year <= year).length;
+  // The everyday-life feature closest in time, if one is within fifteen years.
+  const life = [...lifeFeatures].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year)).filter((f) => Math.abs(f.year - year) <= 15).slice(0, 2);
 
   const born = (entry?.born ?? []).map((b) => {
     const [name, ...rest] = b.split(" — ");
@@ -191,6 +202,69 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
         </section>
       )}
 
+      <section aria-labelledby="tech-then" className="container-page mt-20" data-testid="tech-then">
+        <Reveal>
+          <p className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">
+            <Cpu className={icon} strokeWidth={1.5} aria-hidden="true" /> The machines of {year}
+          </p>
+          <h2 id="tech-then" className="display mt-3 text-4xl text-parchment md:text-5xl">
+            What already existed, and what was still to come
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+            Drawn from the Technology Museum: {existing} of its exhibits date from {year} or earlier. An exhibit’s year is when it first appeared, not
+            when most people could buy or use it; in much of the world that came years or decades later.
+          </p>
+        </Reveal>
+        <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          {tech.map(({ category, latest, next }) => (
+            <li key={category.slug} className="bg-ink-900 p-6">
+              <Link href={`/technology/${category.slug}`} className="text-[0.68rem] uppercase tracking-[0.18em] text-dim hover:text-accent">
+                {category.name}
+              </Link>
+              {latest ? (
+                <Link href={`/technology/${category.slug}#${latest.id}`} className="group mt-2 block">
+                  <span className="font-serif text-2xl leading-tight text-parchment group-hover:text-accent">{latest.name}</span>
+                  <span className="mt-1 block text-xs text-muted">Newest in {year}: introduced {latest.year}</span>
+                </Link>
+              ) : (
+                <p className="mt-2 font-serif text-2xl leading-tight text-parchment/50">Nothing in this gallery yet</p>
+              )}
+              {next && (
+                <p className="mt-4 border-t border-dashed border-line pt-3 text-xs leading-relaxed text-dim">
+                  Still to come:{" "}
+                  <Link href={`/technology/${category.slug}#${next.id}`} className="text-parchment/80 hover:text-accent">
+                    {next.name}
+                  </Link>{" "}
+                  ({next.year}, {next.year - year} {next.year - year === 1 ? "year" : "years"} away)
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {life.length > 0 && (
+        <section aria-labelledby="life-then" className="container-page mt-20">
+          <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">Everyday life near {year}</p>
+          <h2 id="life-then" className="display mt-3 text-4xl text-parchment md:text-5xl">
+            What ordinary days were like
+          </h2>
+          <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2">
+            {life.map((f) => (
+              <li key={f.slug} className="bg-ink-900">
+                <Link href={`/everyday-life/${f.slug}`} className="group block p-7 hover:bg-ink-850">
+                  <span className="text-xs text-dim">
+                    {f.place} · {f.period}
+                  </span>
+                  <span className="mt-2 block font-serif text-2xl leading-snug text-parchment group-hover:text-accent md:text-3xl">{f.question}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs text-dim">These features describe a period and a place, not {year} everywhere.</p>
+        </section>
+      )}
+
       {yearEvents.length > 0 && (
         <section aria-labelledby="year-events" className="container-page mt-20">
           <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">From the timeline</p>
@@ -213,8 +287,11 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
                 <Sparkles className={icon} strokeWidth={1.5} aria-hidden="true" /> If {year} is your year
               </p>
               <h2 id="growing-up" className="display mt-3 text-4xl text-parchment md:text-5xl">
-                The world as you grew up
+                Imagine growing up from {year}
               </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+                The leading entry in the archive for the years you would have turned ten, eighteen, thirty and fifty. Open any of them for the full year.
+              </p>
             </Reveal>
             <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
               {milestones.map((m) => (
