@@ -1,0 +1,650 @@
+[
+  {
+    "key": "home:hero",
+    "file": "NASA-Apollo8-Dec24-Earthrise.jpg",
+    "alt": "The Earth, half in shadow, rising above the grey horizon of the Moon.",
+    "caption": "Earthrise, photographed from lunar orbit by Apollo 8 astronaut Bill Anders on 24 December 1968."
+  },
+  {
+    "key": "decade:1900s",
+    "file": "First flight2.jpg",
+    "alt": "A biplane just off the ground on a sandy plain, one man lying at the controls and another running alongside.",
+    "caption": "The Wright Flyer leaves the ground at Kill Devil Hills, North Carolina, 17 December 1903."
+  },
+  {
+    "key": "decade:1910s",
+    "file": "Cheshire Regiment trench Somme 1916.jpg",
+    "alt": "Soldiers resting in a narrow trench while one keeps watch over the parapet.",
+    "caption": "Men of the Cheshire Regiment in a trench on the Somme, July 1916."
+  },
+  {
+    "key": "decade:1920s",
+    "file": "Crowd outside nyse.jpg",
+    "alt": "A dense crowd of men in hats filling the street outside the New York Stock Exchange.",
+    "caption": "Crowds gather outside the New York Stock Exchange after the crash of October 1929."
+  },
+  {
+    "key": "decade:1940s",
+    "file": "Into the Jaws of Death 23-0455M edit.jpg",
+    "alt": "Soldiers wade from a landing craft through the surf towards a smoke-covered beach.",
+    "caption": "American troops wade ashore at Omaha Beach, Normandy, 6 June 1944."
+  },
+  {
+    "key": "decade:1950s",
+    "file": "Sputnik asm.jpg",
+    "alt": "A polished metal sphere with four long trailing antennas.",
+    "caption": "A replica of Sputnik 1, the first artificial satellite, launched by the Soviet Union on 4 October 1957."
+  },
+  {
+    "key": "decade:1960s",
+    "file": "Aldrin Apollo 11 original.jpg",
+    "alt": "An astronaut in a white spacesuit standing on the Moon, the photographer and lander reflected in his visor.",
+    "caption": "Buzz Aldrin on the Moon, photographed by Neil Armstrong during Apollo 11, July 1969."
+  },
+  {
+    "key": "decade:1980s",
+    "file": "Live Aid at JFK Stadium, Philadelphia, PA.jpg",
+    "alt": "A vast stadium crowd facing a stage hung with a large Live Aid banner.",
+    "caption": "The Live Aid concert at JFK Stadium, Philadelphia, 13 July 1985."
+  },
+  {
+    "key": "decade:1990s",
+    "file": "First Web Server.jpg",
+    "alt": "A black NeXT computer with monitor and keyboard displayed in a museum case.",
+    "caption": "The NeXT computer Tim Berners-Lee used at CERN as the first web server."
+  },
+  {
+    "key": "decade:2000s",
+    "file": "Barack Obama Inauguration.jpg",
+    "alt": "Spectators packed into the stands on the west front of the United States Capitol, with the presidential podium below.",
+    "caption": "The west front of the US Capitol during the presidential inauguration of 20 January 2009."
+  },
+  {
+    "key": "decade:2020s",
+    "file": "END SARS Protest.jpg",
+    "alt": "A masked protester in a Lagos street holds a placard reading \"#Police is stealing from the youth\" beside a line of cars.",
+    "caption": "Protesters in Lagos during the #EndSARS demonstrations against police brutality, October 2020."
+  },
+  {
+    "key": "event:wright-brothers-first-flight",
+    "file": "First flight2.jpg",
+    "alt": "A biplane just off the ground on a sandy plain, one man lying at the controls and another running alongside.",
+    "caption": "Orville Wright at the controls and Wilbur running alongside, 17 December 1903."
+  },
+  {
+    "key": "event:first-world-war",
+    "file": "Cheshire Regiment trench Somme 1916.jpg",
+    "alt": "Soldiers resting in a narrow trench while one keeps watch over the parapet.",
+    "caption": "Men of the Cheshire Regiment in a trench on the Somme, July 1916."
+  },
+  {
+    "key": "event:influenza-pandemic-1918",
+    "file": "Emergency hospital during Influenza epidemic, Camp Funston, Kansas - NCP 1603.jpg",
+    "alt": "Rows of patients on camp beds filling a large hall, attended by medical staff.",
+    "caption": "An emergency hospital at Camp Funston, Kansas, during the influenza pandemic."
+  },
+  {
+    "key": "event:discovery-of-penicillin",
+    "file": "Synthetic Production of Penicillin TR1468.jpg",
+    "alt": "A man in a white coat at a laboratory bench holding up a culture dish.",
+    "caption": "Alexander Fleming in his laboratory at St Mary's Hospital, London, photographed in 1943."
+  },
+  {
+    "key": "event:wall-street-crash-1929",
+    "file": "Crowd outside nyse.jpg",
+    "alt": "A dense crowd of men in hats filling the street outside the New York Stock Exchange.",
+    "caption": "Crowds outside the New York Stock Exchange, October 1929."
+  },
+  {
+    "key": "event:second-world-war",
+    "file": "Into the Jaws of Death 23-0455M edit.jpg",
+    "alt": "Soldiers wade from a landing craft through the surf towards a smoke-covered beach.",
+    "caption": "American troops land at Omaha Beach, Normandy, 6 June 1944."
+  },
+  {
+    "key": "event:independence-of-india",
+    "file": "Lord Mountbatten swears in Jawaharlal Nehru as the first Prime Minister of free India on Aug 15, 1947.jpg",
+    "alt": "Jawaharlal Nehru takes an oath before Lord Mountbatten in a formal hall.",
+    "caption": "Lord Mountbatten swears in Jawaharlal Nehru as the first Prime Minister of independent India, 15 August 1947."
+  },
+  {
+    "key": "event:sputnik-launch",
+    "file": "Sputnik asm.jpg",
+    "alt": "A polished metal sphere with four long trailing antennas.",
+    "caption": "A replica of Sputnik 1."
+  },
+  {
+    "key": "event:sharpeville-massacre",
+    "file": "Sharpeville Massacre Graves, Phelindaba Cemetery, Sharpeville, Vereeniging, South Africa.jpg",
+    "alt": "A row of matching gravestones in a cemetery.",
+    "caption": "Graves of victims of the Sharpeville massacre at Phelindaba Cemetery, Sharpeville."
+  },
+  {
+    "key": "event:first-human-in-space",
+    "file": "Yuri Gagarin (1961) - Restoration.jpg",
+    "alt": "A smiling young man in a military uniform and cap.",
+    "caption": "Yuri Gagarin photographed in Finland in July 1961, three months after his flight."
+  },
+  {
+    "key": "event:march-on-washington",
+    "file": "Martin Luther King - March on Washington.jpg",
+    "alt": "Martin Luther King Jr. in the foreground with a huge crowd behind him along the reflecting pool.",
+    "caption": "Martin Luther King Jr. at the March on Washington, 28 August 1963."
+  },
+  {
+    "key": "event:apollo-11-moon-landing",
+    "file": "Aldrin Apollo 11 original.jpg",
+    "alt": "An astronaut in a white spacesuit standing on the Moon, the photographer and lander reflected in his visor.",
+    "caption": "Buzz Aldrin on the lunar surface, photographed by Neil Armstrong."
+  },
+  {
+    "key": "event:arpanet-first-message",
+    "file": "Interface Message Processor Front Panel.jpg",
+    "alt": "The front panel of a grey cabinet-sized machine covered in switches and indicator lights.",
+    "caption": "Front panel of an Interface Message Processor, the packet-switching node of the ARPANET."
+  },
+  {
+    "key": "event:soweto-uprising",
+    "file": "Hector Pieterson Memorial.jpg",
+    "alt": "A red granite memorial stone set among slate walls, beside a photograph of the 1976 uprising and the words Struggle for Freedom and Democracy.",
+    "caption": "The Hector Pieterson Memorial in Soweto, commemorating those killed in the 1976 uprising."
+  },
+  {
+    "key": "event:festac-77",
+    "file": "Queen Mother Pendant Mask- Iyoba MET DP231460.jpg",
+    "alt": "A finely carved ivory mask of a woman's face with a crown of small figures.",
+    "caption": "A sixteenth-century ivory pendant mask of the Iyoba (Queen Mother) Idia of Benin, in the Metropolitan Museum of Art. Its sister mask in the British Museum was the model for the FESTAC '77 emblem."
+  },
+  {
+    "key": "event:eradication-of-smallpox",
+    "file": "Smallpox vaccine.jpg",
+    "alt": "A vial of vaccine, a diluent syringe and a bifurcated needle.",
+    "caption": "Smallpox vaccine with the bifurcated needle used to administer it."
+  },
+  {
+    "key": "event:ibm-pc-launch",
+    "file": "Ibm pc 5150.jpg",
+    "alt": "A beige desktop computer with two floppy drives, a monochrome monitor and a keyboard.",
+    "caption": "The IBM Personal Computer, model 5150."
+  },
+  {
+    "key": "event:live-aid-and-the-ethiopian-famine",
+    "file": "Live Aid at JFK Stadium, Philadelphia, PA.jpg",
+    "alt": "A vast stadium crowd facing a stage hung with a large Live Aid banner.",
+    "caption": "Live Aid at JFK Stadium, Philadelphia, 13 July 1985."
+  },
+  {
+    "key": "event:chernobyl-disaster",
+    "file": "Chernobyl NPP Site Panorama with NSC Construction - June 2013.jpg",
+    "alt": "A wide view of a power station with a tall chimney and a large arched steel structure under construction.",
+    "caption": "The Chernobyl plant in June 2013, with the New Safe Confinement arch under construction beside reactor 4."
+  },
+  {
+    "key": "event:invention-of-the-world-wide-web",
+    "file": "First Web Server.jpg",
+    "alt": "A black NeXT computer with monitor and keyboard displayed in a museum case.",
+    "caption": "The NeXT computer used by Tim Berners-Lee at CERN, the world's first web server."
+  },
+  {
+    "key": "event:fall-of-the-berlin-wall",
+    "file": "Thefalloftheberlinwall1989.JPG",
+    "alt": "People standing on top of the Berlin Wall in front of the Brandenburg Gate.",
+    "caption": "Germans stand on the Wall at the Brandenburg Gate, Berlin, November 1989."
+  },
+  {
+    "key": "event:hubble-space-telescope-launch",
+    "file": "HST-SM4.jpeg",
+    "alt": "The Hubble Space Telescope in orbit above the Earth.",
+    "caption": "The Hubble Space Telescope seen from Space Shuttle Atlantis in May 2009."
+  },
+  {
+    "key": "event:south-africa-first-democratic-election",
+    "file": "Mandela voting in 1994.jpg",
+    "alt": "Nelson Mandela smiling as he places his ballot in a box.",
+    "caption": "Nelson Mandela casts his vote in South Africa's first democratic election, April 1994."
+  },
+  {
+    "key": "event:dolly-the-sheep",
+    "file": "Dolly face closeup.jpg",
+    "alt": "A preserved white-faced sheep with a thick fleece in a museum display.",
+    "caption": "Dolly the sheep, preserved and displayed at the National Museum of Scotland."
+  },
+  {
+    "key": "event:september-11-attacks",
+    "file": "National Park Service 9-11 Statue of Liberty and WTC fire.jpg",
+    "alt": "The Statue of Liberty in the foreground with smoke pouring from the World Trade Center towers behind.",
+    "caption": "Smoke rises from the World Trade Center behind the Statue of Liberty, 11 September 2001."
+  },
+  {
+    "key": "event:indian-ocean-tsunami-2004",
+    "file": "US Navy 050102-N-9593M-040 A village near the coast of Sumatra lays in ruin after the Tsunami that struck South East Asia.jpg",
+    "alt": "An aerial view of a flattened coastal village with debris and standing water.",
+    "caption": "A village on the coast of Sumatra in ruins after the tsunami, photographed on 2 January 2005."
+  },
+  {
+    "key": "event:launch-of-the-iphone",
+    "file": "Original iPhone docked.jpg",
+    "alt": "A first-generation iPhone standing in its dock, the home screen lit.",
+    "caption": "The first-generation iPhone."
+  },
+  {
+    "key": "event:launch-of-m-pesa",
+    "file": "M-Pesa Kenyan Kiosk.JPG",
+    "alt": "A small green-painted roadside kiosk with M-Pesa signs.",
+    "caption": "An M-Pesa agent's kiosk in Kenya."
+  },
+  {
+    "key": "event:election-of-barack-obama",
+    "file": "Barack Obama Inauguration.jpg",
+    "alt": "Spectators packed into the stands on the west front of the United States Capitol, with the presidential podium below.",
+    "caption": "The inaugural stand at the US Capitol as Barack Obama takes office, 20 January 2009."
+  },
+  {
+    "key": "event:end-sars-protests",
+    "file": "END SARS Protest.jpg",
+    "alt": "A masked protester in a Lagos street holds a placard reading \"#Police is stealing from the youth\" beside a line of cars.",
+    "caption": "#EndSARS protesters in Lagos, October 2020."
+  },
+  {
+    "key": "event:james-webb-space-telescope-launch",
+    "file": "James Webb Space Telescope Launch (NHQ202112250013).jpg",
+    "alt": "The bright exhaust plume of a rocket climbing into a dark sky, seen past blurred lights.",
+    "caption": "The Ariane 5 carrying the James Webb Space Telescope lifts off from Kourou, French Guiana, 25 December 2021."
+  },
+  {
+    "key": "person:nnamdi-azikiwe",
+    "file": "Nnamdi Azikiwe in Office, 1937.jpg",
+    "alt": "Nnamdi Azikiwe seated at a desk, writing.",
+    "caption": "Nnamdi Azikiwe in his office in 1937."
+  },
+  {
+    "key": "person:obafemi-awolowo",
+    "file": "Obafemi Awolowo.jpg",
+    "alt": "Portrait photograph of Obafemi Awolowo.",
+    "caption": "Obafemi Awolowo, photographed in 1959."
+  },
+  {
+    "key": "person:ahmadu-bello",
+    "file": "Sir Ahmadu Bello (1959).jpg",
+    "alt": "Portrait photograph of Ahmadu Bello.",
+    "caption": "Sir Ahmadu Bello, photographed in 1959."
+  },
+  {
+    "key": "person:fela-kuti",
+    "file": "Fela Kuti circa 1986.jpg",
+    "alt": "Fela Kuti, bare-chested, raising both fists above his head.",
+    "caption": "Fela Kuti in a 1986 publicity photograph."
+  },
+  {
+    "key": "person:chinua-achebe",
+    "file": "Chinua Achebe - Buffalo 25Sep2008 crop.jpg",
+    "alt": "Portrait photograph of Chinua Achebe.",
+    "caption": "Chinua Achebe speaking in Buffalo, New York, 25 September 2008."
+  },
+  {
+    "key": "person:wole-soyinka",
+    "file": "Wole Soyinka in 2018.jpg",
+    "alt": "Portrait photograph of Wole Soyinka.",
+    "caption": "Wole Soyinka in 2018."
+  },
+  {
+    "key": "person:ngozi-okonjo-iweala",
+    "file": "Ngozi Okonjo-Iweala - 2020 - 02.jpg",
+    "alt": "Ngozi Okonjo-Iweala speaking at a conference table.",
+    "caption": "Ngozi Okonjo-Iweala at the World Trade Organization, July 2020."
+  },
+  {
+    "key": "person:chimamanda-ngozi-adichie",
+    "file": "Chimamanda Ngozi Adichie 9374.JPG",
+    "alt": "Portrait photograph of Chimamanda Ngozi Adichie.",
+    "caption": "Chimamanda Ngozi Adichie in 2013."
+  },
+  {
+    "key": "person:kwame-nkrumah",
+    "file": "Kwame Nkrumah (JFKWHP-AR6409-A).jpg",
+    "alt": "Portrait photograph of Kwame Nkrumah.",
+    "caption": "Kwame Nkrumah at the White House, 8 March 1961."
+  },
+  {
+    "key": "person:nelson-mandela",
+    "file": "Nelson Mandela-2008 (edit).jpg",
+    "alt": "Portrait photograph of Nelson Mandela.",
+    "caption": "Nelson Mandela in 2008."
+  },
+  {
+    "key": "person:patrice-lumumba",
+    "file": "Patrice Lumumba, 1960.jpg",
+    "alt": "Portrait photograph of Patrice Lumumba.",
+    "caption": "Patrice Lumumba in 1960."
+  },
+  {
+    "key": "person:haile-selassie",
+    "file": "Haile Selassie in full dress (cropped).jpg",
+    "alt": "Portrait photograph of Haile Selassie.",
+    "caption": "Emperor Haile Selassie in dress uniform."
+  },
+  {
+    "key": "person:wangari-maathai",
+    "file": "Wangari Maathai in Nairobi.jpg",
+    "alt": "Portrait photograph of Wangari Maathai.",
+    "caption": "Wangari Maathai in Nairobi, 2006."
+  },
+  {
+    "key": "person:miriam-makeba",
+    "file": "Miriam Makeba 2011.jpg",
+    "alt": "Miriam Makeba singing into a microphone on stage.",
+    "caption": "Miriam Makeba in performance."
+  },
+  {
+    "key": "person:kofi-annan",
+    "file": "Kofi Annan 2012 (cropped).jpg",
+    "alt": "Portrait photograph of Kofi Annan.",
+    "caption": "Kofi Annan in Geneva, 2012."
+  },
+  {
+    "key": "person:ellen-johnson-sirleaf",
+    "file": "Ellen Johnson-Sirleaf, April 2010.jpg",
+    "alt": "Portrait photograph of Ellen Johnson Sirleaf.",
+    "caption": "Ellen Johnson Sirleaf in April 2010."
+  },
+  {
+    "key": "person:desmond-tutu",
+    "file": "Desmond Tutu 2013-10-23 001.jpg",
+    "alt": "Portrait photograph of Desmond Tutu.",
+    "caption": "Desmond Tutu in October 2013."
+  },
+  {
+    "key": "person:julius-nyerere",
+    "file": "Julius Nyerere cropped.jpg",
+    "alt": "Portrait photograph of Julius Nyerere.",
+    "caption": "Julius Nyerere, photographed around 1958–60."
+  },
+  {
+    "key": "person:albert-einstein",
+    "file": "Albert Einstein Head.jpg",
+    "alt": "Portrait photograph of Albert Einstein.",
+    "caption": "Albert Einstein, photographed at Princeton in 1947."
+  },
+  {
+    "key": "person:marie-curie",
+    "file": "Marie Curie c1920.jpg",
+    "alt": "Portrait photograph of Marie Curie.",
+    "caption": "Marie Curie, around 1920."
+  },
+  {
+    "key": "person:mahatma-gandhi",
+    "file": "Mahatma-Gandhi, studio, 1931.jpg",
+    "alt": "Portrait photograph of Mohandas Gandhi.",
+    "caption": "Mohandas Gandhi in a London studio portrait, 1931."
+  },
+  {
+    "key": "person:martin-luther-king-jr",
+    "file": "Martin Luther King - March on Washington.jpg",
+    "alt": "Martin Luther King Jr. with the crowd of the March on Washington behind him.",
+    "caption": "Martin Luther King Jr. at the March on Washington, 28 August 1963."
+  },
+  {
+    "key": "person:alan-turing",
+    "file": "Alan Turing Aged 16.jpg",
+    "alt": "Portrait photograph of Alan Turing.",
+    "caption": "Alan Turing aged sixteen."
+  },
+  {
+    "key": "person:grace-hopper",
+    "file": "Commodore Grace M. Hopper, USN (covered).jpg",
+    "alt": "Portrait photograph of Grace Hopper.",
+    "caption": "Commodore Grace Hopper, United States Navy, January 1984."
+  },
+  {
+    "key": "person:yuri-gagarin",
+    "file": "Yuri Gagarin (1961) - Restoration.jpg",
+    "alt": "Portrait photograph of Yuri Gagarin.",
+    "caption": "Yuri Gagarin in July 1961."
+  },
+  {
+    "key": "person:katherine-johnson",
+    "file": "Katherine Johnson 1983.jpg",
+    "alt": "Portrait photograph of Katherine Johnson.",
+    "caption": "Katherine Johnson at NASA, 1983."
+  },
+  {
+    "key": "person:tim-berners-lee",
+    "file": "Sir Tim Berners-Lee (cropped).jpg",
+    "alt": "Portrait photograph of Tim Berners-Lee.",
+    "caption": "Tim Berners-Lee in 2014."
+  },
+  {
+    "key": "person:rosalind-franklin",
+    "file": "Rosalind Franklin.jpg",
+    "alt": "Rosalind Franklin looking into a microscope.",
+    "caption": "Rosalind Franklin at work, 1955."
+  },
+  {
+    "key": "person:frida-kahlo",
+    "file": "Frida Kahlo, by Guillermo Kahlo.jpg",
+    "alt": "Portrait photograph of Frida Kahlo.",
+    "caption": "Frida Kahlo, photographed by her father Guillermo Kahlo in 1932."
+  },
+  {
+    "key": "person:bob-marley",
+    "file": "Bob-Marley.jpg",
+    "alt": "Bob Marley singing at a microphone with a guitar, on stage.",
+    "caption": "Bob Marley in concert at Dalymount Park, Dublin, 6 July 1980."
+  },
+  {
+    "key": "person:muhammad-ali",
+    "file": "Muhammad Ali NYWTS.jpg",
+    "alt": "Portrait photograph of Muhammad Ali.",
+    "caption": "Muhammad Ali in 1967."
+  },
+  {
+    "key": "person:pele",
+    "file": "Pele con brasil (cropped).jpg",
+    "alt": "Portrait photograph of Pelé.",
+    "caption": "Pelé with the Brazil national team, 1970."
+  },
+  {
+    "key": "person:steve-jobs",
+    "file": "Steve Jobs Headshot 2010-CROP.jpg",
+    "alt": "Steve Jobs holding up a white iPhone.",
+    "caption": "Steve Jobs in June 2010."
+  },
+  {
+    "key": "person:mikhail-gorbachev",
+    "file": "Mikhail Gorbachev 1987.jpg",
+    "alt": "Portrait photograph of Mikhail Gorbachev.",
+    "caption": "Mikhail Gorbachev at the White House, 8 December 1987."
+  },
+  {
+    "key": "person:indira-gandhi",
+    "file": "Indira Gandhi 1977.jpg",
+    "alt": "Portrait photograph of Indira Gandhi.",
+    "caption": "Indira Gandhi in 1977."
+  },
+  {
+    "key": "person:tu-youyou",
+    "file": "Tu Youyou 5012-1-2015.jpg",
+    "alt": "Portrait photograph of Tu Youyou.",
+    "caption": "Tu Youyou in Stockholm, December 2015."
+  },
+  {
+    "key": "person:malala-yousafzai",
+    "file": "Malala Yousafzai at Girl Summit 2014.jpg",
+    "alt": "Portrait photograph of Malala Yousafzai.",
+    "caption": "Malala Yousafzai at the Girl Summit in London, July 2014."
+  },
+  {
+    "key": "person:akira-kurosawa",
+    "file": "Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+    "alt": "Portrait photograph of Akira Kurosawa.",
+    "caption": "Akira Kurosawa on the set of Seven Samurai, 1953."
+  },
+  {
+    "key": "person:neil-armstrong",
+    "file": "Neil Armstrong pose.jpg",
+    "alt": "Neil Armstrong in his spacesuit, helmet on the table beside him, before a picture of the Moon.",
+    "caption": "Neil Armstrong's official Apollo 11 portrait, July 1969."
+  },
+  {
+    "key": "tech:eniac",
+    "file": "Eniac.jpg",
+    "alt": "Two operators at the wall-sized panels of the ENIAC computer.",
+    "caption": "ENIAC at the US Army's Ballistic Research Laboratory, around 1947."
+  },
+  {
+    "key": "tech:ibm-system-360",
+    "file": "IBM System360 Model 30.jpg",
+    "alt": "The red-and-grey console of an IBM System/360 with rows of lights and dials.",
+    "caption": "An IBM System/360 Model 30."
+  },
+  {
+    "key": "tech:altair-8800",
+    "file": "Altair 8800 Computer.jpg",
+    "alt": "A blue metal box with rows of toggle switches and red lights on the front.",
+    "caption": "The MITS Altair 8800."
+  },
+  {
+    "key": "tech:apple-ii",
+    "file": "Apple II typical configuration 1977.png",
+    "alt": "An Apple II computer with a monitor on top and two cassette-era peripherals.",
+    "caption": "An Apple II in a typical 1977 configuration."
+  },
+  {
+    "key": "tech:ibm-pc-5150",
+    "file": "Ibm pc 5150.jpg",
+    "alt": "A beige desktop computer with two floppy drives, a monochrome monitor and a keyboard.",
+    "caption": "The IBM Personal Computer, model 5150."
+  },
+  {
+    "key": "tech:apple-macintosh",
+    "file": "Macintosh 128k transparency.png",
+    "alt": "A small upright beige computer with a built-in screen, keyboard and mouse.",
+    "caption": "The original Apple Macintosh."
+  },
+  {
+    "key": "tech:motorola-dynatac-8000x",
+    "file": "DynaTAC8000X.jpg",
+    "alt": "A large brick-shaped handheld telephone with a rubber antenna.",
+    "caption": "The Motorola DynaTAC 8000X."
+  },
+  {
+    "key": "tech:ibm-simon",
+    "file": "IBM Simon Personal Communicator.png",
+    "alt": "A tall black handset with a large monochrome touchscreen.",
+    "caption": "The IBM Simon Personal Communicator."
+  },
+  {
+    "key": "tech:nokia-3310",
+    "file": "Nokia 3310 blue.jpg",
+    "alt": "A small dark blue mobile phone with a monochrome screen.",
+    "caption": "The Nokia 3310."
+  },
+  {
+    "key": "tech:apple-iphone",
+    "file": "Original iPhone docked.jpg",
+    "alt": "A first-generation iPhone standing in its dock.",
+    "caption": "The first-generation iPhone."
+  },
+  {
+    "key": "tech:arpanet",
+    "file": "Interface Message Processor Front Panel.jpg",
+    "alt": "The front panel of a grey cabinet-sized machine covered in switches and lights.",
+    "caption": "Front panel of an ARPANET Interface Message Processor."
+  },
+  {
+    "key": "tech:world-wide-web",
+    "file": "First Web Server.jpg",
+    "alt": "A black NeXT computer displayed in a museum case.",
+    "caption": "The first web server, a NeXT computer at CERN."
+  },
+  {
+    "key": "tech:atari-2600",
+    "file": "Atari-2600-Wood-4Sw-Set.jpg",
+    "alt": "A wood-panelled games console with a joystick.",
+    "caption": "The Atari 2600 with its joystick."
+  },
+  {
+    "key": "tech:nintendo-famicom-nes",
+    "file": "NES-Console-Set.jpg",
+    "alt": "A grey box-shaped games console with a rectangular controller.",
+    "caption": "The Nintendo Entertainment System."
+  },
+  {
+    "key": "tech:nintendo-game-boy",
+    "file": "Game-Boy-FL.jpg",
+    "alt": "A grey handheld games console with a small green-tinted screen.",
+    "caption": "The original Nintendo Game Boy."
+  },
+  {
+    "key": "tech:sony-playstation",
+    "file": "PSX-Console-wController.jpg",
+    "alt": "A grey games console with a round lid and a controller.",
+    "caption": "The original Sony PlayStation."
+  },
+  {
+    "key": "tech:nintendo-wii",
+    "file": "Wii-console.jpg",
+    "alt": "A slim white games console standing upright with a remote-shaped controller.",
+    "caption": "The Nintendo Wii with its remote."
+  },
+  {
+    "key": "tech:wright-flyer",
+    "file": "First flight2.jpg",
+    "alt": "A biplane just off the ground on a sandy plain.",
+    "caption": "The Wright Flyer on its first flight, 17 December 1903."
+  },
+  {
+    "key": "tech:ford-model-t",
+    "file": "1925 Ford Model T touring.jpg",
+    "alt": "A black open-topped early motor car.",
+    "caption": "A 1925 Ford Model T touring car."
+  },
+  {
+    "key": "tech:boeing-747",
+    "file": "Boeing 747 rollout (3).jpg",
+    "alt": "A very large airliner outside a hangar, surrounded by a crowd.",
+    "caption": "The roll-out of the first Boeing 747 at Everett, Washington, 30 September 1968."
+  },
+  {
+    "key": "tech:m-pesa",
+    "file": "M-Pesa Kenyan Kiosk.JPG",
+    "alt": "A small green-painted roadside kiosk with M-Pesa signs.",
+    "caption": "An M-Pesa agent's kiosk in Kenya."
+  },
+  {
+    "key": "era:ancient-world",
+    "file": "All Gizah Pyramids.jpg",
+    "alt": "The pyramids of Giza seen across the desert.",
+    "caption": "The pyramids of Giza, Egypt, built in the twenty-sixth century BCE."
+  },
+  {
+    "key": "era:classical-age:africa",
+    "file": "Nok sculpture Louvre 70-1998-11-1.jpg",
+    "alt": "A terracotta figure with an elongated head and elaborately detailed features.",
+    "caption": "A terracotta sculpture of the Nok culture of central Nigeria, in the Louvre."
+  },
+  {
+    "key": "era:medieval-world",
+    "file": "Great Mosque of Djenné 1.jpg",
+    "alt": "A large mud-brick mosque with three towers studded with wooden beams.",
+    "caption": "The Great Mosque of Djenné, Mali. The present building dates from 1907, on the site of a much older mosque."
+  },
+  {
+    "key": "era:medieval-world:africa",
+    "file": "Bete Giyorgis 03.jpg",
+    "alt": "A cross-shaped church cut down into solid rock.",
+    "caption": "The rock-hewn church of Bete Giyorgis at Lalibela, Ethiopia."
+  },
+  {
+    "key": "era:early-modern-world:africa",
+    "file": "Benin Bronzes at the British Museum.jpg",
+    "alt": "Rows of cast brass plaques showing figures in relief, mounted on a museum wall.",
+    "caption": "Brass plaques from the royal palace of Benin, displayed in the British Museum. They were taken during the British expedition of 1897."
+  },
+  {
+    "key": "era:twentieth-century",
+    "file": "Aldrin Apollo 11 original.jpg",
+    "alt": "An astronaut standing on the Moon.",
+    "caption": "Buzz Aldrin on the Moon, July 1969."
+  }
+]
