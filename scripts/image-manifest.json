@@ -922,5 +922,197 @@
     "file": "Books about ChatGPT in Osaka bookstore.jpg",
     "alt": "Bookshop shelves filled with Japanese-language books about ChatGPT.",
     "caption": "Books about ChatGPT on sale in a bookshop in Osaka, Japan, April 2024."
+  },
+  {
+    "key": "tech:imac-g3",
+    "file": "IMac G3 Bondi Blue, three-quarters view.png",
+    "alt": "A rounded, translucent blue-green and white all-in-one computer.",
+    "caption": "An original iMac in Bondi Blue, 1998."
+  },
+  {
+    "key": "tech:raspberry-pi-model-b",
+    "file": "Front of Raspberry Pi.jpg",
+    "alt": "A bare green circuit board the size of a credit card, with USB, video and audio connectors.",
+    "caption": "An early Raspberry Pi Model B, photographed in April 2012."
+  },
+  {
+    "key": "tech:nokia-1011",
+    "file": "Nokia 1011.jpg",
+    "alt": "A dark grey handset with a short aerial, a small monochrome screen and a numeric keypad.",
+    "caption": "The Nokia 1011, the first mass-produced GSM phone, launched in 1992."
+  },
+  {
+    "key": "tech:blackberry-5810",
+    "file": "RIM BlackBerry R957M (2000).jpg",
+    "alt": "A black handheld device with a monochrome screen above a small full keyboard.",
+    "caption": "A RIM BlackBerry 957 of 2000, the email handheld that preceded the phone-capable 5810."
+  },
+  {
+    "key": "tech:htc-dream",
+    "file": "HTC Dream Orange FR.jpeg",
+    "alt": "A white smartphone with its screen slid sideways to reveal a full keyboard.",
+    "caption": "The HTC Dream, sold in the United States as the T-Mobile G1: the first commercial Android phone, 2008."
+  },
+  {
+    "key": "tech:samsung-galaxy-s10-5g",
+    "file": "Samsung S10 Phone.png",
+    "alt": "Two black smartphones with screens that reach almost to the edges, each with a small camera cut-out.",
+    "caption": "Phones of the Samsung Galaxy S10 family, 2019."
+  },
+  {
+    "key": "tech:tcp-ip",
+    "file": "VintCerfJI3.jpg",
+    "alt": "Vint Cerf, bearded and in a three-piece suit, seated at a conference table.",
+    "caption": "Vint Cerf, who designed TCP/IP with Robert Kahn, photographed in 2007."
+  },
+  {
+    "key": "tech:ncsa-mosaic",
+    "file": "NCSA Mosaic Browser Screenshot.png",
+    "alt": "A grey browser window with a menu bar, an address field and a simple page showing the NCSA logo.",
+    "caption": "The NCSA Mosaic browser displaying a web page."
+  },
+  {
+    "key": "tech:wi-fi-and-broadband",
+    "file": "Netgear-Nighthawk-AC1900-WiFi-Router.jpg",
+    "alt": "A black home router with three upright aerials.",
+    "caption": "A home Wi-Fi router of the 2010s."
+  },
+  {
+    "key": "tech:undersea-cables-west-africa",
+    "file": "Cable Ship - Global Sentinel - Tyco Telecom.jpg",
+    "alt": "A long white ship with cable-handling gear at its stern, seen offshore beyond breaking waves.",
+    "caption": "The cable ship Global Sentinel in 2008. Ships like this lay and repair the submarine cables that carry almost all intercontinental internet traffic."
+  },
+  {
+    "key": "tech:social-web",
+    "file": "2011 Egyptian protests Facebook & jan25 card.jpg",
+    "alt": "A protester holds a hand-painted sign reading Facebook, #jan25, The Egyptian Social Network.",
+    "caption": "A sign held up in Cairo during the Egyptian protests, 1 February 2011."
+  },
+  {
+    "key": "tech:mobile-internet",
+    "file": "Huawei E5756.JPG",
+    "alt": "A small black pocket-sized mobile broadband hotspot.",
+    "caption": "A pocket mobile-broadband hotspot, photographed in 2013. Devices like this and the smartphone put the internet on mobile networks."
+  },
+  {
+    "key": "tech:dartmouth-workshop",
+    "file": "BakerLibrary.jpg",
+    "alt": "A red-brick library with a white clock tower above a green lawn.",
+    "caption": "Baker Library at Dartmouth College, New Hampshire. The 1956 summer workshop that named the field was held at the college."
+  },
+  {
+    "key": "tech:eliza",
+    "file": "ELIZA conversation.png",
+    "alt": "A text-only screen showing a typed conversation between a user and the ELIZA program.",
+    "caption": "A conversation with a later re-implementation of ELIZA, Joseph Weizenbaum's 1966 program."
+  },
+  {
+    "key": "tech:mycin",
+    "file": "Edward H. Shortliffe.jpg",
+    "alt": "Portrait of Edward Shortliffe, in glasses and a dark suit.",
+    "caption": "Edward Shortliffe, who developed MYCIN at Stanford University in the 1970s."
+  },
+  {
+    "key": "tech:deep-blue",
+    "file": "Deep Blue.jpg",
+    "alt": "A tall black IBM computer cabinet on display in a museum.",
+    "caption": "One of the cabinets of IBM’s Deep Blue on museum display, photographed in 2007."
+  },
+  {
+    "key": "tech:alphago",
+    "file": "FloorGoban.JPG",
+    "alt": "A wooden Go board on short legs, covered with black and white stones.",
+    "caption": "A game of Go in progress on a traditional floor board. This is not a photograph of an AlphaGo match."
+  },
+  {
+    "key": "tech:transformer",
+    "file": "Nvidia@16nm@Pascal@GP100@Tesla P100@T Taiwan 1912A1 PN9G70.S6W GP100-897-A1 DSCx01@SWIR.jpg",
+    "alt": "A close-up of a large silver computer chip mounted on a circuit board.",
+    "caption": "An Nvidia Tesla P100 graphics processor. The original Transformer models were trained on eight of these chips."
+  },
+  {
+    "key": "tech:chatgpt",
+    "file": "Books about ChatGPT in Osaka bookstore.jpg",
+    "alt": "Bookshop shelves filled with Japanese-language books about ChatGPT.",
+    "caption": "Books about ChatGPT on sale in a bookshop in Osaka, Japan, April 2024."
+  },
+  {
+    "key": "tech:pong",
+    "file": "Signed Pong Cabinet.jpg",
+    "alt": "A wood-panelled arcade cabinet with a yellow front marked Pong.",
+    "caption": "An original Pong arcade cabinet of 1972."
+  },
+  {
+    "key": "tech:smartphone-gaming",
+    "file": "Playing with smartphone.jpg",
+    "alt": "Two hands hold a smartphone sideways, playing a simple game with spaceships.",
+    "caption": "Playing a game on a smartphone, 2016."
+  },
+  {
+    "key": "tech:nintendo-switch",
+    "file": "Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+    "alt": "A tablet-like console with a blue controller attached on the left and a red one on the right.",
+    "caption": "The Nintendo Switch with its detachable Joy-Con controllers, 2017."
+  },
+  {
+    "key": "tech:de-havilland-comet",
+    "file": "Comet Prototype at Hatfield.jpg",
+    "alt": "A sleek four-engined jet airliner parked on an airfield.",
+    "caption": "The prototype de Havilland Comet at Hatfield, England, in October 1949."
+  },
+  {
+    "key": "tech:shinkansen-0-series",
+    "file": "Shinkansen Series0 R67 JNRcolor.jpg",
+    "alt": "A white and blue train with a rounded nose at a station platform.",
+    "caption": "A preserved 0 Series Shinkansen in its original livery, photographed in 2008, its last year in service."
+  },
+  {
+    "key": "tech:nissan-leaf",
+    "file": "2011 Nissan Leaf SL -- 10-28-2011.jpg",
+    "alt": "A white five-door hatchback in a car park.",
+    "caption": "A 2011 Nissan Leaf, the first model year."
+  },
+  {
+    "key": "tech:addis-ababa-djibouti-railway",
+    "file": "The Addis Ababa–Djibouti Railway, near Dasbiyo.jpg",
+    "alt": "A long train crosses a dry, scrub-covered plain under a wide sky.",
+    "caption": "A train on the Addis Ababa–Djibouti Railway near Dasbiyo, Djibouti, in 2022."
+  },
+  {
+    "key": "tech:telephone",
+    "file": "AGBell Notebook.jpg",
+    "alt": "Two pages of a handwritten notebook with a small sketch of an apparatus.",
+    "caption": "Alexander Graham Bell's laboratory notebook for March 1876, recording his first successful telephone experiment."
+  },
+  {
+    "key": "tech:radio",
+    "file": "Marconi at newfoundland.jpg",
+    "alt": "Men on a windy hillside struggle to raise a large kite.",
+    "caption": "Guglielmo Marconi's assistants raise the kite aerial at Signal Hill, Newfoundland, in December 1901."
+  },
+  {
+    "key": "tech:television",
+    "file": "John Logie Baird and Stooky Bill.png",
+    "alt": "A man in a tweed jacket leans into a mass of electrical apparatus beside two ventriloquist's dummy heads.",
+    "caption": "John Logie Baird with his experimental television apparatus and the dummy heads he used as subjects, 1926."
+  },
+  {
+    "key": "tech:email",
+    "file": "Ray Tomlinson.jpg",
+    "alt": "Ray Tomlinson, with a beard and glasses, in a checked shirt.",
+    "caption": "Ray Tomlinson, who sent the first network email in 1971, photographed in 2004."
+  },
+  {
+    "key": "tech:sms",
+    "file": "CSIRO ScienceImage 2935 Nokia mobile phone.jpg",
+    "alt": "A hand holds a small grey Nokia mobile phone with a monochrome screen.",
+    "caption": "A Nokia handset photographed in 2000, when text messaging was becoming a mass habit."
+  },
+  {
+    "key": "tech:whatsapp",
+    "file": "Online N'ko classroom via WhatsApp (cropped).jpg",
+    "alt": "A hand holds a smartphone showing a WhatsApp group chat.",
+    "caption": "A language class conducted in a WhatsApp group, 2019."
   }
 ]
