@@ -1235,5 +1235,39 @@
     "credit": "Neil Armstrong",
     "license": "Public domain",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"
+  },
+  "decade:1930s": {
+    "file": "Lange-MigrantMother02.jpg",
+    "src": "/archive/decade-1930s.jpg",
+    "width": 1231,
+    "height": 1600,
+    "alt": "A worried woman looks into the distance, hand at her chin, with two children hiding their faces against her shoulders.",
+    "caption": "Migrant Mother: Florence Owens Thompson and her children at a pea-pickers' camp in Nipomo, California, photographed by Dorothea Lange in March 1936.",
+    "credit": "Dorothea Lange",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lange-MigrantMother02.jpg"
+  },
+  "decade:1970s": {
+    "file": "The Earth seen from Apollo 17.jpg",
+    "src": "/archive/decade-1970s.jpg",
+    "width": 1280,
+    "height": 1281,
+    "alt": "The whole Earth seen from space, with Africa, Arabia and the Antarctic ice cap in full sunlight.",
+    "caption": "The Blue Marble: Earth photographed by the crew of Apollo 17 on 7 December 1972.",
+    "credit": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+  },
+  "decade:2010s": {
+    "file": "Tahrir Square - February 9, 2011.png",
+    "src": "/archive/decade-2010s.jpg",
+    "width": 1280,
+    "height": 797,
+    "alt": "A large crowd and rows of protest tents fill a city square at dusk, with office blocks behind.",
+    "caption": "Protesters fill Tahrir Square, Cairo, on 9 February 2011, two days before President Hosni Mubarak resigned.",
+    "credit": "Jonathan Rashad",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tahrir_Square_-_February_9,_2011.png"
   }
 }

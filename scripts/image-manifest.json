@@ -646,5 +646,23 @@
     "file": "Aldrin Apollo 11 original.jpg",
     "alt": "An astronaut standing on the Moon.",
     "caption": "Buzz Aldrin on the Moon, July 1969."
+  },
+  {
+    "key": "decade:1930s",
+    "file": "Lange-MigrantMother02.jpg",
+    "alt": "A worried woman looks into the distance, hand at her chin, with two children hiding their faces against her shoulders.",
+    "caption": "Migrant Mother: Florence Owens Thompson and her children at a pea-pickers' camp in Nipomo, California, photographed by Dorothea Lange in March 1936."
+  },
+  {
+    "key": "decade:1970s",
+    "file": "The Earth seen from Apollo 17.jpg",
+    "alt": "The whole Earth seen from space, with Africa, Arabia and the Antarctic ice cap in full sunlight.",
+    "caption": "The Blue Marble: Earth photographed by the crew of Apollo 17 on 7 December 1972."
+  },
+  {
+    "key": "decade:2010s",
+    "file": "Tahrir Square - February 9, 2011.png",
+    "alt": "A large crowd and rows of protest tents fill a city square at dusk, with office blocks behind.",
+    "caption": "Protesters fill Tahrir Square, Cairo, on 9 February 2011, two days before President Hosni Mubarak resigned."
   }
 ]
