@@ -20,14 +20,17 @@ import { onThisDayEntries } from "@/content/on-this-day";
 import { civilizations as civilizationData } from "@/content/civilizations";
 import { lifeFeatures as lifeData } from "@/content/everyday-life";
 import { journeys as journeyData } from "@/content/journeys";
+import { civilizationSites, eventPlaces, unplacedEvents } from "@/content/places";
 import imageIndex from "@/content/images.generated.json";
 import { dateSortKey, decadeSlugOf, formatDate, monthDayKey, parseDate } from "./dates";
 import type {
   ArchiveImage,
   Civilization,
+  CivilizationSites,
   Decade,
   Era,
   EventCategory,
+  EventPlace,
   HistoricalEvent,
   Journey,
   JourneyStep,
@@ -535,4 +538,39 @@ export function buildSearchIndex(): SearchRecord[] {
       keywords: "era age period long view",
     })),
   ];
+}
+
+/* ───────────────────────────── Atlas ───────────────────────────── */
+
+export function placeOfEvent(slug: string): EventPlace | undefined {
+  return eventPlaces[slug];
+}
+
+export function sitesOfCivilization(slug: string): CivilizationSites | undefined {
+  return civilizationSites[slug];
+}
+
+export { unplacedEvents };
+
+/* ───────────────────────── Landmarks and lifetimes ───────────────────────── */
+
+const inboundLinks = new Map<string, number>();
+for (const e of events) for (const r of e.related) inboundLinks.set(r, (inboundLinks.get(r) ?? 0) + 1);
+
+/** How strongly the rest of the archive points at an event: related links plus journey stops. */
+export function eventWeight(slug: string): number {
+  return (inboundLinks.get(slug) ?? 0) + journeysThrough("event", slug).length * 2;
+}
+
+/** True for the events most of the archive leans on. */
+export function isLandmark(slug: string): boolean {
+  return eventWeight(slug) >= 7;
+}
+
+/** Events that began between two years, inclusive, in order. */
+export function eventsBetween(from: number, to: number): HistoricalEvent[] {
+  return events.filter((e) => {
+    const y = eventYear(e);
+    return y >= from && y <= to;
+  });
 }

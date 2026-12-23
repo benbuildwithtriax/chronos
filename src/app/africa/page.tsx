@@ -6,7 +6,11 @@ import { ImageCredit } from "@/components/archive-figure";
 import { EventCard } from "@/components/event-card";
 import { Reveal } from "@/components/motion";
 import { PageHero, SectionHeading } from "@/components/page-hero";
+import { AfricaAtlas } from "@/components/atlas/africa-atlas";
+import mapMeta from "@/content/world-map.generated.json";
+import { atlasStates } from "@/lib/atlas";
 import { civilizations, events, getImage, getJourney } from "@/lib/content";
+import { AFRICA_BOX, MAP } from "@/lib/geo";
 
 export const metadata: Metadata = {
   title: "Africa Through Time",
@@ -34,6 +38,22 @@ export default function AfricaPage() {
         lede="African history did not begin with colonial rule and is not only a story of conflict. This gallery starts five thousand years back, with kingdoms, trading cities, scholars and artists, and follows the thread to the present."
         trail={[{ label: "Africa through time", href: "/africa" }]}
       />
+      <section aria-labelledby="where-when" id="atlas" className="container-page mb-24">
+        <SectionHeading
+          id="where-when"
+          eyebrow="Where and when"
+          title="Five thousand years on one map"
+          lede="Move the year to see which states and trading worlds were under way together. Choose one to find its capitals and towns."
+          action={
+            <Link href="/atlas?view=africa" className="link-gold text-sm">
+              Africa since 1900, on the Atlas
+            </Link>
+          }
+        />
+        <div className="mt-12">
+          <AfricaAtlas states={atlasStates()} box={AFRICA_BOX} map={{ land: MAP.land, rivers: MAP.rivers }} rivers={mapMeta.rivers} />
+        </div>
+      </section>
       <div className="container-page">
         <SectionHeading
           eyebrow="Before the modern era"

@@ -1,0 +1,14 @@
+{
+  "source": "Natural Earth 1:110m land and 1:50m rivers (public domain), Equal Earth projection",
+  "width": 1000,
+  "height": 487,
+  "rivers": [
+    "Benue",
+    "Congo",
+    "Limpopo",
+    "Niger",
+    "Nile",
+    "Orange",
+    "Zambezi"
+  ]
+}

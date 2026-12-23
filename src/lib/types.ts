@@ -415,3 +415,24 @@ export interface Journey {
   intro: string[];
   steps: JourneyStep[];
 }
+
+/** A point on the Atlas. Decimal degrees; south and west are negative. */
+export interface Place {
+  name: string;
+  lat: number;
+  lon: number;
+}
+
+/** Where an event is marked on the Atlas. */
+export interface EventPlace extends Place {
+  /** Set when the marker stands for something wider than the point: a country, a region, several cities. */
+  area?: string;
+}
+
+/** The sites of an Africa-gallery entry and the span it occupies on the Atlas's time band. */
+export interface CivilizationSites {
+  /** First and last years shown; negative for BCE. Follows the entry's own dating. */
+  from: number;
+  to: number;
+  sites: (Place & { note?: string })[];
+}
