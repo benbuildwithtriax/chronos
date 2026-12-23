@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { ArchiveFigure, Backdrop, ImageCredit } from "@/components/archive-figur
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Enter, Reveal } from "@/components/motion";
+import { Pager } from "@/components/pager";
 import { References } from "@/components/references";
 import { SectionNav } from "@/components/section-nav";
 import {
@@ -20,7 +21,7 @@ import {
   getImage,
   getPerson,
 } from "@/lib/content";
-import { decadeTheme } from "@/lib/decade-themes";
+import { decadeTheme, decadeVoice, type DecadeVoice } from "@/lib/decade-themes";
 import { absoluteUrl, site } from "@/lib/site";
 import type { ArchiveImage, DecadeItem } from "@/lib/types";
 
@@ -90,23 +91,118 @@ function Ledger({ items }: { items: DecadeItem[] }) {
   );
 }
 
-/** Plaques: a grid of short labelled panels. */
-function Plaques({ items, columns = 3 }: { items: DecadeItem[]; columns?: 2 | 3 }) {
+/** Chronicle: dates hung on a line, for a decade's inventions in the order they arrived. */
+function Chronicle({ items }: { items: DecadeItem[] }) {
   return (
-    <ul className={`grid gap-5 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
-      {items.map((item, i) => (
-        <li key={item.title} className="plaque flex flex-col p-6 md:p-7">
-          <p className="flex items-baseline justify-between gap-4 text-xs uppercase tracking-[0.18em] text-accent">
-            <span>{item.when ?? "Through the decade"}</span>
-            <span className="font-serif text-lg tracking-normal text-accent/50" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-          </p>
-          <ItemTitle item={item} className="mt-4 font-serif text-2xl leading-snug text-parchment" />
-          <p className="mt-3 text-sm leading-relaxed text-parchment/75">{item.text}</p>
+    <ol>
+      {items.map((item) => (
+        <li key={item.title} className="grid md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]">
+          <p className="display pb-2 text-4xl text-accent md:pr-10 md:text-right md:text-5xl">{item.when ?? "Through the decade"}</p>
+          <div className="relative ml-1.5 border-l border-accent/40 pb-12 pl-8 md:ml-0 md:pl-10">
+            <span className="absolute -left-[5px] top-3 h-[9px] w-[9px] rotate-45 bg-accent md:top-5" aria-hidden="true" />
+            <ItemTitle item={item} className="font-serif text-2xl leading-snug text-parchment md:pt-2 md:text-3xl" />
+            <p className="mt-2 max-w-[62ch] text-lg leading-relaxed text-parchment/75">{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Programme: the title leads, as on a record sleeve or a cinema bill. */
+function Programme({ items }: { items: DecadeItem[] }) {
+  return (
+    <ul className="border-t border-line-strong">
+      {items.map((item) => (
+        <li key={item.title} className="grid gap-x-14 gap-y-3 border-b border-line py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-baseline">
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-accent">{item.when ?? "Through the decade"}</p>
+            <ItemTitle item={item} className="mt-2 text-balance font-serif text-3xl italic leading-[1.15] text-parchment md:text-4xl" />
+          </div>
+          <p className="max-w-[60ch] leading-relaxed text-parchment/75">{item.text}</p>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Statements: each look of the decade as a headline with its explanation beside it, alternating sides. */
+function Statements({ items }: { items: DecadeItem[] }) {
+  return (
+    <ul className="space-y-12 md:space-y-16">
+      {items.map((item, n) => (
+        <li
+          key={item.title}
+          className={`grid gap-x-14 gap-y-4 md:grid-cols-2 md:items-end ${n % 2 ? "md:[&>*:first-child]:order-2 md:[&>*:first-child]:text-right" : ""}`}
+        >
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-accent">{item.when ?? "Through the decade"}</p>
+            <ItemTitle item={item} className="mt-2 text-balance font-serif text-4xl leading-[1.08] text-parchment md:text-5xl" />
+          </div>
+          <p className="max-w-[54ch] border-t border-line pt-4 leading-relaxed text-parchment/80">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Columns: numbered observations flowing down two columns, as in a journal. */
+function Columns({ items }: { items: DecadeItem[] }) {
+  return (
+    <ol className="gap-x-16 md:columns-2 md:[column-rule:1px_solid_var(--color-line)]">
+      {items.map((item, n) => (
+        <li key={item.title} className="mb-10 grid break-inside-avoid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
+          <span className="pt-0.5 font-serif text-xl tabular-nums text-accent/70" aria-hidden="true">
+            {String(n + 1).padStart(2, "0")}
+          </span>
+          <div>
+            <ItemTitle item={item} className="font-serif text-2xl leading-snug text-parchment" />
+            {item.when && <p className="mt-1 text-xs uppercase tracking-[0.18em] text-accent">{item.when}</p>}
+            <p className="mt-2 leading-relaxed text-parchment/75">{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+
+/** Section heading in the decade's own voice: engraved, poster or screen. */
+function SectionHeading({ id, index, label, voice }: { id: string; index: number; label: string; voice: DecadeVoice }) {
+  if (voice === "print") {
+    return (
+      <div className="border-b-[3px] border-double border-accent/50 pb-5 text-center">
+        <p className="font-serif text-xl tracking-[0.3em] text-accent" aria-hidden="true">
+          {ROMAN[index - 1] ?? index}
+        </p>
+        <h2 id={id} className="display mt-2 text-4xl text-parchment md:text-5xl">
+          {label}
+        </h2>
+      </div>
+    );
+  }
+  if (voice === "digital") {
+    return (
+      <div className="flex items-baseline gap-5 border-b border-accent/50 pb-4">
+        <span className="font-mono text-sm tabular-nums text-accent" aria-hidden="true">
+          {String(index).padStart(2, "0")}/
+        </span>
+        <h2 id={id} className="text-3xl font-light uppercase tracking-[0.14em] text-parchment md:text-4xl">
+          {label}
+        </h2>
+      </div>
+    );
+  }
+  return (
+    <div className="flex items-end gap-5">
+      <span className="display text-6xl leading-none text-transparent [-webkit-text-stroke:1px_var(--accent)] md:text-8xl" aria-hidden="true">
+        {String(index).padStart(2, "0")}
+      </span>
+      <h2 id={id} className="display pb-1 text-4xl italic text-parchment md:text-6xl">
+        {label}
+      </h2>
+    </div>
   );
 }
 
@@ -116,24 +212,19 @@ function SectionShell({
   label,
   children,
   image,
+  voice,
 }: {
   id: string;
   index: number;
   label: string;
   children: React.ReactNode;
   image?: ArchiveImage;
+  voice: DecadeVoice;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="container-page scroll-mt-36 py-14 md:py-20">
       <Reveal>
-        <div className="flex items-end gap-5">
-          <span className="display text-6xl leading-none text-accent/30 md:text-7xl" aria-hidden="true">
-            {String(index).padStart(2, "0")}
-          </span>
-          <h2 id={`${id}-h`} className="display pb-1 text-4xl text-parchment md:text-5xl">
-            {label}
-          </h2>
-        </div>
+        <SectionHeading id={`${id}-h`} index={index} label={label} voice={voice} />
       </Reveal>
       <Reveal className="mt-10" delay={0.05}>
         {image ? (
@@ -223,9 +314,10 @@ export default async function DecadePage({ params }: PageProps<"/decades/[slug]"
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-parchment/85">{decade.tagline}</p>
           </Enter>
           <Enter delay={0.2}>
-            <ul className="mt-8 flex flex-wrap gap-3" aria-label="Themes of the decade">
-              {decade.themes.map((t) => (
-                <li key={t} className="border border-accent/50 px-4 py-2 text-xs uppercase tracking-[0.18em] text-parchment">
+            <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-serif text-2xl italic text-parchment" aria-label="Themes of the decade">
+              {decade.themes.map((t, n) => (
+                <li key={t} className="flex items-center gap-5">
+                  {n > 0 && <span className="h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true" />}
                   {t}
                 </li>
               ))}
@@ -299,14 +391,22 @@ export default async function DecadePage({ params }: PageProps<"/decades/[slug]"
         const items = decade[s.key];
         if (!items.length) return null;
         const image = sectionImages[s.key];
-        const layout =
-          s.key === "technology" || s.key === "fashion" || s.key === "everydayLife" || s.key === "music"
-            ? "plaques"
-            : "ledger";
+        const body =
+          s.key === "technology" ? (
+            <Chronicle items={items} />
+          ) : s.key === "music" ? (
+            <Programme items={items} />
+          ) : s.key === "fashion" ? (
+            <Statements items={items} />
+          ) : s.key === "everydayLife" ? (
+            <Columns items={items} />
+          ) : (
+            <Ledger items={items} />
+          );
         return (
           <div key={s.key} className={i % 2 === 1 ? "border-y border-line bg-ink-950/60" : undefined}>
-            <SectionShell id={s.id} index={i + 1} label={s.label} image={image}>
-              {layout === "ledger" ? <Ledger items={items} /> : <Plaques items={items} columns={image ? 2 : 3} />}
+            <SectionShell id={s.id} index={i + 1} label={s.label} image={image} voice={decadeVoice(decade.startYear)}>
+              {body}
             </SectionShell>
           </div>
         );
@@ -432,38 +532,11 @@ export default async function DecadePage({ params }: PageProps<"/decades/[slug]"
         </ol>
       </nav>
 
-      <nav aria-label="Other decades" className="container-page mt-16 grid gap-px border border-line bg-line sm:grid-cols-2">
-        {previous ? (
-          <Link
-            href={`/decades/${previous.slug}`}
-            style={{ "--accent": decadeTheme(previous.slug).accent } as CSSProperties}
-            className="group bg-ink-900 p-8 transition-colors hover:bg-ink-850"
-          >
-            <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Travel back
-            </span>
-            <span className="display mt-3 block text-5xl text-accent">{previous.slug}</span>
-            <span className="mt-1 block font-serif text-xl text-parchment">{previous.title}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-        {next ? (
-          <Link
-            href={`/decades/${next.slug}`}
-            style={{ "--accent": decadeTheme(next.slug).accent } as CSSProperties}
-            className="group bg-ink-900 p-8 text-right transition-colors hover:bg-ink-850"
-          >
-            <span className="flex items-center justify-end gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              Travel forward <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <span className="display mt-3 block text-5xl text-accent">{next.slug}</span>
-            <span className="mt-1 block font-serif text-xl text-parchment">{next.title}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-      </nav>
+      <Pager
+        label="Other decades"
+        previous={previous ? { href: `/decades/${previous.slug}`, label: "Travel back", title: previous.slug, sub: previous.title, accent: decadeTheme(previous.slug).accent } : undefined}
+        next={next ? { href: `/decades/${next.slug}`, label: "Travel forward", title: next.slug, sub: next.title, accent: decadeTheme(next.slug).accent } : undefined}
+      />
     </article>
   );
 }

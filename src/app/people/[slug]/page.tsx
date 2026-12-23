@@ -203,12 +203,12 @@ export default async function PersonPage({ params }: PageProps<"/people/[slug]">
           <h2 id="more-people" className="eyebrow">
             More people
           </h2>
-          <ul className="mt-5 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-5 grid gap-x-12 border-t border-line-strong sm:grid-cols-2">
             {others.map((p) => (
-              <li key={p.slug} className="bg-ink-900">
-                <Link href={`/people/${p.slug}`} className="group block h-full p-6 hover:bg-ink-850">
-                  <span className="font-serif text-2xl leading-tight text-parchment group-hover:text-gold-bright">{p.name}</span>
-                  <span className="mt-1 block text-xs text-dim">{p.epithet}</span>
+              <li key={p.slug} className="border-b border-line">
+                <Link href={`/people/${p.slug}`} className="group grid gap-x-6 py-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-baseline">
+                  <span className="font-serif text-2xl leading-tight text-parchment group-hover:text-gold-bright md:text-3xl">{p.name}</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-dim lg:text-right">{p.epithet}</span>
                 </Link>
               </li>
             ))}

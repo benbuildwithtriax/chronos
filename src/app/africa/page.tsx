@@ -60,12 +60,12 @@ export default function AfricaPage() {
           title="Kingdoms, empires and trading worlds"
           lede="Fourteen histories, ordered by when each began. Every one separates what is well established from what historians still argue about, and says where the evidence is thin."
         />
-        <ol className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2" data-testid="civilization-list">
+        <ol className="mt-12 grid gap-x-14 gap-y-16 md:grid-cols-2" data-testid="civilization-list">
           {civilizations.map((c) => {
             const image = getImage(`civilization:${c.slug}`);
             return (
-              <Reveal as="li" key={c.slug} className="flex flex-col bg-ink-900">
-                <Link href={`/africa/${c.slug}`} className="group flex flex-1 flex-col p-7 transition-colors hover:bg-ink-850 md:p-9">
+              <Reveal as="li" key={c.slug} className="flex flex-col border-t border-line-strong pt-6">
+                <Link href={`/africa/${c.slug}`} className="group flex flex-1 flex-col">
                   {image && (
                     <span className="relative mb-6 block aspect-[16/9] overflow-hidden bg-ink-800">
                       <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className="photo photo-zoom object-cover" />
@@ -83,7 +83,7 @@ export default function AfricaPage() {
                 </Link>
                 {/* Credit sits outside the card link: a link cannot contain another link. */}
                 {image && (
-                  <p className="px-7 pb-4 text-[0.65rem] text-dim md:px-9">
+                  <p className="mt-3 text-[0.65rem] text-dim">
                     <ImageCredit image={image} />
                   </p>
                 )}

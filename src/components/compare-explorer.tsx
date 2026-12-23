@@ -181,7 +181,7 @@ export function CompareExplorer({ modes }: { modes: ModeConfig[] }) {
 
       <div className="mt-12" aria-live="polite" aria-busy={!ready && !failed}>
         {failed ? (
-          <div role="alert" className="plaque p-8 md:p-10" data-testid="compare-error">
+          <div role="alert" className="border-l-2 border-gold/50 pl-6 md:pl-10" data-testid="compare-error">
             <p className="font-serif text-2xl text-parchment">This comparison could not be loaded.</p>
             <p className="mt-2 text-sm text-muted">The connection may have dropped. Your choices are kept.</p>
             <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn btn-ghost mt-6">
@@ -204,7 +204,7 @@ function Skeleton() {
       <p className="sr-only">Loading the comparison…</p>
       <div className="grid gap-6 md:grid-cols-2" aria-hidden="true">
         {[0, 1].map((i) => (
-          <div key={i} className="plaque h-72 animate-pulse p-8 motion-reduce:animate-none">
+          <div key={i} className="h-72 animate-pulse border-t-2 border-line pt-7 motion-reduce:animate-none">
             <div className="h-16 w-40 bg-ink-800" />
             <div className="mt-6 h-5 w-3/4 bg-ink-800" />
             <div className="mt-3 h-5 w-1/2 bg-ink-800" />
@@ -247,7 +247,7 @@ function Comparison({ a, b, noun }: { a: CompareProfile; b: CompareProfile; noun
         {distance(a, b, noun)}
       </p>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2">
         <Summary profile={a} side="a" />
         <Summary profile={b} side="b" />
       </div>
@@ -269,7 +269,7 @@ function Comparison({ a, b, noun }: { a: CompareProfile; b: CompareProfile; noun
 
 function Summary({ profile, side }: { profile: CompareProfile; side: Side }) {
   return (
-    <article data-testid={`compare-summary-${side}`} className={`plaque flex flex-col border-t-2 p-7 md:p-9 ${SIDE_BORDER[side]}`}>
+    <article data-testid={`compare-summary-${side}`} className={`flex flex-col border-t-2 pt-7 ${SIDE_BORDER[side]}`}>
       <p className={`display text-6xl leading-none sm:text-7xl ${SIDE_TEXT[side]}`}>{profile.label}</p>
       {profile.title && <p className="mt-4 font-serif text-2xl leading-snug text-parchment">{profile.title}</p>}
       {profile.tagline && <p className="mt-2 text-sm leading-relaxed text-muted">{profile.tagline}</p>}

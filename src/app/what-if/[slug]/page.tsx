@@ -95,14 +95,22 @@ export default async function WhatIfScenarioPage({ params }: PageProps<"/what-if
           </ol>
         </Reveal>
 
-        <Reveal as="section" className="border border-dashed border-fuchsia-300/40 bg-fuchsia-300/[0.03] p-7 md:p-12">
-          <h2 className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-fuchsia-200">
-            <GitBranch className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> The point of departure · {s.divergence.date}
-          </h2>
-          <p className="mt-5 max-w-4xl text-balance font-serif text-3xl leading-snug text-parchment md:text-4xl">
-            {s.divergence.text}
-          </p>
-          <p className="mt-6 text-sm text-fuchsia-100/80">From here on, this page describes events that did not happen.</p>
+        {/* The hinge: the date is the anchor, the change beside it, dashed rules marking where the record stops. */}
+        <Reveal
+          as="section"
+          aria-labelledby="departure-h"
+          className="grid gap-x-14 gap-y-8 border-y border-dashed border-fuchsia-300/40 py-12 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:py-16"
+        >
+          <div>
+            <h2 id="departure-h" className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-fuchsia-200">
+              <GitBranch className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> The point of departure
+            </h2>
+            <p className="display mt-4 text-balance text-5xl text-fuchsia-100 md:text-6xl">{s.divergence.date}</p>
+          </div>
+          <div className="md:border-l md:border-dashed md:border-fuchsia-300/40 md:pl-14">
+            <p className="max-w-4xl text-balance font-serif text-3xl leading-snug text-parchment md:text-4xl">{s.divergence.text}</p>
+            <p className="mt-6 text-sm text-fuchsia-100/80">From here on, this page describes events that did not happen.</p>
+          </div>
         </Reveal>
 
         {/* The fork, drawn: one solid line for the record, one dashed for the branch that never was. */}
@@ -196,33 +204,37 @@ export default async function WhatIfScenarioPage({ params }: PageProps<"/what-if
           </ol>
         </section>
 
-        <div className="grid gap-12 lg:grid-cols-2">
-          <Reveal as="section" className="plaque p-7 md:p-9">
-            <h2 className="display text-3xl text-parchment">What would probably not have changed</h2>
+        <div className="grid gap-y-14 border-t border-line-strong pt-12 lg:grid-cols-2 lg:divide-x lg:divide-line">
+          <Reveal as="section" className="lg:pr-14">
+            <h2 className="display text-3xl text-parchment md:text-4xl">What would probably not have changed</h2>
             <p className="mt-2 text-sm text-muted">Forces larger than any single decision.</p>
-            <ul className="mt-6 space-y-4">
-              {s.constraints.map((c) => (
-                <li key={c} className="flex gap-3 leading-relaxed text-parchment/85">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+            <ol className="mt-8 space-y-6">
+              {s.constraints.map((c, n) => (
+                <li key={c} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 leading-relaxed text-parchment/85">
+                  <span className="font-serif text-xl text-gold-deep" aria-hidden="true">
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
                   {c}
                 </li>
               ))}
-            </ul>
+            </ol>
           </Reveal>
-          <Reveal as="section" className="plaque p-7 md:p-9" delay={0.06}>
+          <Reveal as="section" className="lg:pl-14" delay={0.06}>
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <h2 className="display text-3xl text-parchment">Why the question is fair</h2>
+              <h2 className="display text-3xl text-parchment md:text-4xl">Why the question is fair</h2>
               <CertaintyBadge kind="established" />
             </div>
             <p className="mt-2 text-sm text-muted">Documented near-misses and real scholarly debate.</p>
-            <ul className="mt-6 space-y-4">
-              {s.groundedIn.map((c) => (
-                <li key={c} className="flex gap-3 leading-relaxed text-parchment/85">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+            <ol className="mt-8 space-y-6">
+              {s.groundedIn.map((c, n) => (
+                <li key={c} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 leading-relaxed text-parchment/85">
+                  <span className="font-serif text-xl text-gold-deep" aria-hidden="true">
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
                   {c}
                 </li>
               ))}
-            </ul>
+            </ol>
           </Reveal>
         </div>
 
@@ -246,11 +258,12 @@ export default async function WhatIfScenarioPage({ params }: PageProps<"/what-if
           <h2 id="more-what-if" className="eyebrow">
             More scenarios
           </h2>
-          <ul className="mt-5 grid gap-px border border-line bg-line md:grid-cols-3">
+          <ul className="mt-5 border-t border-dashed border-fuchsia-300/40">
             {others.map((o) => (
-              <li key={o.slug} className="bg-ink-900">
-                <Link href={`/what-if/${o.slug}`} className="group block h-full p-6 hover:bg-ink-850">
-                  <span className="font-serif text-2xl leading-tight text-parchment group-hover:text-gold-bright">{o.title}</span>
+              <li key={o.slug} className="border-b border-dashed border-fuchsia-300/25">
+                <Link href={`/what-if/${o.slug}`} className="group grid gap-x-10 gap-y-1 py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline">
+                  <span className="text-xs uppercase tracking-[0.18em] text-fuchsia-100/80">{o.divergence.date}</span>
+                  <span className="text-balance font-serif text-3xl leading-tight text-parchment group-hover:text-gold-bright md:text-4xl">{o.title}</span>
                 </Link>
               </li>
             ))}

@@ -25,6 +25,18 @@ const themes: Record<string, DecadeTheme> = {
   "2020s": { accent: "#a896f5", motif: "motif-signal", mood: "Pandemic and machines that write" },
 };
 
+/**
+ * How a period set its own type: the engraved page before broadcasting, the
+ * poster and record sleeve of the broadcast decades, the screen after them.
+ * Decade pages take their section headings from it, so the 1920s and the
+ * 1990s do not read as the same template.
+ */
+export type DecadeVoice = "print" | "broadcast" | "digital";
+
+export function decadeVoice(startYear: number): DecadeVoice {
+  return startYear < 1950 ? "print" : startYear < 1980 ? "broadcast" : "digital";
+}
+
 const fallback: DecadeTheme = { accent: "#c9a55c", motif: "motif-engraving", mood: "" };
 
 export function decadeTheme(slug: string): DecadeTheme {

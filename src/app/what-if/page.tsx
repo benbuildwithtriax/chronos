@@ -31,24 +31,26 @@ export default function WhatIfPage() {
         </p>
       </PageHero>
       <div className="container-page">
-        <ol className="grid gap-6 md:grid-cols-2">
+        <ol className="border-t border-dashed border-fuchsia-300/40">
           {whatIfScenarios.map((s, i) => (
-            <Reveal as="li" key={s.slug} delay={(i % 2) * 0.06}>
-              <Link
-                href={`/what-if/${s.slug}`}
-                className="group flex h-full flex-col border border-dashed border-fuchsia-300/30 bg-ink-850 p-7 transition-colors hover:border-fuchsia-200/70 md:p-9"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-serif text-xl text-gold-deep">Scenario {String(i + 1).padStart(2, "0")}</span>
-                  <CertaintyBadge kind="hypothetical" />
+            <Reveal as="li" key={s.slug} delay={Math.min(i, 3) * 0.05} className="border-b border-dashed border-fuchsia-300/25">
+              <Link href={`/what-if/${s.slug}`} className="group grid gap-x-14 gap-y-6 py-12 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:py-16">
+                <div>
+                  <p className="font-serif text-xl text-gold-deep">Scenario {String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-5 text-[0.68rem] uppercase tracking-[0.2em] text-fuchsia-100/80">History departs</p>
+                  <p className="display mt-1 text-balance text-4xl text-fuchsia-100 md:text-5xl">{s.divergence.date}</p>
+                  <div className="mt-5">
+                    <CertaintyBadge kind="hypothetical" />
+                  </div>
                 </div>
-                <h2 className="display mt-8 text-balance text-4xl text-parchment group-hover:text-gold-bright">{s.title}</h2>
-                <p className="mt-4 flex-1 leading-relaxed text-muted">{s.summary}</p>
-                <p className="mt-6 text-xs uppercase tracking-[0.18em] text-dim">Point of departure · {s.divergence.date}</p>
-                <p className="mt-6 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold">
-                  Explore the scenario
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </p>
+                <div className="md:border-l md:border-dashed md:border-fuchsia-300/30 md:pl-14">
+                  <h2 className="display text-balance text-4xl text-parchment transition-colors group-hover:text-gold-bright md:text-6xl">{s.title}</h2>
+                  <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-parchment/75">{s.summary}</p>
+                  <p className="mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold">
+                    Explore the scenario
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </p>
+                </div>
               </Link>
             </Reveal>
           ))}

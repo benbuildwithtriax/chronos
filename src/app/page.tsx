@@ -294,8 +294,8 @@ export default function HomePage() {
       <EverydayLifeTeaser />
 
       {/* ── Time machine + What if ── */}
-      <section className="container-page mt-24 grid gap-6 md:mt-32 lg:grid-cols-2" aria-label="More experiences">
-        <Reveal className="plaque p-8 md:p-12">
+      <section className="container-page mt-24 grid gap-y-16 border-t border-line-strong pt-14 md:mt-32 lg:grid-cols-2" aria-label="More experiences">
+        <Reveal className="lg:pr-14">
           <p className="eyebrow">Personal time machine</p>
           <h2 className="display mt-3 text-balance text-4xl text-parchment md:text-5xl">The year you were born</h2>
           <p className="mt-4 max-w-md leading-relaxed text-muted">
@@ -305,7 +305,7 @@ export default function HomePage() {
             <YearForm min={site.firstYear} max={site.lastYear} />
           </div>
         </Reveal>
-        <Reveal delay={0.08} className="flex flex-col border border-dashed border-fuchsia-300/35 bg-ink-850 p-8 md:p-12">
+        <Reveal delay={0.08} className="flex flex-col border-dashed border-fuchsia-300/35 max-lg:border-t max-lg:pt-14 lg:border-l lg:pl-14">
           <p className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-fuchsia-200">
             <FlaskConical className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> What if? · Clearly labelled speculation
           </p>

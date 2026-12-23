@@ -1,12 +1,11 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { ArchiveFigure } from "@/components/archive-figure";
 import { DecadeTile } from "@/components/decade-tile";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
+import { Pager } from "@/components/pager";
 import { PageHero } from "@/components/page-hero";
 import { References } from "@/components/references";
 import { eras, getDecade, getEra, getImage, regionLabel } from "@/lib/content";
@@ -152,28 +151,11 @@ export default async function EraPage({ params }: PageProps<"/eras/[slug]">) {
         <References references={era.references} title="Sources for this era" />
       </div>
 
-      <nav aria-label="Other eras" className="container-page mt-16 grid gap-px border border-line bg-line sm:grid-cols-2">
-        {previous ? (
-          <Link href={`/eras/${previous.slug}`} className="group bg-ink-900 p-8 hover:bg-ink-850">
-            <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Earlier · {previous.range}
-            </span>
-            <span className="mt-3 block font-serif text-3xl text-parchment group-hover:text-gold-bright">{previous.name}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-        {next ? (
-          <Link href={`/eras/${next.slug}`} className="group bg-ink-900 p-8 text-right hover:bg-ink-850">
-            <span className="flex items-center justify-end gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              Later · {next.range} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <span className="mt-3 block font-serif text-3xl text-parchment group-hover:text-gold-bright">{next.name}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-      </nav>
+      <Pager
+        label="Other eras"
+        previous={previous ? { href: `/eras/${previous.slug}`, label: `Earlier · ${previous.range}`, title: previous.name, sub: previous.tagline } : undefined}
+        next={next ? { href: `/eras/${next.slug}`, label: `Later · ${next.range}`, title: next.name, sub: next.tagline } : undefined}
+      />
     </article>
   );
 }

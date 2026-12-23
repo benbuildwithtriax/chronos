@@ -55,7 +55,7 @@ export function TodayInHistory({ calendar, variant = "home" }: { calendar: Compa
 
   if (!today) {
     return (
-      <div className="plaque min-h-[22rem] p-8" aria-busy="true">
+      <div className="min-h-[22rem] border-y border-line-strong py-10" aria-busy="true">
         <p className="eyebrow">Today in history</p>
         <p className="mt-6 font-serif text-3xl text-muted">Consulting the calendar…</p>
       </div>
@@ -92,8 +92,8 @@ export function TodayInHistory({ calendar, variant = "home" }: { calendar: Compa
   const rest = shown.slice(1, variant === "home" ? 4 : 8);
 
   return (
-    <div className="grid gap-px border border-line bg-line lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-      <div className="flex flex-col justify-between bg-ink-900 p-8 md:p-10">
+    <div className="grid gap-x-14 gap-y-10 border-y border-line-strong py-10 md:py-14 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+      <div className="flex flex-col justify-between">
         <div>
           <p className="eyebrow flex items-center gap-2">
             <CalendarDays className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -112,7 +112,7 @@ export function TodayInHistory({ calendar, variant = "home" }: { calendar: Compa
           Open this day <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
-      <div className="bg-ink-900 p-8 md:p-10">
+      <div className="lg:border-l lg:border-line lg:pl-14">
         {lead && (
           <article>
             <p className="text-xs uppercase tracking-[0.18em] text-copper-bright">

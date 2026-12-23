@@ -162,8 +162,8 @@ function EmptyDay({ dayKey }: { dayKey: string }) {
   const before = nearestWithEntries(dayKey, -1);
   const after = nearestWithEntries(dayKey, 1);
   return (
-    <div className="plaque p-8 md:p-12">
-      <h2 className="font-serif text-3xl text-parchment">Nothing recorded here yet</h2>
+    <div className="border-l-2 border-gold/50 pl-6 md:pl-10">
+      <h2 className="display text-4xl text-parchment md:text-5xl">Nothing recorded here yet</h2>
       <p className="mt-4 max-w-2xl leading-relaxed text-muted">
         CHRONOS only lists a moment under a date when the exact day is securely documented. Plenty happened on{" "}
         {formatDayKey(dayKey)}; the archive simply has not catalogued it yet, and it will not invent an entry to fill the

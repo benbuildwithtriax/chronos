@@ -1,6 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveFigure } from "@/components/archive-figure";
 import { EventCard } from "@/components/event-card";
@@ -8,6 +6,7 @@ import { JourneyThread } from "@/components/journey-thread";
 import { JsonLd } from "@/components/json-ld";
 import { LabelledSections } from "@/components/labelled-sections";
 import { Reveal } from "@/components/motion";
+import { Pager } from "@/components/pager";
 import { PageHero } from "@/components/page-hero";
 import { References } from "@/components/references";
 import { civilizations, eventsBySlugs, getCivilization, getImage, getImages } from "@/lib/content";
@@ -142,28 +141,12 @@ export default async function CivilizationPage({ params }: PageProps<"/africa/[s
 
       <div className="container-page mt-24">
         <References references={c.references} title="Sources for this history" />
-        <nav aria-label="More African histories" className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2">
-          {previous ? (
-            <Link href={`/africa/${previous.slug}`} className="group bg-ink-900 p-6 hover:bg-ink-850">
-              <span className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.18em] text-dim">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Earlier · {previous.period}
-              </span>
-              <span className="mt-2 block font-serif text-2xl text-parchment group-hover:text-gold-bright">{previous.name}</span>
-            </Link>
-          ) : (
-            <span className="bg-ink-900" />
-          )}
-          {next ? (
-            <Link href={`/africa/${next.slug}`} className="group bg-ink-900 p-6 hover:bg-ink-850 sm:text-right">
-              <span className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.18em] text-dim sm:justify-end">
-                Later · {next.period} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span className="mt-2 block font-serif text-2xl text-parchment group-hover:text-gold-bright">{next.name}</span>
-            </Link>
-          ) : (
-            <span className="bg-ink-900" />
-          )}
-        </nav>
+        <Pager
+          label="More African histories"
+          className="mt-16"
+          previous={previous ? { href: `/africa/${previous.slug}`, label: `Earlier · ${previous.period}`, title: previous.name } : undefined}
+          next={next ? { href: `/africa/${next.slug}`, label: `Later · ${next.period}`, title: next.name } : undefined}
+        />
       </div>
     </article>
   );

@@ -30,19 +30,19 @@ export function JourneyThread({ kind, id }: { kind: JourneyStep["kind"]; id: str
               </p>
             </div>
             <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-muted">{current.step.link}</p>
-            <div className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2">
+            <div className="mt-6 grid border-t border-line sm:grid-cols-2 sm:divide-x sm:divide-line">
               {previous ? (
-                <Link href={previous.href} className="group bg-ink-900 p-5 transition-colors hover:bg-ink-850">
+                <Link href={previous.href} className="group block py-5 sm:pr-8">
                   <span className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.18em] text-dim">
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Before this · {previous.when}
                   </span>
                   <span className="mt-2 block font-serif text-xl leading-snug text-parchment group-hover:text-gold-bright">{previous.title}</span>
                 </Link>
               ) : (
-                <div className="bg-ink-900 p-5 text-sm text-dim">This is where the journey begins.</div>
+                <div className="py-5 text-sm text-dim sm:pr-8">This is where the journey begins.</div>
               )}
               {next ? (
-                <Link href={next.href} className="group bg-ink-900 p-5 transition-colors hover:bg-ink-850 sm:text-right">
+                <Link href={next.href} className="group block border-line py-5 max-sm:border-t sm:pl-8 sm:text-right">
                   <span className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.18em] text-dim sm:justify-end">
                     What followed · {next.when} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
@@ -50,7 +50,7 @@ export function JourneyThread({ kind, id }: { kind: JourneyStep["kind"]; id: str
                   <span className="mt-2 block text-sm leading-relaxed text-muted">{next.step.link}</span>
                 </Link>
               ) : (
-                <div className="bg-ink-900 p-5 text-sm text-dim sm:text-right">This is the journey’s last stop so far.</div>
+                <div className="border-line py-5 text-sm text-dim max-sm:border-t sm:pl-8 sm:text-right">This is the journey’s last stop so far.</div>
               )}
             </div>
           </div>

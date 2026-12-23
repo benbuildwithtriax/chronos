@@ -150,10 +150,10 @@ export function EverydayLifeTeaser() {
           }
         />
       </Reveal>
-      <ul className="mt-10 grid gap-px border border-line bg-line md:grid-cols-6">
+      <ul className="mt-10 grid gap-x-12 border-t border-line-strong md:grid-cols-6">
         {picks.map((f, i) => (
-          <li key={f.slug} className={`bg-ink-900 ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-            <Link href={`/everyday-life/${f.slug}`} className="group flex h-full flex-col p-7 transition-colors hover:bg-ink-850 md:p-8">
+          <li key={f.slug} className={`border-b border-line ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
+            <Link href={`/everyday-life/${f.slug}`} className="group flex h-full flex-col py-8">
               <span className="font-serif text-xl text-gold-deep">{f.period}</span>
               <span className={`display mt-3 text-parchment group-hover:text-gold-bright ${i < 2 ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"}`}>{f.question}</span>
               <span className="mt-auto pt-5 text-xs text-dim">{f.place}</span>

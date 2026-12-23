@@ -46,11 +46,11 @@ export default function AboutPage() {
           <h2 id="numbers" className="sr-only">
             The collection in numbers
           </h2>
-          <dl className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-3 lg:grid-cols-6">
+          <dl className="grid grid-cols-2 gap-x-10 gap-y-9 border-y border-line-strong py-10 md:grid-cols-3 lg:grid-cols-6">
             {facts.map((f) => (
-              <div key={f.label} className="bg-ink-900 p-6">
-                <dd className="display text-5xl text-gold">{f.n}</dd>
-                <dt className="mt-2 text-xs leading-relaxed text-muted">{f.label}</dt>
+              <div key={f.label}>
+                <dd className="display text-6xl text-gold md:text-7xl">{f.n}</dd>
+                <dt className="mt-2 max-w-[14ch] text-xs leading-relaxed text-muted">{f.label}</dt>
               </div>
             ))}
           </dl>
@@ -86,28 +86,36 @@ export default function AboutPage() {
             Not everything said about the past has the same standing. These labels appear throughout the site so you always
             know which kind of statement you are reading.
           </p>
-          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+          <ul className="mt-10 border-b border-line">
             {labels.map((kind) => (
-              <li key={kind} className={`plaque p-7 ${kind === "hypothetical" ? "border-dashed border-fuchsia-300/40" : ""}`}>
-                <CertaintyBadge kind={kind} />
-                <p className="mt-5 font-serif text-2xl leading-snug text-parchment">{certaintyMeta[kind].description}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {kind === "established" &&
-                    "Used for the background and “what happened” sections of every event, and for the documented half of each What If? scenario."}
-                  {kind === "interpretation" &&
-                    "Used for “why it mattered”. Significance is an argument, and we present it as one."}
-                  {kind === "disputed" &&
-                    "Used in “where accounts differ” panels: casualty figures, questions of credit and responsibility, contested motives."}
-                  {kind === "hypothetical" && (
-                    <>
-                      Used only in{" "}
-                      <Link href="/what-if" className="link-gold">
-                        What If?
-                      </Link>
-                      , always with a dashed border, and never mixed into historical articles.
-                    </>
-                  )}
-                </p>
+              <li
+                key={kind}
+                className={`grid gap-x-14 gap-y-4 border-t py-9 md:grid-cols-[14rem_minmax(0,1fr)] ${
+                  kind === "hypothetical" ? "border-dashed border-fuchsia-300/40" : "border-line"
+                }`}
+              >
+                <div>
+                  <CertaintyBadge kind={kind} />
+                </div>
+                <div>
+                  <p className="max-w-3xl text-balance font-serif text-3xl leading-snug text-parchment md:text-4xl">{certaintyMeta[kind].description}</p>
+                  <p className="mt-4 max-w-[66ch] leading-relaxed text-muted">
+                    {kind === "established" &&
+                      "Used for the background and “what happened” sections of every event, and for the documented half of each What If? scenario."}
+                    {kind === "interpretation" && "Used for “why it mattered”. Significance is an argument, and we present it as one."}
+                    {kind === "disputed" &&
+                      "Used in “where accounts differ” panels: casualty figures, questions of credit and responsibility, contested motives."}
+                    {kind === "hypothetical" && (
+                      <>
+                        Used only in{" "}
+                        <Link href="/what-if" className="link-gold">
+                          What If?
+                        </Link>
+                        , always with a dashed rule, and never mixed into historical articles.
+                      </>
+                    )}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
@@ -205,8 +213,8 @@ export default function AboutPage() {
           </div>
         </Reveal>
 
-        <section aria-labelledby="scenarios-note" className="plaque p-8 md:p-12">
-          <h2 id="scenarios-note" className="display text-3xl text-parchment">
+        <section aria-labelledby="scenarios-note" className="border-t border-line-strong pt-10">
+          <h2 id="scenarios-note" className="display text-4xl text-parchment md:text-5xl">
             Where to begin
           </h2>
           <ul className="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-2">

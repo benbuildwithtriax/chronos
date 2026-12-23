@@ -1,13 +1,14 @@
-import { ArrowLeft, ArrowRight, Cpu, Film, Globe2, MapPin, Music2, Shirt, Sparkles, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties, ReactNode } from "react";
-import { Backdrop, ImageCredit } from "@/components/archive-figure";
+import type { CSSProperties } from "react";
+import { ArchiveFigure, Backdrop, ImageCredit } from "@/components/archive-figure";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EventCard } from "@/components/event-card";
 import { LifeLedger } from "@/components/life-ledger";
 import { Enter, Reveal } from "@/components/motion";
+import { Pager } from "@/components/pager";
 import { ShareBar } from "@/components/share-bar";
 import { YearForm } from "@/components/year-form";
 import { allTechItems, eventsBetween, eventsInYear, getDecade, getImage, getYear, lifeFeatures, techCategories } from "@/lib/content";
@@ -45,35 +46,18 @@ export async function generateMetadata({ params }: PageProps<"/time-machine/[yea
   };
 }
 
-function Panel({
-  icon,
-  title,
-  items,
-  className = "",
-  note,
-}: {
-  icon: ReactNode;
-  title: string;
-  items: string[];
-  className?: string;
-  note?: string;
-}) {
-  if (!items.length) return null;
+const kicker = "text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent";
+
+/** A run of short entries set as type: a hairline above each, nothing around them. */
+function Entries({ items, size = "text-xl md:text-[1.4rem]" }: { items: string[]; size?: string }) {
   return (
-    <Reveal as="section" className={`bg-ink-900 p-7 md:p-9 ${className}`}>
-      <h2 className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">
-        <span aria-hidden="true">{icon}</span>
-        {title}
-      </h2>
-      {note && <p className="mt-2 text-xs text-dim">{note}</p>}
-      <ul className="mt-6 space-y-5">
-        {items.map((item) => (
-          <li key={item} className="font-serif text-xl leading-snug text-parchment/95 md:text-[1.4rem]">
-            {item}
-          </li>
-        ))}
-      </ul>
-    </Reveal>
+    <ul className="divide-y divide-line">
+      {items.map((item) => (
+        <li key={item} className={`py-5 font-serif leading-snug text-parchment/95 first:pt-0 last:pb-0 ${size}`}>
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -88,7 +72,7 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
   const theme = decadeTheme(decadeSlug);
   const hero = getImage(`decade:${decadeSlug}`);
   const yearEvents = eventsInYear(year);
-  const icon = "h-4 w-4";
+  const world = entry ? (entry.world.slice(1).length ? entry.world.slice(1) : entry.world) : [];
 
   const lifetime = eventsBetween(year, site.lastYear);
   const milestones = [10, 18, 25, 40, 60]
@@ -102,6 +86,15 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
       return { category, latest: items.filter((i) => i.year <= year).at(-1), next: items.find((i) => i.year > year) };
     })
     .filter((t) => t.latest || t.next);
+  // Photographs that belong to this year: a Nigerian event from it, and the newest machine the museum holds by then.
+  const nigeriaEvent = yearEvents.find((e) => e.nigeria && getImage(`event:${e.slug}`));
+  const newestMachine = tech
+    .flatMap((t) => (t.latest && getImage(`tech:${t.latest.id}`) ? [{ item: t.latest, category: t.category }] : []))
+    .sort((a, b) => b.item.year - a.item.year)[0];
+  const scenes = {
+    nigeria: nigeriaEvent && getImage(`event:${nigeriaEvent.slug}`),
+    technology: newestMachine && getImage(`tech:${newestMachine.item.id}`),
+  };
   const existing = allTechItems().filter((t) => t.item.year <= year).length;
   // The everyday-life feature closest in time, if one is within fifteen years.
   const life = [...lifeFeatures].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year)).filter((f) => Math.abs(f.year - year) <= 15).slice(0, 2);
@@ -155,66 +148,173 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
         </div>
       </header>
 
-      <div className="container-page mt-4">
-        {entry ? (
-          <div className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-6">
-            <Panel
-              icon={<Globe2 className={icon} strokeWidth={1.5} />}
-              title="Around the world"
-              items={entry.world.slice(1).length ? entry.world.slice(1) : entry.world}
-              className={entry.nigeria.length ? "lg:col-span-4" : "lg:col-span-6"}
-            />
-            <Panel
-              icon={<MapPin className={icon} strokeWidth={1.5} />}
-              title={year < 1914 ? "In the territories that became Nigeria" : "In Nigeria"}
-              items={entry.nigeria}
-              className="lg:col-span-2"
-            />
-            <Panel icon={<Music2 className={icon} strokeWidth={1.5} />} title="On the radio" items={entry.music} className="lg:col-span-2" />
-            <Panel icon={<Cpu className={icon} strokeWidth={1.5} />} title="Technology & science" items={entry.technology} className="lg:col-span-2" />
-            <Panel icon={<Film className={icon} strokeWidth={1.5} />} title="Screen, page & stadium" items={entry.entertainment} className="lg:col-span-2" />
-            <Panel icon={<Globe2 className={icon} strokeWidth={1.5} />} title="Across Africa" items={entry.africa} className="lg:col-span-3" />
-            {decade && (
-              <Panel
-                icon={<Shirt className={icon} strokeWidth={1.5} />}
-                title={`What the ${decadeSlug} looked like`}
-                note="Fashion moves by the decade rather than the year."
-                items={decade.fashion.slice(0, 2).map((f) => `${f.title}. ${f.text}`)}
-                className={entry.africa.length ? "lg:col-span-3" : "lg:col-span-6"}
-              />
-            )}
-          </div>
-        ) : (
-          <p className="plaque p-8 text-muted">The archive has no entry for {year} yet.</p>
-        )}
-      </div>
+      {entry ? (
+        <>
+          {/* The front page: the world as the lead, Africa in the margin column. */}
+          <section aria-labelledby="world-h" className="container-page mt-16 md:mt-24">
+            <div className={`grid gap-x-16 gap-y-14 ${entry.africa.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]" : ""}`}>
+              <Reveal>
+                <h2 id="world-h" className={kicker}>
+                  Around the world
+                </h2>
+                <ol className="mt-6">
+                  {world.map((item, n) => (
+                    <li key={item} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3 border-t border-line py-6 first:border-t-line-strong">
+                      <span className="pt-1 font-serif text-lg tabular-nums text-accent/70" aria-hidden="true">
+                        {String(n + 1).padStart(2, "0")}
+                      </span>
+                      <p className={`font-serif leading-snug text-parchment ${n === 0 ? "text-2xl md:text-[2rem]" : "text-xl md:text-2xl"}`}>{item}</p>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+              {entry.africa.length > 0 && (
+                <Reveal as="section" delay={0.08} aria-labelledby="africa-h" className="border-l border-accent/40 pl-6 md:pl-8 lg:mt-1">
+                  <h2 id="africa-h" className={kicker}>
+                    Across Africa
+                  </h2>
+                  <div className="mt-6">
+                    <Entries items={entry.africa} />
+                  </div>
+                </Reveal>
+              )}
+            </div>
+          </section>
+
+          {/* Nigeria has its own band: the country's name is the anchor. */}
+          {entry.nigeria.length > 0 && (
+            <section aria-labelledby="nigeria-h" className="mt-20 border-y border-line bg-ink-950/60 py-16 md:mt-28 md:py-24">
+              <div className={`container-page grid gap-x-16 gap-y-12 ${scenes.nigeria ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]" : ""}`}>
+                <Reveal>
+                  <h2 id="nigeria-h">
+                    <span className={kicker}>{year < 1914 ? "In the territories that became" : `In ${year}`}</span>
+                    <span className="display mt-2 block text-7xl text-accent sm:text-8xl lg:text-9xl">Nigeria</span>
+                  </h2>
+                  <div className="mt-10 max-w-3xl">
+                    <Entries items={entry.nigeria} size="text-2xl md:text-3xl" />
+                  </div>
+                </Reveal>
+                {scenes.nigeria && (
+                  <Reveal delay={0.08} className="lg:self-end">
+                    <ArchiveFigure image={scenes.nigeria} sizes="(min-width: 1024px) 22rem, 100vw" />
+                    {nigeriaEvent && (
+                      <p className="mt-2 text-sm">
+                        <Link href={`/events/${nigeriaEvent.slug}`} className="link-gold">
+                          {nigeriaEvent.title}
+                        </Link>
+                      </p>
+                    )}
+                  </Reveal>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Sound, then machines: each led by a photograph from the decade where one is held. */}
+          <section aria-labelledby="radio-h" className="container-page mt-20 md:mt-28">
+            <Reveal className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+              <div>
+                <p className={kicker}>The sound of {year}</p>
+                <h2 id="radio-h" className="display mt-3 text-5xl text-parchment md:text-6xl">
+                  On the radio
+                </h2>
+              </div>
+              <div className="border-t border-line-strong pt-6">
+                <Entries items={entry.music} size="text-2xl md:text-[1.7rem]" />
+              </div>
+            </Reveal>
+          </section>
+
+          {entry.entertainment.length > 0 && (
+            <section aria-labelledby="screen-h" className="container-page mt-20">
+              <Reveal>
+                <h2 id="screen-h" className={`${kicker} border-t border-line-strong pt-5`}>
+                  Screen, page &amp; stadium
+                </h2>
+                <ul className="mt-6 grid gap-y-6 md:grid-flow-col md:auto-cols-fr md:divide-x md:divide-line">
+                  {entry.entertainment.map((item) => (
+                    <li key={item} className="font-serif text-xl leading-snug text-parchment/95 md:px-8 md:first:pl-0 md:last:pr-0">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </section>
+          )}
+
+          <section aria-labelledby="science-h" className="container-page mt-20 md:mt-28">
+            <div className={`grid items-start gap-x-16 gap-y-10 ${scenes.technology ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]" : ""}`}>
+              <Reveal>
+                <p className={kicker}>In the laboratory and the workshop</p>
+                <h2 id="science-h" className="display mt-3 text-5xl text-parchment md:text-6xl">
+                  Technology &amp; science
+                </h2>
+                <div className="mt-8">
+                  <Entries items={entry.technology} size="text-2xl md:text-[1.7rem]" />
+                </div>
+              </Reveal>
+              {scenes.technology && (
+                <Reveal delay={0.06}>
+                  <ArchiveFigure image={scenes.technology} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 26rem, 100vw" />
+                  {newestMachine && (
+                    <p className="mt-2 text-sm text-muted">
+                      The newest exhibit in the museum by {year}:{" "}
+                      <Link href={`/technology/${newestMachine.category.slug}#${newestMachine.item.id}`} className="link-gold">
+                        {newestMachine.item.name}
+                      </Link>
+                      , {newestMachine.item.year}.
+                    </p>
+                  )}
+                </Reveal>
+              )}
+            </div>
+          </section>
+
+          {decade && decade.fashion.length > 0 && (
+            <section aria-labelledby="look-h" className="container-page mt-20 md:mt-28">
+              <Reveal>
+                <h2 id="look-h" className={kicker}>
+                  What the {decadeSlug} looked like
+                </h2>
+                <p className="mt-2 text-xs text-dim">Fashion moves by the decade rather than the year.</p>
+              </Reveal>
+              <div className="mt-8 space-y-10">
+                {decade.fashion.slice(0, 2).map((f, n) => (
+                  <Reveal key={f.title} delay={n * 0.06} className={`grid gap-x-12 gap-y-3 md:grid-cols-2 ${n % 2 ? "md:[&>*:first-child]:order-2 md:[&>*:first-child]:text-right" : ""}`}>
+                    <p className="text-balance font-serif text-4xl italic leading-[1.1] text-accent md:text-5xl">{f.title}</p>
+                    <p className="max-w-[52ch] self-end leading-relaxed text-parchment/80">{f.text}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <p className="container-page mt-16 font-serif text-2xl text-muted">The archive has no entry for {year} yet.</p>
+      )}
 
       {born.length > 0 && (
-        <section aria-labelledby="born-h" className="container-page mt-20">
+        <section aria-labelledby="born-h" className="container-page mt-20 md:mt-28">
           <Reveal>
-            <p className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">
-              <Users className={icon} strokeWidth={1.5} aria-hidden="true" /> Your classmates in history
-            </p>
+            <p className={kicker}>Your classmates in history</p>
             <h2 id="born-h" className="display mt-3 text-4xl text-parchment md:text-5xl">
               Also born in {year}
             </h2>
           </Reveal>
-          <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
+          <ul className="mt-8 border-y border-line-strong">
             {born.map((b) => (
-              <li key={b.name} className="bg-ink-900 p-7">
-                <p className="font-serif text-3xl leading-tight text-parchment">{b.name}</p>
-                {b.role && <p className="mt-2 text-sm leading-relaxed text-muted">{b.role}</p>}
+              <li key={b.name} className="grid items-baseline gap-x-10 gap-y-1 border-t border-line py-6 first:border-t-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <p className="font-serif text-4xl leading-tight text-parchment md:text-5xl">{b.name}</p>
+                {b.role && <p className="leading-relaxed text-muted md:text-right">{b.role}</p>}
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      <section aria-labelledby="tech-then" className="container-page mt-20" data-testid="tech-then">
+      <section aria-labelledby="tech-then" className="container-page mt-20 md:mt-28" data-testid="tech-then">
         <Reveal>
-          <p className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">
-            <Cpu className={icon} strokeWidth={1.5} aria-hidden="true" /> The machines of {year}
-          </p>
+          <p className={kicker}>The machines of {year}</p>
           <h2 id="tech-then" className="display mt-3 text-4xl text-parchment md:text-5xl">
             What already existed, and what was still to come
           </h2>
@@ -223,48 +323,62 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
             when most people could buy or use it; in much of the world that came years or decades later.
           </p>
         </Reveal>
-        <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-          {tech.map(({ category, latest, next }) => (
-            <li key={category.slug} className="bg-ink-900 p-6">
-              <Link href={`/technology/${category.slug}`} className="text-[0.68rem] uppercase tracking-[0.18em] text-dim hover:text-accent">
-                {category.name}
-              </Link>
-              {latest ? (
-                <Link href={`/technology/${category.slug}#${latest.id}`} className="group mt-2 block">
-                  <span className="font-serif text-2xl leading-tight text-parchment group-hover:text-accent">{latest.name}</span>
-                  <span className="mt-1 block text-xs text-muted">Newest in {year}: introduced {latest.year}</span>
+        <div className="mt-10">
+          <div className="hidden grid-cols-[11rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-8 border-b border-line-strong pb-3 text-xs uppercase tracking-[0.18em] text-dim md:grid" aria-hidden="true">
+            <span>Gallery</span>
+            <span>Newest in {year}</span>
+            <span>Still to come</span>
+          </div>
+          <ul>
+            {tech.map(({ category, latest, next }) => (
+              <li key={category.slug} className="grid gap-x-8 gap-y-3 border-b border-line py-6 md:grid-cols-[11rem_minmax(0,1fr)_minmax(0,1fr)] md:items-baseline">
+                <Link href={`/technology/${category.slug}`} className="text-xs uppercase tracking-[0.18em] text-accent hover:text-parchment">
+                  {category.name}
                 </Link>
-              ) : (
-                <p className="mt-2 font-serif text-2xl leading-tight text-parchment/50">Nothing in this gallery yet</p>
-              )}
-              {next && (
-                <p className="mt-4 border-t border-dashed border-line pt-3 text-xs leading-relaxed text-dim">
-                  Still to come:{" "}
-                  <Link href={`/technology/${category.slug}#${next.id}`} className="text-parchment/80 hover:text-accent">
-                    {next.name}
-                  </Link>{" "}
-                  ({next.year}, {next.year - year} {next.year - year === 1 ? "year" : "years"} away)
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
+                {latest ? (
+                  <Link href={`/technology/${category.slug}#${latest.id}`} className="group block">
+                    <span className="font-serif text-2xl leading-tight text-parchment group-hover:text-accent md:text-3xl">{latest.name}</span>
+                    <span className="mt-1 block text-xs text-muted">Newest in {year}: introduced {latest.year}</span>
+                  </Link>
+                ) : (
+                  <p className="font-serif text-2xl leading-tight text-parchment/45 md:text-3xl">Nothing in this gallery yet</p>
+                )}
+                {next ? (
+                  <p className="text-sm leading-relaxed text-dim">
+                    <span className="md:sr-only">Still to come: </span>
+                    <Link href={`/technology/${category.slug}#${next.id}`} className="font-serif text-xl text-parchment/75 hover:text-accent">
+                      {next.name}
+                    </Link>
+                    <span className="mt-1 block text-xs">
+                      {next.year}, {next.year - year} {next.year - year === 1 ? "year" : "years"} away
+                    </span>
+                  </p>
+                ) : (
+                  <p className="text-sm text-dim">The gallery ends here.</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {life.length > 0 && (
-        <section aria-labelledby="life-then" className="container-page mt-20">
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">Everyday life near {year}</p>
+        <section aria-labelledby="life-then" className="container-page mt-20 md:mt-28">
+          <p className={kicker}>Everyday life near {year}</p>
           <h2 id="life-then" className="display mt-3 text-4xl text-parchment md:text-5xl">
             What ordinary days were like
           </h2>
-          <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2">
+          <ul className="mt-8 grid border-t border-line-strong md:grid-cols-2 md:divide-x md:divide-line">
             {life.map((f) => (
-              <li key={f.slug} className="bg-ink-900">
-                <Link href={`/everyday-life/${f.slug}`} className="group block p-7 hover:bg-ink-850">
+              <li key={f.slug} className="border-b border-line md:border-b-0 md:px-10 md:first:pl-0 md:last:pr-0">
+                <Link href={`/everyday-life/${f.slug}`} className="group block py-7">
                   <span className="text-xs text-dim">
                     {f.place} · {f.period}
                   </span>
-                  <span className="mt-2 block font-serif text-2xl leading-snug text-parchment group-hover:text-accent md:text-3xl">{f.question}</span>
+                  <span className="mt-2 block text-balance font-serif text-3xl leading-snug text-parchment group-hover:text-accent md:text-4xl">{f.question}</span>
+                  <span className="mt-4 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-accent">
+                    Read the answer <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -291,9 +405,7 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
         <section aria-labelledby="growing-up" className="mt-20 border-y border-line bg-ink-950/60 py-16">
           <div className="container-page">
             <Reveal>
-              <p className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">
-                <Sparkles className={icon} strokeWidth={1.5} aria-hidden="true" /> If {year} is your year
-              </p>
+              <p className={kicker}>If {year} is your year</p>
               <h2 id="growing-up" className="display mt-3 text-4xl text-parchment md:text-5xl">
                 Imagine growing up from {year}
               </h2>
@@ -337,12 +449,13 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
       )}
 
       {decade && (
-        <section aria-labelledby="decade-link" className="container-page mt-20">
-          <Link href={`/decades/${decade.slug}`} className="group relative isolate block overflow-hidden border border-line p-8 hover:border-accent md:p-14">
-            <div className={`motif ${theme.motif} -z-10`} aria-hidden="true" />
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">Step into the whole decade</p>
-            <h2 id="decade-link" className="display mt-4 text-5xl text-parchment group-hover:text-accent md:text-6xl">
-              The {decade.slug}: {decade.title}
+        <section aria-labelledby="decade-link" className="relative isolate mt-20 overflow-hidden border-y border-line md:mt-28">
+          <div className={`motif ${theme.motif} -z-10`} aria-hidden="true" />
+          <Link href={`/decades/${decade.slug}`} className="group container-page block py-16 md:py-24">
+            <p className={kicker}>Step into the whole decade</p>
+            <h2 id="decade-link" className="mt-4">
+              <span className="display block text-7xl text-accent sm:text-8xl lg:text-9xl">{decade.slug}</span>
+              <span className="display mt-2 block text-4xl text-parchment group-hover:text-accent md:text-5xl">{decade.title}</span>
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">{decade.tagline}</p>
             <p className="mt-8 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-accent">
@@ -352,39 +465,21 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
         </section>
       )}
 
-      <section aria-labelledby="another" className="container-page mt-20 grid gap-12 print:hidden lg:grid-cols-2">
-        <div>
-          <h2 id="another" className="display text-4xl text-parchment">
-            Try another year
-          </h2>
-          <p className="mt-3 max-w-md text-muted">A parent’s year, a grandparent’s, or the year something began.</p>
-          <div className="mt-8">
-            <YearForm min={site.firstYear} max={site.lastYear} />
-          </div>
+      <section aria-labelledby="another" className="container-page mt-20 print:hidden">
+        <h2 id="another" className="display text-4xl text-parchment">
+          Try another year
+        </h2>
+        <p className="mt-3 max-w-md text-muted">A parent’s year, a grandparent’s, or the year something began.</p>
+        <div className="mt-8 max-w-xl">
+          <YearForm min={site.firstYear} max={site.lastYear} />
         </div>
-        <nav aria-label="Adjacent years" className="grid grid-cols-2 gap-px self-end border border-line bg-line">
-          {year > site.firstYear ? (
-            <Link href={`/time-machine/${year - 1}`} className="group bg-ink-900 p-7 hover:bg-ink-850">
-              <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Earlier
-              </span>
-              <span className="display mt-2 block text-5xl text-parchment group-hover:text-accent">{year - 1}</span>
-            </Link>
-          ) : (
-            <span className="bg-ink-900" />
-          )}
-          {year < site.lastYear ? (
-            <Link href={`/time-machine/${year + 1}`} className="group bg-ink-900 p-7 text-right hover:bg-ink-850">
-              <span className="flex items-center justify-end gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-                Later <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span className="display mt-2 block text-5xl text-parchment group-hover:text-accent">{year + 1}</span>
-            </Link>
-          ) : (
-            <span className="bg-ink-900" />
-          )}
-        </nav>
       </section>
+      <Pager
+        label="Adjacent years"
+        className="container-page mt-16 print:hidden"
+        previous={year > site.firstYear ? { href: `/time-machine/${year - 1}`, label: "Earlier", title: String(year - 1), sub: getYear(year - 1)?.world[0] } : undefined}
+        next={year < site.lastYear ? { href: `/time-machine/${year + 1}`, label: "Later", title: String(year + 1), sub: getYear(year + 1)?.world[0] } : undefined}
+      />
     </article>
   );
 }

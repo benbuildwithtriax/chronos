@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CalendarDays, Globe2, MapPin } from "lucide-react";
+import { CalendarDays, Globe2, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +6,7 @@ import { CertaintyBadge } from "@/components/certainty";
 import { EventCard } from "@/components/event-card";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
+import { Pager } from "@/components/pager";
 import { PageHero } from "@/components/page-hero";
 import { JourneyThread } from "@/components/journey-thread";
 import { References } from "@/components/references";
@@ -208,7 +209,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </Reveal>
 
           {event.disputed && event.disputed.length > 0 && (
-            <Reveal as="section" aria-labelledby="disputed" className="plaque border-amber-300/25 p-6 md:p-8">
+            <Reveal as="section" aria-labelledby="disputed" className="border-l-2 border-amber-300/50 pl-6 md:pl-9">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <h2 id="disputed" className="display text-2xl text-parchment md:text-3xl">
                   Where accounts differ
@@ -228,9 +229,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         </div>
 
         <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start" aria-label="Connections">
-          <div className="plaque p-6">
+          <div>
             <h2 className="eyebrow">Place in time</h2>
-            <ul className="mt-5 space-y-4 text-sm">
+            <ul className="mt-4 divide-y divide-line border-y border-line text-sm [&>li]:py-3.5">
               {decade && (
                 <li>
                   <Link href={`/decades/${decade.slug}`} className="group block">
@@ -304,13 +305,10 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
           <div>
             <h2 className="eyebrow">Filed under</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-serif text-xl">
               {event.categories.map((c) => (
                 <li key={c}>
-                  <Link
-                    href={`/timeline?category=${c}`}
-                    className="inline-block border border-line px-3 py-1.5 text-xs text-parchment/85 hover:border-gold hover:text-gold-bright"
-                  >
+                  <Link href={`/timeline?category=${c}`} className="link-gold">
                     {categoryMeta[c].plural}
                   </Link>
                 </li>
@@ -368,30 +366,11 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         <References references={event.references} />
       </div>
 
-      <nav aria-label="Chronological navigation" className="container-page mt-16 grid gap-px border border-line bg-line sm:grid-cols-2">
-        {previous ? (
-          <Link href={`/events/${previous.slug}`} className="group bg-ink-900 p-6 transition-colors hover:bg-ink-850 md:p-8">
-            <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Earlier · {previous.date.slice(0, 4)}
-            </span>
-            <span className="mt-3 block font-serif text-2xl text-parchment group-hover:text-gold-bright">
-              {previous.title}
-            </span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-        {next ? (
-          <Link href={`/events/${next.slug}`} className="group bg-ink-900 p-6 text-right transition-colors hover:bg-ink-850 md:p-8">
-            <span className="flex items-center justify-end gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              Later · {next.date.slice(0, 4)} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <span className="mt-3 block font-serif text-2xl text-parchment group-hover:text-gold-bright">{next.title}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-      </nav>
+      <Pager
+        label="Chronological navigation"
+        previous={previous ? { href: `/events/${previous.slug}`, label: `Earlier · ${previous.date.slice(0, 4)}`, title: previous.title } : undefined}
+        next={next ? { href: `/events/${next.slug}`, label: `Later · ${next.date.slice(0, 4)}`, title: next.title } : undefined}
+      />
     </article>
   );
 }

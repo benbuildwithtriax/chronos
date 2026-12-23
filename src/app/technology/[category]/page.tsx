@@ -1,10 +1,10 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveFigure } from "@/components/archive-figure";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
+import { Pager } from "@/components/pager";
 import { PageHero, SectionHeading } from "@/components/page-hero";
 import { References, uniqueReferences } from "@/components/references";
 import { TechCompare } from "@/components/tech-compare";
@@ -203,28 +203,11 @@ export default async function TechCategoryPage({ params }: PageProps<"/technolog
         <References references={uniqueReferences(cat.items.flatMap((i) => i.references))} title="Sources for this gallery" />
       </div>
 
-      <nav aria-label="Other galleries" className="container-page mt-16 grid gap-px border border-line bg-line sm:grid-cols-2">
-        {previous ? (
-          <Link href={`/technology/${previous.slug}`} className="group bg-ink-900 p-8 hover:bg-ink-850">
-            <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous gallery
-            </span>
-            <span className="mt-3 block font-serif text-3xl text-parchment group-hover:text-gold-bright">{previous.name}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-        {next ? (
-          <Link href={`/technology/${next.slug}`} className="group bg-ink-900 p-8 text-right hover:bg-ink-850">
-            <span className="flex items-center justify-end gap-2 text-xs uppercase tracking-[0.18em] text-dim">
-              Next gallery <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <span className="mt-3 block font-serif text-3xl text-parchment group-hover:text-gold-bright">{next.name}</span>
-          </Link>
-        ) : (
-          <span className="bg-ink-900" />
-        )}
-      </nav>
+      <Pager
+        label="Other galleries"
+        previous={previous ? { href: `/technology/${previous.slug}`, label: "Previous gallery", title: previous.name, sub: previous.tagline } : undefined}
+        next={next ? { href: `/technology/${next.slug}`, label: "Next gallery", title: next.name, sub: next.tagline } : undefined}
+      />
     </article>
   );
 }
