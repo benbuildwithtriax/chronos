@@ -1,7 +1,9 @@
-import { ArrowRight, Waypoints } from "lucide-react";
+import { ArrowRight, Compass, Waypoints } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { civilizations, events, getImage, getJourney, journeys, lifeFeatures } from "@/lib/content";
+import { atlasPoints } from "@/lib/atlas";
+import { civilizations, events, eventYear, getEvent, getImage, getJourney, getPerson, journeys, journeysThrough, lifeFeatures, people } from "@/lib/content";
+import { MAP, MAP_VIEWS } from "@/lib/geo";
 import { ImageCredit } from "./archive-figure";
 import { Reveal } from "./motion";
 import { SectionHeading } from "./page-hero";
@@ -190,6 +192,189 @@ export function AnotherJourney({ years }: { years: number[] }) {
           </Link>
         </div>
       </Reveal>
+    </section>
+  );
+}
+
+/** The Atlas, shown as the thing itself: every placed event on a small map, with the Africa band beside it. */
+export function AtlasTeaser() {
+  const points = atlasPoints();
+  const placed = points.reduce((n, p) => n + p.events.length, 0);
+  const busiest = points.slice(0, 4);
+  const [x, y, w, h] = MAP_VIEWS[0].box;
+  return (
+    <section aria-labelledby="atlas-h" className="relative isolate overflow-hidden border-b border-line bg-ink-950" data-testid="home-atlas">
+      <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 lg:py-24">
+        <Reveal>
+          <p className="flex items-center gap-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-gold">
+            <Compass className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> The atlas
+          </p>
+          <h2 id="atlas-h" className="display mt-3 text-balance text-5xl text-parchment md:text-6xl">
+            History has an <em className="text-gold-bright">address</em>
+          </h2>
+          <p className="mt-5 text-pretty leading-relaxed text-muted">
+            {placed} events marked where they happened. Run the years forward and watch a century fill the map, or see which African kingdoms shared
+            the world five hundred years ago.
+          </p>
+          <ul className="mt-6 space-y-2 text-sm">
+            {busiest.map((p) => (
+              <li key={p.key}>
+                <Link href={`/atlas?place=${p.key}`} className="group flex items-baseline justify-between gap-4 border-b border-line py-2">
+                  <span className="font-serif text-xl text-parchment group-hover:text-gold-bright">{p.name}</span>
+                  <span className="text-xs tabular-nums text-dim">
+                    {p.events.length} {p.events.length === 1 ? "event" : "events"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/atlas" className="btn btn-primary">
+              Open the atlas <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/atlas#africa-before-1900" className="btn btn-ghost">
+              Africa before 1900
+            </Link>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <Link href="/atlas" aria-label="Open the atlas" className="group block">
+            <svg viewBox={`${x} ${y} ${w} ${h}`} className="block w-full" aria-hidden="true">
+              <use href={MAP.land} fill="#211f1a" stroke="#c9a55c" strokeOpacity="0.4" strokeWidth="0.5" strokeLinejoin="round" />
+              {points.map((p) => (
+                <circle
+                  key={p.key}
+                  cx={p.x}
+                  cy={p.y}
+                  r={2.6 + Math.sqrt(p.events.length) * 1.9}
+                  fill="#d6956d"
+                  fillOpacity="0.55"
+                  stroke="#e3c98b"
+                  strokeOpacity="0.7"
+                  strokeWidth="0.6"
+                  className="transition-[fill-opacity] duration-700 group-hover:[fill-opacity:0.85]"
+                />
+              ))}
+            </svg>
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** The connections engine in miniature: one event with what the archive places before and after it. */
+export function ConnectionsTeaser({ slug }: { slug: string }) {
+  const focus = getEvent(slug);
+  if (!focus) return null;
+  const year = eventYear(focus);
+  const linked = [
+    ...focus.related.map(getEvent),
+    ...events.filter((e) => e.related.includes(slug)),
+    ...journeysThrough("event", slug).flatMap((t) => [t.previous, t.next].map((s) => (s?.step.kind === "event" ? getEvent(s.step.ref) : undefined))),
+  ].filter((e): e is NonNullable<typeof e> => Boolean(e) && e!.slug !== slug);
+  const unique = [...new Map(linked.map((e) => [e.slug, e])).values()].sort((a, b) => eventYear(a) - eventYear(b));
+  const before = unique.filter((e) => eventYear(e) < year).slice(-3);
+  const after = unique.filter((e) => eventYear(e) >= year).slice(0, 4);
+  const item = (e: (typeof unique)[number], align: string) => (
+    <li key={e.slug}>
+      <Link href={`/connections?at=event:${e.slug}`} className={`group block border border-line bg-ink-900 p-4 transition-colors hover:border-gold ${align}`}>
+        <span className="block text-xs tabular-nums text-gold">{eventYear(e)}</span>
+        <span className="mt-1 block font-serif text-xl leading-snug text-parchment group-hover:text-gold-bright">{e.title}</span>
+      </Link>
+    </li>
+  );
+  return (
+    <section aria-labelledby="conn-h" className="container-page mt-24 md:mt-32" data-testid="home-connections">
+      <Reveal>
+        <SectionHeading
+          id="conn-h"
+          eyebrow="The connections engine"
+          title="Nothing in history happens alone"
+          lede="Put any event, person or kingdom at the centre and follow the links outward: what led to it, what it led to, and the shortest chain to anything else."
+          action={
+            <Link href="/connections" className="link-gold text-sm">
+              Explore the connections
+            </Link>
+          }
+        />
+      </Reveal>
+      <Reveal delay={0.06} className="mt-12 grid items-center gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_minmax(0,1fr)]">
+        <ol className="space-y-3 lg:border-r lg:border-line-strong lg:pr-7" aria-label="What came before">
+          {before.map((e) => item(e, "conn-item conn-before relative lg:text-right"))}
+        </ol>
+        <div className="lg:px-7">
+          <Link href={`/connections?at=event:${slug}`} className="conn-focus group relative block border border-gold/60 bg-ink-850 p-7 text-center">
+            <span className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-gold">{year}</span>
+            <span className="display mt-2 block text-4xl text-parchment group-hover:text-gold-bright">{focus.title}</span>
+            <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold">
+              Start here <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+        <ol className="space-y-3 lg:border-l lg:border-line-strong lg:pl-7" aria-label="What followed">
+          {after.map((e) => item(e, "conn-item conn-after relative"))}
+        </ol>
+      </Reveal>
+    </section>
+  );
+}
+
+/** Three lives in portrait, then everyone else by name. */
+export function PeopleSpotlight({ slugs }: { slugs: string[] }) {
+  const featured = slugs.map(getPerson).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  return (
+    <section aria-labelledby="people-h" className="container-page mt-24 md:mt-32" data-testid="home-people">
+      <Reveal>
+        <SectionHeading
+          id="people-h"
+          eyebrow="Lives in the archive"
+          title="The people in the story"
+          lede="Each profile sets a life against its century: what they did, and what the world did around them."
+          action={
+            <Link href="/people" className="link-gold text-sm">
+              All {people.length} profiles
+            </Link>
+          }
+        />
+      </Reveal>
+      <ul className="mt-12 grid gap-8 md:grid-cols-3">
+        {featured.map((p, i) => {
+          const portrait = getImage(`person:${p.slug}`);
+          return (
+            <Reveal as="li" key={p.slug} delay={i * 0.06}>
+              <Link href={`/people/${p.slug}`} className="group block">
+                {portrait && (
+                  <span className="relative block aspect-[4/5] overflow-hidden bg-ink-800">
+                    <Image src={portrait.src} alt={portrait.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="photo photo-zoom object-cover" />
+                  </span>
+                )}
+                <span className="mt-5 block text-xs text-copper-bright">
+                  {p.lifespan} · {p.country}
+                </span>
+                <span className="display mt-1 block text-4xl text-parchment group-hover:text-gold-bright">{p.name}</span>
+                <span className="mt-2 block font-serif text-xl italic leading-snug text-parchment/75">{p.epithet}</span>
+              </Link>
+              {portrait && (
+                <p className="mt-3 text-[0.65rem] leading-relaxed text-dim">
+                  <ImageCredit image={portrait} />
+                </p>
+              )}
+            </Reveal>
+          );
+        })}
+      </ul>
+      <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-8">
+        {people
+          .filter((p) => !slugs.includes(p.slug))
+          .map((p) => (
+            <li key={p.slug}>
+              <Link href={`/people/${p.slug}`} className="font-serif text-xl text-parchment/70 transition-colors hover:text-gold-bright">
+                {p.name}
+              </Link>
+            </li>
+          ))}
+      </ul>
     </section>
   );
 }

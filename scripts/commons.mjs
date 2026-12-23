@@ -340,6 +340,8 @@ async function fetchAll(force) {
       const width = info.width;
       const height = info.height;
       let credit = strip(meta.Artist?.value ?? "") || strip(meta.Credit?.value ?? "") || "Unknown author";
+      // Commons repeats the placeholder in a hidden element; show it once.
+      credit = credit.replace(/^(Unknown author)(\s+\1)+$/i, "$1");
       if (credit.length > 110) credit = `${credit.slice(0, 107).trimEnd()}…`;
       result[key] = recordOf(entry, {
         file,

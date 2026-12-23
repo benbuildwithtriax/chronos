@@ -25,14 +25,16 @@ export const site = {
 export const primaryNav = [
   { href: "/decades", label: "Decades", description: "Thirteen decades, 1900s to 2020s" },
   { href: "/timeline", label: "Timeline", description: "World events in order" },
+  { href: "/atlas", label: "Atlas", description: "History on the map" },
+  { href: "/connections", label: "Connections", description: "How one thing led to another" },
   { href: "/technology", label: "Technology", description: "The evolution of machines" },
   { href: "/africa", label: "Africa", description: "Five thousand years, on its own terms" },
-  { href: "/on-this-day", label: "On This Day", description: "A date in history" },
   { href: "/what-if", label: "What If?", description: "Alternate histories" },
   { href: "/time-machine", label: "Time Machine", description: "The year you were born" },
 ] as const;
 
 export const secondaryNav = [
+  { href: "/on-this-day", label: "On This Day" },
   { href: "/journeys", label: "Journeys" },
   { href: "/everyday-life", label: "Everyday Life" },
   { href: "/eras", label: "Eras" },

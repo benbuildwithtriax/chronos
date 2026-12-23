@@ -1,4 +1,5 @@
 import { ArrowRight, FlaskConical } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Backdrop, ImageCredit } from "@/components/archive-figure";
@@ -8,7 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Enter, Reveal } from "@/components/motion";
 import { TodayInHistory } from "@/components/on-this-day";
 import { SectionHeading } from "@/components/page-hero";
-import { AfricaThroughTime, AnotherJourney, EverydayLifeTeaser, FeaturedJourney } from "@/components/home-sections";
+import { AfricaThroughTime, AnotherJourney, AtlasTeaser, ConnectionsTeaser, EverydayLifeTeaser, FeaturedJourney, PeopleSpotlight } from "@/components/home-sections";
 import { TimeNavigator } from "@/components/time-navigator";
 import { YearForm } from "@/components/year-form";
 import { compactCalendar } from "@/lib/calendar-compact";
@@ -22,7 +23,6 @@ import {
   getEvent,
   getImage,
   getYear,
-  people,
   techCategories,
   whatIfScenarios,
 } from "@/lib/content";
@@ -39,6 +39,18 @@ const FEATURED = [
   "launch-of-m-pesa",
   "invention-of-the-world-wide-web",
 ];
+
+/** The earliest exhibit in a gallery that has a photograph, behind the tile. Decorative. */
+function TechBackdrop({ ids }: { ids: string[] }) {
+  const image = ids.map((id) => getImage(`tech:${id}`)).find(Boolean);
+  if (!image) return null;
+  return (
+    <>
+      <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="photo photo-zoom -z-20 object-cover opacity-45 transition-opacity duration-700 group-hover:opacity-65" />
+      <span className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/40" aria-hidden="true" />
+    </>
+  );
+}
 
 export default function HomePage() {
   const hero = getImage("home:hero");
@@ -109,6 +121,9 @@ export default function HomePage() {
       {/* ── Featured journey ── */}
       <FeaturedJourney slug="nigeria-making-of-a-nation" />
 
+      {/* ── The atlas ── */}
+      <AtlasTeaser />
+
       {/* ── Decades ── */}
       <section aria-labelledby="decades-h" className="container-page mt-24 md:mt-32">
         <Reveal>
@@ -127,7 +142,7 @@ export default function HomePage() {
         <div className="no-scrollbar -mx-5 mt-12 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0" tabIndex={0} role="region" aria-label="Decades">
           <ol className="flex w-max gap-4 lg:grid lg:w-auto lg:grid-cols-4">
             {[...decades].reverse().map((d, i) => (
-              <li key={d.slug} className={`w-64 shrink-0 lg:w-auto ${i === 0 ? "lg:col-span-2" : ""}`}>
+              <li key={d.slug} className={`w-64 shrink-0 lg:w-auto ${i === 0 || i >= decades.length - 2 ? "lg:col-span-2" : ""}`}>
                 <DecadeTile decade={d} className="h-full" />
               </li>
             ))}
@@ -154,6 +169,12 @@ export default function HomePage() {
           <TodayInHistory calendar={compactCalendar(4)} />
         </div>
       </section>
+
+      {/* ── Africa and Nigeria ── */}
+      <AfricaThroughTime />
+
+      {/* ── Connections ── */}
+      <ConnectionsTeaser slug="nigerian-independence" />
 
       {/* ── Featured discoveries ── */}
       {lead && (
@@ -242,8 +263,9 @@ export default function HomePage() {
         <ol className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {techCategories.map((c, i) => (
             <Reveal as="li" key={c.slug} delay={(i % 4) * 0.04} className={`bg-ink-900 ${i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
-              <Link href={`/technology/${c.slug}`} className="group flex h-full min-h-[13rem] flex-col justify-between p-6 transition-colors hover:bg-ink-850">
-                <span className="flex items-baseline justify-between text-xs text-dim">
+              <Link href={`/technology/${c.slug}`} className="group relative isolate flex h-full min-h-[15rem] flex-col justify-between overflow-hidden p-6">
+                <TechBackdrop ids={c.items.map((item) => item.id)} />
+                <span className="flex items-baseline justify-between text-xs text-parchment/70">
                   <span className="font-serif text-lg text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
                   <span className="tabular-nums">
                     {c.items[0].year} → {c.items[c.items.length - 1].year}
@@ -251,7 +273,7 @@ export default function HomePage() {
                 </span>
                 <span>
                   <span className="display block text-3xl text-parchment group-hover:text-gold-bright">{c.name}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted">
+                  <span className="mt-2 block text-sm leading-relaxed text-parchment/75">
                     {c.items[0].name} to {c.items[c.items.length - 1].name}
                   </span>
                 </span>
@@ -259,7 +281,7 @@ export default function HomePage() {
             </Reveal>
           ))}
           <li className="hidden bg-ink-900 lg:block">
-            <Link href="/technology" className="group flex h-full min-h-[13rem] flex-col justify-end p-6 hover:bg-ink-850">
+            <Link href="/technology" className="group flex h-full min-h-[15rem] flex-col justify-end p-6 hover:bg-ink-850">
               <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold">
                 All galleries <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </span>
@@ -267,9 +289,6 @@ export default function HomePage() {
           </li>
         </ol>
       </section>
-
-      {/* ── Africa and Nigeria ── */}
-      <AfricaThroughTime />
 
       {/* ── Everyday life ── */}
       <EverydayLifeTeaser />
@@ -336,29 +355,7 @@ export default function HomePage() {
       </section>
 
       {/* ── People ── */}
-      <section aria-labelledby="people-h" className="container-page mt-24 md:mt-32">
-        <Reveal>
-          <SectionHeading
-            id="people-h"
-            eyebrow="Important personalities"
-            title="The people in the story"
-            action={
-              <Link href="/people" className="link-gold text-sm">
-                All {people.length} profiles
-              </Link>
-            }
-          />
-        </Reveal>
-        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          {people.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/people/${p.slug}`} className="font-serif text-2xl text-parchment/80 transition-colors hover:text-gold-bright md:text-3xl">
-                {p.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <PeopleSpotlight slugs={["chinua-achebe", "wangari-maathai", "katherine-johnson"]} />
 
       <AnotherJourney years={[1914, 1945, 1960, 1977, 1989, 1999, 2007]} />
     </>

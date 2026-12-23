@@ -31,14 +31,16 @@ so canonical URLs, the sitemap and Open Graph tags point at it.
 | `/` | The Time Portal: the circular Time Navigator (drag, keys, travel through the years), a featured journey, decades, today in history, Africa, everyday life |
 | `/decades`, `/decades/[slug]` | The Decade Explorer, 1900s–2020s |
 | `/timeline`, `/events/[slug]` | World Events Timeline with theme, region, decade and text filters, year jump and three zoom levels, all kept in the URL; one page per event |
-| `/africa`, `/africa/[slug]` | Africa through time: fourteen kingdoms, empires and histories before 1900 |
+| `/atlas` | The Atlas: events marked where they happened, filled in year by year (view, year, theme and place kept in the URL), and African states on a map with a band showing which existed together |
+| `/connections` | The connections engine: any entry at the centre with what came before and after it, a remembered path, and the shortest stated route between two entries |
+| `/africa`, `/africa/[slug]` | Africa through time: fourteen kingdoms, empires and histories before 1900, with the states map |
 | `/everyday-life`, `/everyday-life/[slug]` | What ordinary days were like, with fact kept apart from the general picture |
 | `/journeys`, `/journeys/[slug]` | Curated pathways through connected events, each step with its stated reason |
 | `/technology`, `/technology/[category]` | Technology museum with side-by-side comparison |
 | `/on-this-day`, `/on-this-day/[day]` | A Day in History (`/on-this-day/july-20`) |
 | `/what-if`, `/what-if/[slug]` | Alternate histories, labelled as speculation |
-| `/time-machine`, `/time-machine/[year]` | Personal Time Machine (shareable, with its own social card) |
-| `/search` | Search that understands plain questions, years and decades. It retrieves archive records only; it never generates answers |
+| `/time-machine`, `/time-machine/[year]` | Personal Time Machine (shareable, with its own social card), including a life set against every later event |
+| `/search` | Search that understands plain questions, years and decades. It retrieves archive records only; it never generates answers. Quick search opens anywhere with Ctrl/⌘ K or `/` |
 | `/eras`, `/people`, `/about`, `/credits` | The long view, biographies, method, image credits |
 
 `sitemap.xml`, `robots.txt`, a web manifest, canonical URLs, Open Graph metadata and JSON-LD
@@ -57,6 +59,18 @@ field are in [`src/lib/types.ts`](src/lib/types.ts); pages read content only thr
 - Read [`src/content/EDITORIAL_GUIDE.md`](src/content/EDITORIAL_GUIDE.md) first. The short version:
   never invent anything, give dates only at the precision that is documented, present contested
   matters as contested, and cite credible institutions.
+
+### The Atlas and the connections engine
+
+- **Places** live in [`src/content/places.ts`](src/content/places.ts): one point per event (the first place named in its
+  `location`), or an entry in `unplacedEvents` saying why no single point fits. A new event needs one or the other;
+  `npm run check:content` fails otherwise. Sites for the Africa gallery are in the same file. Only points are recorded, never
+  borders.
+- **The base map** is Natural Earth (public domain) in the Equal Earth projection. `node scripts/build-map.mjs` regenerates
+  `public/map/world.svg`; `src/lib/geo.ts` holds the matching projection.
+- **Connections** are not authored separately. [`src/lib/connections.ts`](src/lib/connections.ts) gathers the links that already
+  exist (related events, people, journey steps with their stated reasons, gallery ties) into one graph, so adding a `related`
+  slug or a journey step is all it takes.
 
 ### Integrity labels
 
@@ -82,7 +96,8 @@ Claims that could not be confirmed against a primary source are listed in
 npm run build && npm test             # Playwright, desktop and mobile, against the production build
 ```
 
-The suite covers the Time Navigator (drag, touch, keyboard, travel, speed, boundaries, direct entry),
+The suite covers the Atlas (year, theme, place, URL state, the African states band), the connections engine (re-centring, the
+path, route tracing), quick search, lifetimes on year and person pages, the Time Navigator (drag, touch, keyboard, travel, speed, boundaries, direct entry),
 the opening sequence (first visit, skip, returning visitor, reduced motion, no JavaScript), search,
 the timeline, journeys, and a quality pass over the main routes (one `h1`, no console errors, no
 horizontal overflow, no broken images or links). It uses the installed Microsoft Edge by default;
@@ -98,6 +113,7 @@ AI-generated.
 node scripts/commons.mjs search "Fela Kuti"      # find candidates and their licences
 node scripts/commons.mjs category "Nnamdi Azikiwe"
 node scripts/commons.mjs fetch                    # download everything in the manifest
+node scripts/shots.mjs <dir> desktop /atlas /@full  # screenshots of a running build, for visual review
 ```
 
 `scripts/image-manifest.json` maps a content key (`event:<slug>`, `decade:<slug>`,

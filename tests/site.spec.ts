@@ -6,6 +6,8 @@ const ROUTES = [
   "/decades",
   "/decades/1960s",
   "/timeline",
+  "/atlas",
+  "/connections",
   "/events/nigerian-independence",
   "/events/nigerian-oil-boom",
   "/technology",
@@ -59,7 +61,7 @@ for (const route of ROUTES) {
 
 test("the sitemap lists the new sections and robots allows crawling", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/africa/mali-empire", "/journeys/nigeria-making-of-a-nation", "/everyday-life/lagos-1960", "/events/nigerian-oil-boom"]) expect(xml).toContain(path);
+  for (const path of ["/atlas", "/connections", "/africa/mali-empire", "/journeys/nigeria-making-of-a-nation", "/everyday-life/lagos-1960", "/events/nigerian-oil-boom"]) expect(xml).toContain(path);
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/Allow: \//);
 });

@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "daily"),
     page("/decades", 0.9),
     page("/timeline", 0.9, "weekly"),
+    page("/atlas", 0.9),
+    page("/connections", 0.8),
     page("/technology", 0.9),
     page("/on-this-day", 0.8, "daily"),
     page("/what-if", 0.8),
