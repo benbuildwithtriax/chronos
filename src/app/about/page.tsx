@@ -4,12 +4,15 @@ import { CertaintyBadge, certaintyMeta } from "@/components/certainty";
 import { Reveal } from "@/components/motion";
 import { PageHero } from "@/components/page-hero";
 import { allImages, calendar, decades, events, people, techCategories, whatIfScenarios } from "@/lib/content";
+import { atlasUnplaced } from "@/lib/atlas";
+import { buildGraph } from "@/lib/connections";
+import { eventPlaces } from "@/content/places";
 import type { Certainty } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "About CHRONOS and How We Handle History",
   description:
-    "How CHRONOS sources, labels and checks its history: reference standards, the difference between fact, interpretation, dispute and speculation, image licensing and privacy.",
+    "How CHRONOS sources, labels and checks its history: reference standards, the difference between fact, interpretation, dispute and speculation, how the maps and connections are made, image licensing and privacy.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,6 +20,9 @@ const labels: Certainty[] = ["established", "interpretation", "disputed", "hypot
 
 export default function AboutPage() {
   const references = new Set(events.flatMap((e) => e.references.map((r) => r.url))).size;
+  const graph = buildGraph();
+  const placed = Object.keys(eventPlaces).length;
+  const unplaced = atlasUnplaced().length;
   const facts = [
     { n: events.length, label: "events with full accounts" },
     { n: decades.length, label: "decades, 1900s to 2020s" },
@@ -31,7 +37,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About & method"
         title="A museum you can walk through from anywhere"
-        lede="CHRONOS is a free educational resource for exploring world history by decade, by event, by technology and by date. It treats African and Nigerian history as part of the main story, because it is."
+        lede="CHRONOS is a free educational resource for exploring world history by decade, by event, by place, by technology and by date. It treats African and Nigerian history as part of the main story, because it is."
         trail={[{ label: "About & Method", href: "/about" }]}
       />
 
@@ -129,6 +135,51 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal as="section" className="grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]">
+          <h2 className="eyebrow">Maps</h2>
+          <div className="prose-museum">
+            <p>
+              The{" "}
+              <Link href="/atlas" className="link-gold">
+                Atlas
+              </Link>{" "}
+              marks {placed} events at the town, site or installation where they happened, and the capitals and
+              principal towns of the African states in the gallery. The outlines of land and rivers come from Natural
+              Earth, which is public-domain data. Each position has been checked against published coordinates for the
+              place and is given to about a kilometre, far finer than a map of this size can show.
+            </p>
+            <p>
+              A point on a map is a simplification, and we say where it is one. When an event belongs to a country or
+              to several cities, the marker sits at the capital or the first place named, and the entry says what the
+              marker stands for. {unplaced} events too large for any single mark, the world wars among them, are listed
+              beside the map and not on it. We draw no historical borders: for most of the states in the Africa gallery
+              no reliable boundary survives, and a line would claim more than the sources do.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]">
+          <h2 className="eyebrow">Connections</h2>
+          <div className="prose-museum">
+            <p>
+              The{" "}
+              <Link href="/connections" className="link-gold">
+                connections engine
+              </Link>{" "}
+              joins {graph.nodes.length} entries with {graph.edges.length} links. Every link was made by an editor
+              somewhere in the archive: an event listed as related to another, a person named in an event, a step in a
+              journey, an entry in the Africa or everyday-life galleries. None is inferred by software, and each one
+              shows the reason it exists.
+            </p>
+            <p>
+              A connection means that two entries belong to the same story. It does not by itself mean that one caused
+              the other. Where the archive argues for cause, it does so in the entry, under the interpretation label.
+              The same care applies to the lifetime pages: a person being alive when something happened is not the same
+              as taking part in it.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]">
           <h2 className="eyebrow">Perspective</h2>
           <div className="prose-museum">
             <p>
@@ -161,6 +212,8 @@ export default function AboutPage() {
           <ul className="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-2">
             {[
               { href: "/decades/1960s", label: "The 1960s, the decade of independence" },
+              { href: "/atlas", label: "The Atlas: where history happened" },
+              { href: "/connections", label: "What led to Nigeria’s independence, and what followed" },
               { href: "/timeline?category=african-history", label: "African history on the timeline" },
               { href: "/technology/mobile-phones", label: "Compare the first mobile phone with a modern one" },
               { href: "/time-machine", label: "The world in the year you were born" },

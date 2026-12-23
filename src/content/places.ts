@@ -2,13 +2,16 @@
  * Where things happened: the Atlas's gazetteer.
  *
  * Coordinates are those of the named town, site or installation, in decimal
- * degrees to about a tenth of a degree, which is all a map of this scale can
- * show. Only point locations are recorded. CHRONOS does not draw historical
+ * degrees to two places. Every entry was checked in December 2026 against the
+ * coordinates recorded on the place's English Wikipedia article and agrees to
+ * within a few kilometres, which is finer than a map of this scale can show. Only point locations are recorded. CHRONOS does not draw historical
  * borders: for most of the states in the Africa gallery no reliable boundary
  * exists to draw, and a line on a map would claim more than the sources do.
  *
  * Rules:
- *  - An event is marked at the first place named in its `location`.
+ *  - An event is marked at the first place named in its `location`. When the
+ *    location names several places, `area` lists them so the marker does not
+ *    claim the event for one town.
  *  - When an event belongs to a whole country or region, the marker sits at
  *    the capital (or the town named) and `area` says what it stands for.
  *  - An event with no single place (a world war, a pandemic) is not plotted;
@@ -24,7 +27,7 @@ const P = {
   portHarcourt: at("Port Harcourt, Nigeria", 4.82, 7.03),
   nairobi: at("Nairobi, Kenya", -1.29, 36.82),
   addis: at("Addis Ababa, Ethiopia", 9.03, 38.74),
-  kigali: at("Kigali, Rwanda", -1.95, 30.06),
+  kigali: at("Kigali, Rwanda", -1.95, 30.11),
   pretoria: at("Pretoria, South Africa", -25.75, 28.19),
   newYork: at("New York City, United States", 40.71, -74.01),
   washington: at("Washington, D.C., United States", 38.91, -77.04),
@@ -38,16 +41,16 @@ const P = {
 
 export const eventPlaces: Record<string, EventPlace> = {
   "wright-brothers-first-flight": at("Kill Devil Hills, North Carolina, United States", 36.02, -75.67),
-  "amalgamation-of-nigeria": P.lagos,
+  "amalgamation-of-nigeria": { ...P.lagos, area: "Lagos and Zungeru" },
   "russian-revolution": at("Petrograd (St Petersburg), Russia", 59.94, 30.31),
   "discovery-of-penicillin": P.london,
   "wall-street-crash-1929": P.newYork,
   "aba-womens-war": { ...at("Aba, Nigeria", 5.11, 7.37), area: "Oloko, Aba and Opobo, south-eastern Nigeria" },
   "founding-of-the-united-nations": P.sanFrancisco,
-  "independence-of-india": at("New Delhi, India", 28.61, 77.21),
+  "independence-of-india": { ...at("New Delhi, India", 28.61, 77.21), area: "New Delhi, India, and Karachi, Pakistan" },
   "apartheid-begins": { ...P.pretoria, area: "South Africa" },
   "mau-mau-uprising-kenya-independence": { ...P.nairobi, area: "Central Kenya and Nairobi" },
-  "discovery-of-dna-structure": at("Cambridge, United Kingdom", 52.21, 0.12),
+  "discovery-of-dna-structure": { ...at("Cambridge, United Kingdom", 52.21, 0.12), area: "Cambridge and London" },
   "ghana-independence": at("Accra, Ghana", 5.56, -0.2),
   "sputnik-launch": P.baikonur,
   "sharpeville-massacre": at("Sharpeville, South Africa", -26.69, 27.87),
@@ -59,16 +62,16 @@ export const eventPlaces: Record<string, EventPlace> = {
   "founding-of-the-oau": P.addis,
   "march-on-washington": P.washington,
   "nigerian-first-republic": P.lagos,
-  "nigeria-1966-coups": P.lagos,
+  "nigeria-1966-coups": { ...P.lagos, area: "Lagos, Kaduna and Ibadan" },
   "nigerian-civil-war": { ...at("Enugu, Nigeria", 6.44, 7.5), area: "South-eastern Nigeria, the secessionist Republic of Biafra" },
-  "first-heart-transplant": at("Cape Town, South Africa", -33.92, 18.42),
-  "arpanet-first-message": P.losAngeles,
+  "first-heart-transplant": at("Groote Schuur Hospital, Cape Town, South Africa", -33.94, 18.46),
+  "arpanet-first-message": { ...P.losAngeles, area: "Los Angeles and Menlo Park, California" },
   "nigerian-oil-boom": { ...P.lagos, area: "Lagos and the Niger Delta" },
-  "oil-crisis-1973": at("Kuwait City, Kuwait", 29.38, 47.98),
+  "oil-crisis-1973": { ...at("Kuwait City, Kuwait", 29.37, 47.98), area: "Kuwait City; the crisis was felt worldwide" },
   "mozambique-angola-independence": { ...at("Lisbon, Portugal", 38.72, -9.14), area: "Lisbon, Maputo and Luanda" },
   "soweto-uprising": at("Soweto, Johannesburg, South Africa", -26.25, 27.85),
   "green-belt-movement-founded": P.nairobi,
-  "festac-77": P.lagos,
+  "festac-77": { ...P.lagos, area: "Lagos and Kaduna" },
   "iranian-revolution": at("Tehran, Iran", 35.69, 51.39),
   "nigeria-second-republic": P.lagos,
   "zimbabwe-independence": at("Salisbury (now Harare), Zimbabwe", -17.83, 31.05),
@@ -80,8 +83,8 @@ export const eventPlaces: Record<string, EventPlace> = {
   "chernobyl-disaster": at("Chernobyl Nuclear Power Plant, Ukraine", 51.39, 30.1),
   "invention-of-the-world-wide-web": P.cern,
   "fall-of-the-berlin-wall": at("Berlin, Germany", 52.52, 13.4),
-  "release-of-nelson-mandela": at("Paarl, South Africa", -33.73, 18.96),
-  "hubble-space-telescope-launch": at("Kennedy Space Center, Florida, United States", 28.57, -80.65),
+  "release-of-nelson-mandela": { ...at("Victor Verster Prison, near Paarl, South Africa", -33.84, 19.02), area: "Victor Verster Prison and Cape Town" },
+  "hubble-space-telescope-launch": at("Kennedy Space Center, Florida, United States", 28.52, -80.65),
   "abuja-becomes-capital": P.abuja,
   "dissolution-of-the-soviet-union": P.moscow,
   "living-in-bondage-nollywood": P.lagos,
@@ -93,32 +96,32 @@ export const eventPlaces: Record<string, EventPlace> = {
   "asian-financial-crisis": { ...at("Bangkok, Thailand", 13.76, 100.5), area: "Thailand, then East and South-East Asia" },
   "introduction-of-the-euro": { ...at("Frankfurt, Germany", 50.11, 8.68), area: "Eleven European Union states" },
   "nigeria-return-to-democracy": P.abuja,
-  "gsm-launch-in-nigeria": P.lagos,
-  "september-11-attacks": P.newYork,
+  "gsm-launch-in-nigeria": { ...P.lagos, area: "Lagos, Abuja and Port Harcourt" },
+  "september-11-attacks": { ...P.newYork, area: "New York City, Arlington (Virginia) and Shanksville (Pennsylvania)" },
   "founding-of-the-african-union": at("Durban, South Africa", -29.86, 31.02),
-  "human-genome-project-completed": at("Bethesda, Maryland, United States", 38.98, -77.09),
-  "indian-ocean-tsunami-2004": { ...at("Off the west coast of Sumatra, Indonesia", 3.3, 95.9), area: "The earthquake’s epicentre; the waves struck coasts around the Indian Ocean" },
+  "human-genome-project-completed": { ...at("Bethesda, Maryland, United States", 38.98, -77.11), area: "Bethesda and partner laboratories worldwide" },
+  "indian-ocean-tsunami-2004": { ...at("Off the west coast of Sumatra, Indonesia", 3.32, 95.85), area: "The earthquake’s epicentre; the waves struck coasts around the Indian Ocean" },
   "launch-of-the-iphone": P.sanFrancisco,
   "launch-of-m-pesa": P.nairobi,
-  "global-financial-crisis-2008": P.newYork,
+  "global-financial-crisis-2008": { ...P.newYork, area: "New York City and financial centres worldwide" },
   "election-of-barack-obama": { ...P.washington, area: "United States" },
-  "south-africa-world-cup-2010": at("Johannesburg, South Africa", -26.2, 28.05),
+  "south-africa-world-cup-2010": { ...at("Johannesburg, South Africa", -26.2, 28.05), area: "Johannesburg and eight other host cities" },
   "arab-spring": { ...at("Sidi Bouzid, Tunisia", 35.04, 9.48), area: "Where it began; it spread across North Africa and the Middle East" },
   "south-sudan-independence": at("Juba, South Sudan", 4.85, 31.58),
   "afrobeats-goes-global": { ...P.lagos, area: "Lagos, Accra and London" },
   "discovery-of-the-higgs-boson": P.cern,
-  "west-africa-ebola-epidemic": { ...at("Conakry, Guinea", 9.64, -13.58), area: "Guinea, Liberia and Sierra Leone" },
+  "west-africa-ebola-epidemic": { ...at("Conakry, Guinea", 9.51, -13.71), area: "Guinea, Liberia and Sierra Leone" },
   "african-tech-startups-rise": { ...P.lagos, area: "Lagos, Nairobi and across Africa" },
   "nigeria-rebased-gdp-2014": P.abuja,
   "chibok-schoolgirls-kidnapping": at("Chibok, Borno State, Nigeria", 10.87, 12.85),
   "nigeria-2015-election": { ...P.abuja, area: "Nigeria, nationwide" },
-  "detection-of-gravitational-waves": at("LIGO Hanford, Washington, United States", 46.46, -119.41),
+  "detection-of-gravitational-waves": { ...at("LIGO Hanford, Washington, United States", 46.46, -119.41), area: "Hanford, Washington, and Livingston, Louisiana" },
   "paris-agreement": at("Le Bourget, near Paris, France", 48.94, 2.43),
   "alphago-defeats-lee-sedol": at("Seoul, South Korea", 37.57, 126.98),
   "afcfta-agreement": P.kigali,
   "covid-19-pandemic": { ...at("Wuhan, China", 30.59, 114.31), area: "Where the virus was first identified; the pandemic was worldwide" },
-  "end-sars-protests": P.lagos,
-  "james-webb-space-telescope-launch": at("Kourou, French Guiana", 5.16, -52.65),
+  "end-sars-protests": { ...P.lagos, area: "Lagos, Abuja and other cities" },
+  "james-webb-space-telescope-launch": at("Guiana Space Centre, Kourou, French Guiana", 5.17, -52.69),
   "russian-invasion-of-ukraine": { ...at("Kyiv, Ukraine", 50.45, 30.52), area: "Ukraine" },
   "launch-of-chatgpt": P.sanFrancisco,
 };
@@ -143,7 +146,7 @@ export const civilizationSites: Record<string, CivilizationSites> = {
     to: -30,
     sites: [
       { ...at("Memphis", 29.85, 31.25), note: "Capital" },
-      { ...at("Thebes", 25.7, 32.64), note: "Capital" },
+      { ...at("Thebes", 25.72, 32.61), note: "Capital" },
       { ...at("Alexandria", 31.2, 29.92), note: "Capital under the Ptolemies" },
     ],
   },
@@ -165,7 +168,7 @@ export const civilizationSites: Record<string, CivilizationSites> = {
     ],
   },
   "ghana-wagadu": {
-    from: 700,
+    from: 800,
     to: 1240,
     sites: [{ ...at("Koumbi Saleh", 15.77, -7.97), note: "Probable capital" }],
   },
@@ -182,7 +185,7 @@ export const civilizationSites: Record<string, CivilizationSites> = {
     ],
   },
   "ife-and-yoruba-city-states": {
-    from: 1000,
+    from: 1100,
     to: 1500,
     sites: [{ ...at("Ile-Ife", 7.48, 4.56), note: "Sacred and artistic centre" }],
   },
