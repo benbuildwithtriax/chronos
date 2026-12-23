@@ -77,5 +77,26 @@ for (const f of lifeFeatures) {
   for (const r of f.relatedEvents) if (!getEvent(r)) bad(`life ${f.slug}: event ${r}`);
 }
 console.log(`journeys ${journeys.length}, civilizations ${civilizations.length}, everyday-life ${lifeFeatures.length}`);
+// Atlas: every event is either placed or listed as unplaceable, never both, and every coordinate is on the globe.
+import { civilizationSites, eventPlaces, unplacedEvents } from "../src/content/places";
+import { buildGraph } from "../src/lib/connections";
+const onGlobe = (p: { lat: number; lon: number }) => Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
+for (const e of events) {
+  const placed = e.slug in eventPlaces, unplaced = e.slug in unplacedEvents;
+  if (placed === unplaced) bad(`atlas: event ${e.slug} must be ${placed ? "either placed or unplaced, not both" : "placed or listed in unplacedEvents"}`);
+}
+for (const [slug, p] of Object.entries(eventPlaces)) { if (!getEvent(slug)) bad(`atlas: place for unknown event ${slug}`); if (!onGlobe(p)) bad(`atlas: ${slug} coordinates off the globe`); }
+for (const slug of Object.keys(unplacedEvents)) if (!getEvent(slug)) bad(`atlas: unplaced unknown event ${slug}`);
+for (const c of civilizations) {
+  const s = civilizationSites[c.slug];
+  if (!s) { bad(`atlas: no sites entry for civilization ${c.slug}`); continue; }
+  if (s.from >= s.to) bad(`atlas: ${c.slug} span runs backwards`);
+  for (const site of s.sites) if (!onGlobe(site)) bad(`atlas: ${c.slug} site ${site.name} off the globe`);
+}
+for (const slug of Object.keys(civilizationSites)) if (!civilizations.some((c) => c.slug === slug)) bad(`atlas: sites for unknown civilization ${slug}`);
+const graph = buildGraph();
+const ids = new Set(graph.nodes.map((n) => n.id));
+for (const e of graph.edges) if (!ids.has(e.a) || !ids.has(e.b) || !e.reasons.length) bad(`connections: bad edge ${e.a} – ${e.b}`);
+console.log(`atlas: ${Object.keys(eventPlaces).length} events placed, ${Object.keys(unplacedEvents).length} listed beside the map; connections: ${graph.nodes.length} entries, ${graph.edges.length} links`);
 console.log(problems.length ? problems.join("\n") : "No integrity problems.");
 process.exit(problems.length ? 1 : 0);

@@ -414,3 +414,60 @@ html.splash-returning .splash-fade {
   --dur: 0.5s;
   animation-delay: 0s;
 }
+
+/* ── Connections: short rules joining each neighbour to the centre rail ── */
+@media (min-width: 1024px) {
+  .conn-item::after,
+  .conn-focus::before,
+  .conn-focus::after {
+    content: "";
+    position: absolute;
+    top: 1.75rem;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--color-line-strong);
+  }
+  .conn-before::after {
+    right: -1.75rem;
+  }
+  .conn-after::after {
+    left: -1.75rem;
+  }
+  .conn-focus::before,
+  .conn-focus::after {
+    top: 50%;
+    background: var(--color-gold);
+  }
+  .conn-focus::before {
+    left: -1.8rem;
+  }
+  .conn-focus::after {
+    right: -1.8rem;
+  }
+}
+
+/* ── Atlas ── */
+.atlas-marker:focus-visible .atlas-dot {
+  stroke: #fff;
+  stroke-opacity: 1;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+.atlas-marker:hover .atlas-dot {
+  fill-opacity: 1;
+}
+
+/* ── Quick search ── */
+.quick-search::backdrop {
+  background: rgb(9 9 10 / 0.78);
+  backdrop-filter: blur(3px);
+}
+.quick-search[open] {
+  animation: quick-search-in 0.22s var(--ease-museum);
+}
+@keyframes quick-search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
