@@ -436,7 +436,7 @@ export default async function DecadePage({ params }: PageProps<"/decades/[slug]"
                     />
                   </div>
                 ) : (
-                  <div className="flex aspect-[4/5] items-end border border-line bg-ink-850 p-5" aria-hidden="true">
+                  <div className="flex aspect-[4/5] items-end border-t border-line-strong pt-3" aria-hidden="true">
                     <span className="display text-7xl text-accent/30">
                       {p.name
                         .split(" ")

@@ -219,15 +219,15 @@ export default function HomePage() {
             <p className="mt-4 leading-relaxed text-muted">
               {events.length} events in order. Filter the whole record down to a single theme.
             </p>
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
               {categoryOrder.map((c) => (
                 <li key={c}>
                   <Link
                     href={`/timeline?category=${c}`}
-                    className="inline-flex items-center gap-2 border border-line px-3.5 py-2 text-xs text-parchment/85 transition-colors hover:border-gold hover:text-gold-bright"
+                    className="inline-flex items-baseline gap-1.5 border-b border-line py-1 font-serif text-xl text-parchment/85 transition-colors hover:border-gold hover:text-gold-bright"
                   >
                     {categoryMeta[c].plural}
-                    <span className="tabular-nums text-dim">{counts.get(c)}</span>
+                    <span className="font-sans text-[0.68rem] tabular-nums text-dim">{counts.get(c)}</span>
                   </Link>
                 </li>
               ))}

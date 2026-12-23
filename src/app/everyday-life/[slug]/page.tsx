@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EventCard } from "@/components/event-card";
+import { EventLedger } from "@/components/event-ledger";
 import { JourneyThread } from "@/components/journey-thread";
 import { JsonLd } from "@/components/json-ld";
 import { LabelledSections } from "@/components/labelled-sections";
@@ -62,9 +62,10 @@ export default async function LifeFeaturePage({ params }: PageProps<"/everyday-l
           { label: f.title, href: `/everyday-life/${slug}` },
         ]}
       >
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {f.themes.map((t) => (
-            <li key={t} className="border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.16em] text-parchment/75">
+        <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-xl italic text-parchment/85" aria-label="Themes">
+          {f.themes.map((t, i) => (
+            <li key={t} className="flex items-center gap-x-3">
+              {i > 0 && <span className="h-1.5 w-1.5 rotate-45 bg-gold/70" aria-hidden="true" />}
               {LIFE_THEME_LABEL[t]}
             </li>
           ))}
@@ -93,11 +94,7 @@ export default async function LifeFeaturePage({ params }: PageProps<"/everyday-l
           <h2 id="rel-h" className="display mt-3 text-4xl text-parchment md:text-5xl">
             The events that shaped it
           </h2>
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((e) => (
-              <EventCard key={e.slug} event={e} variant="compact" />
-            ))}
-          </div>
+          <EventLedger list={related} className="mt-10" />
         </section>
       )}
 

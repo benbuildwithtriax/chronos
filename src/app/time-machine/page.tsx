@@ -30,30 +30,26 @@ export default function TimeMachinePage() {
         <h2 id="by-decade" className="eyebrow">
           Or choose from a decade
         </h2>
-        <div className="mt-6 space-y-px border border-line bg-line">
+        <ol className="mt-6 border-t border-line-strong">
           {decades.map((d) => (
-            <div key={d.slug} className="flex flex-wrap items-center gap-x-8 gap-y-3 bg-ink-900 px-5 py-4 md:px-7">
-              <Link
-                href={`/decades/${d.slug}`}
-                className="w-24 font-serif text-3xl hover:underline"
-                style={{ color: decadeTheme(d.slug).accent }}
-              >
+            <li key={d.slug} className="grid gap-x-10 gap-y-2 border-b border-line py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
+              <Link href={`/decades/${d.slug}`} className="display text-4xl hover:underline" style={{ color: decadeTheme(d.slug).accent }}>
                 {d.slug}
               </Link>
-              <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2">
+              <ul className="flex flex-wrap gap-x-6 gap-y-1">
                 {Array.from({ length: 10 }, (_, i) => d.startYear + i)
                   .filter((y) => y <= site.lastYear)
                   .map((y) => (
                     <li key={y}>
-                      <Link href={`/time-machine/${y}`} className="tabular-nums text-parchment/80 hover:text-gold-bright">
+                      <Link href={`/time-machine/${y}`} className="inline-block py-1 font-serif text-2xl tabular-nums text-parchment/85 hover:text-gold-bright">
                         {y}
                       </Link>
                     </li>
                   ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
     </>
   );

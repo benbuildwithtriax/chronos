@@ -57,7 +57,7 @@ export function EventCard({
         </div>
       ) : (
         <div
-          className={`relative flex items-end overflow-hidden border border-line bg-ink-850 p-6 ${feature ? "aspect-[16/10]" : "aspect-[4/3]"}`}
+          className={`relative flex items-end overflow-hidden border-t border-line-strong pt-4 ${feature ? "aspect-[16/10]" : "aspect-[4/3]"}`}
           aria-hidden="true"
         >
           <span className="font-serif text-7xl leading-none text-gold/25 transition-colors duration-500 group-hover:text-gold/45">

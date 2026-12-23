@@ -25,7 +25,7 @@ export function TechCompare({ items, specFields }: { items: CompareItem[]; specF
   const gap = Math.abs(right.year - left.year);
 
   const selectClass =
-    "w-full appearance-none border border-line-strong bg-ink-900 px-4 py-3.5 pr-10 font-serif text-xl text-parchment focus-visible:border-gold";
+    "w-full appearance-none border-0 border-b border-line-strong bg-ink-900 px-0 py-3 pr-10 font-serif text-2xl text-parchment focus-visible:border-gold";
 
   return (
     <div>
@@ -42,7 +42,7 @@ export function TechCompare({ items, specFields }: { items: CompareItem[]; specF
                 </option>
               ))}
             </select>
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gold" aria-hidden="true">
+            <span className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-gold" aria-hidden="true">
               ▾
             </span>
           </div>
@@ -53,7 +53,7 @@ export function TechCompare({ items, specFields }: { items: CompareItem[]; specF
             setLeftId(rightId);
             setRightId(leftId);
           }}
-          className="mx-auto flex h-[3.4rem] w-[3.4rem] items-center justify-center border border-line-strong text-gold transition-colors hover:border-gold hover:text-gold-bright"
+          className="mx-auto flex h-12 w-12 items-center justify-center text-gold transition-colors hover:text-gold-bright"
           aria-label="Swap the two exhibits"
         >
           <ArrowLeftRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -70,7 +70,7 @@ export function TechCompare({ items, specFields }: { items: CompareItem[]; specF
                 </option>
               ))}
             </select>
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gold" aria-hidden="true">
+            <span className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-gold" aria-hidden="true">
               ▾
             </span>
           </div>

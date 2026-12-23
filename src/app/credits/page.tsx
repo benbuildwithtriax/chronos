@@ -21,14 +21,14 @@ export default function CreditsPage() {
         trail={[{ label: "Image Credits", href: "/credits" }]}
       />
       <div className="container-page">
-        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="gap-x-14 border-t border-line-strong lg:columns-2">
           {images.map(({ key, image }) => (
-            <li key={key} className="flex gap-4">
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden bg-ink-800">
-                <Image src={image.src} alt={image.alt} fill sizes="96px" className="photo object-cover" />
+            <li key={key} className="flex break-inside-avoid gap-5 border-b border-line py-5">
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-ink-800">
+                <Image src={image.src} alt={image.alt} fill sizes="80px" className="photo object-cover" />
               </div>
               <div className="min-w-0 text-sm">
-                <p className="leading-snug text-parchment/90">{image.caption}</p>
+                <p className="font-serif text-lg leading-snug text-parchment/90">{image.caption}</p>
                 <p className="mt-2 text-xs leading-relaxed text-muted">
                   {image.credit}
                   <br />

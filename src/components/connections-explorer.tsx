@@ -134,13 +134,13 @@ export function ConnectionsExplorer({ graph, defaultId, hubs, kindLabel }: Props
             id={jumpId}
             value={focus.id}
             onChange={(e) => go(e.target.value, [])}
-            className="h-11 max-w-[min(22rem,80vw)] border border-line-strong bg-ink-950 px-3 text-sm normal-case tracking-normal text-parchment"
+            className="h-11 max-w-[min(22rem,80vw)] border-0 border-b border-line-strong bg-ink-900 pl-0 pr-6 font-serif text-lg normal-case tracking-normal text-parchment focus-visible:border-gold"
             data-testid="connections-jump"
           >
             {options}
           </select>
         </label>
-        <button type="button" onClick={random} className="flex h-11 items-center gap-2 border border-line-strong px-4 text-xs uppercase tracking-[0.16em] text-parchment/85 hover:border-gold hover:text-gold-bright" data-testid="connections-random">
+        <button type="button" onClick={random} className="flex h-11 items-center gap-2 border-b border-line-strong text-xs uppercase tracking-[0.16em] text-parchment/85 hover:border-gold hover:text-gold-bright" data-testid="connections-random">
           <Shuffle className="h-4 w-4" aria-hidden="true" /> Somewhere unexpected
         </button>
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -180,7 +180,7 @@ export function ConnectionsExplorer({ graph, defaultId, hubs, kindLabel }: Props
         <Column heading="What came before" side="before" items={before} visit={visit} kindLabel={kindLabel} empty={anchored ? "Nothing earlier in the archive connects here." : "This entry spans many years, so its connections are listed in order on the right."} />
 
         <div className="order-first lg:order-none lg:px-7">
-          <div className="conn-focus relative border border-gold/60 bg-ink-850 p-7 lg:sticky lg:top-28" data-testid="connections-focus">
+          <div className="conn-focus relative border-y border-gold/70 py-8 lg:sticky lg:top-28" data-testid="connections-focus">
             <p className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-gold">
               {kindLabel[focus.kind]} · {focus.when}
             </p>
@@ -206,7 +206,7 @@ export function ConnectionsExplorer({ graph, defaultId, hubs, kindLabel }: Props
       )}
 
       {/* ── Trace a route ── */}
-      <section aria-labelledby={`${traceId}-h`} className="mt-16 border border-line bg-ink-950/60 p-6 md:p-10" data-testid="connections-trace">
+      <section aria-labelledby={`${traceId}-h`} className="mt-16 border-t border-line-strong pt-10" data-testid="connections-trace">
         <p className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold">
           <Route className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Trace a route
         </p>
@@ -220,7 +220,7 @@ export function ConnectionsExplorer({ graph, defaultId, hubs, kindLabel }: Props
           id={traceId}
           value={target?.id ?? ""}
           onChange={(e) => go(focus.id, trail, e.target.value || undefined)}
-          className="mt-5 h-11 w-full max-w-md border border-line-strong bg-ink-950 px-3 text-sm text-parchment"
+          className="mt-5 h-12 w-full max-w-md border-0 border-b border-line-strong bg-ink-900 pl-0 pr-6 font-serif text-xl text-parchment focus-visible:border-gold"
           data-testid="connections-target"
         >
           <option value="">Choose any entry in the archive</option>
@@ -279,13 +279,13 @@ function Column({
       {items.length === 0 ? (
         <p className={`mt-5 text-sm leading-relaxed text-dim ${isBefore ? "lg:text-right" : ""}`}>{empty}</p>
       ) : (
-        <ol className="mt-5 space-y-3">
+        <ol className="mt-5 border-t border-line">
           {items.map((n) => (
             <li key={n.node.id} className={`conn-item relative ${isBefore ? "conn-before" : "conn-after"}`}>
               <button
                 type="button"
                 onClick={() => visit(n.node.id)}
-                className={`group block w-full border border-line bg-ink-900 p-4 text-left transition-colors hover:border-gold ${isBefore ? "lg:text-right" : ""}`}
+                className={`group block w-full border-b border-line py-4 text-left transition-colors hover:border-gold ${isBefore ? "lg:text-right" : ""}`}
                 data-testid="connections-neighbour"
               >
                 <span className="block text-xs text-gold">

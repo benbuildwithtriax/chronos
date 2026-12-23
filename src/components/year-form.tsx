@@ -51,7 +51,7 @@ export function YearForm({ min, max, initial }: { min: number; max: number; init
           }}
           aria-invalid={error ? true : undefined}
           aria-describedby={`${hintId}${error ? ` ${errorId}` : ""}`}
-          className="display w-full min-w-0 border border-line-strong bg-ink-950/70 px-5 py-3 text-6xl tabular-nums text-gold placeholder:text-gold/25 focus-visible:border-gold md:text-7xl"
+          className="display w-full min-w-0 border-0 border-b border-line-strong bg-transparent px-0 py-2 text-6xl tabular-nums text-gold placeholder:text-gold/25 focus-visible:border-gold md:text-7xl"
         />
         <button type="submit" className="btn btn-primary shrink-0 px-6" aria-label="Travel to this year">
           <span className="hidden sm:inline">Travel</span>

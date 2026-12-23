@@ -90,7 +90,7 @@ export function AfricaThroughTime() {
           </p>
           {image && (
             <figure className="mt-8">
-              <div className="relative aspect-[16/10] overflow-hidden border border-line">
+              <div className="relative aspect-[16/10] overflow-hidden bg-ink-800">
                 <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="photo object-cover" />
               </div>
               <figcaption className="mt-2 text-[0.68rem] leading-relaxed text-dim">
@@ -174,10 +174,10 @@ export function AnotherJourney({ years }: { years: number[] }) {
         <h2 id="again-h" className="display mx-auto mt-4 max-w-4xl text-balance text-5xl text-parchment md:text-7xl">
           Every year is a door. <em className="text-gold-bright">Open another.</em>
         </h2>
-        <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
+        <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-x-9 gap-y-4">
           {years.map((y) => (
             <li key={y}>
-              <Link href={`/time-machine/${y}`} className="block border border-line-strong px-5 py-3 font-serif text-2xl text-parchment hover:border-gold hover:text-gold-bright">
+              <Link href={`/time-machine/${y}`} className="block border-b border-line-strong pb-1 font-serif text-4xl tabular-nums text-parchment hover:border-gold hover:text-gold-bright">
                 {y}
               </Link>
             </li>
@@ -278,7 +278,7 @@ export function ConnectionsTeaser({ slug }: { slug: string }) {
   const after = unique.filter((e) => eventYear(e) >= year).slice(0, 4);
   const item = (e: (typeof unique)[number], align: string) => (
     <li key={e.slug}>
-      <Link href={`/connections?at=event:${e.slug}`} className={`group block border border-line bg-ink-900 p-4 transition-colors hover:border-gold ${align}`}>
+      <Link href={`/connections?at=event:${e.slug}`} className={`group block border-b border-line py-4 transition-colors hover:border-gold ${align}`}>
         <span className="block text-xs tabular-nums text-gold">{eventYear(e)}</span>
         <span className="mt-1 block font-serif text-xl leading-snug text-parchment group-hover:text-gold-bright">{e.title}</span>
       </Link>
@@ -300,11 +300,11 @@ export function ConnectionsTeaser({ slug }: { slug: string }) {
         />
       </Reveal>
       <Reveal delay={0.06} className="mt-12 grid items-center gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_minmax(0,1fr)]">
-        <ol className="space-y-3 lg:border-r lg:border-line-strong lg:pr-7" aria-label="What came before">
+        <ol className="border-t border-line lg:border-r lg:border-r-line-strong lg:pr-7" aria-label="What came before">
           {before.map((e) => item(e, "conn-item conn-before relative lg:text-right"))}
         </ol>
         <div className="lg:px-7">
-          <Link href={`/connections?at=event:${slug}`} className="conn-focus group relative block border border-gold/60 bg-ink-850 p-7 text-center">
+          <Link href={`/connections?at=event:${slug}`} className="conn-focus group relative block border-y border-gold/70 py-8 text-center">
             <span className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-gold">{year}</span>
             <span className="display mt-2 block text-4xl text-parchment group-hover:text-gold-bright">{focus.title}</span>
             <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold">
@@ -312,7 +312,7 @@ export function ConnectionsTeaser({ slug }: { slug: string }) {
             </span>
           </Link>
         </div>
-        <ol className="space-y-3 lg:border-l lg:border-line-strong lg:pl-7" aria-label="What followed">
+        <ol className="border-t border-line lg:border-l lg:border-l-line-strong lg:pl-7" aria-label="What followed">
           {after.map((e) => item(e, "conn-item conn-after relative"))}
         </ol>
       </Reveal>

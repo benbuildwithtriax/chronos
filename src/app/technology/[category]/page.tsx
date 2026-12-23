@@ -110,7 +110,7 @@ export default async function TechCategoryPage({ params }: PageProps<"/technolog
                   {image ? (
                     <ArchiveFigure image={image} aspect="aspect-[4/3]" />
                   ) : (
-                    <div className="flex aspect-[4/3] items-center justify-center border border-line bg-ink-850" aria-hidden="true">
+                    <div className="flex aspect-[4/3] items-center justify-center border-y border-line-strong" aria-hidden="true">
                       <span className="display text-[7rem] text-gold/20 md:text-[10rem]">{item.year}</span>
                     </div>
                   )}
@@ -157,7 +157,7 @@ export default async function TechCategoryPage({ params }: PageProps<"/technolog
         })}
       </section>
 
-      <section id="compare" aria-labelledby="compare-h" className="mt-28 scroll-mt-24 border-y border-line bg-ink-950/60 py-16 md:py-24">
+      <section id="compare" aria-labelledby="compare-h" className="mt-28 scroll-mt-24 border-t border-line-strong pt-16 md:pt-20">
         <div className="container-page">
           <SectionHeading
             id="compare-h"

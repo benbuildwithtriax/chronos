@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchiveFigure } from "@/components/archive-figure";
-import { EventCard } from "@/components/event-card";
+import { EventLedger } from "@/components/event-ledger";
 import { JourneyThread } from "@/components/journey-thread";
 import { JsonLd } from "@/components/json-ld";
 import { LabelledSections } from "@/components/labelled-sections";
@@ -129,11 +129,7 @@ export default async function CivilizationPage({ params }: PageProps<"/africa/[s
           <h2 id="rel-h" className="display mt-3 text-4xl text-parchment md:text-5xl">
             Where this history resurfaces
           </h2>
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((e) => (
-              <EventCard key={e.slug} event={e} variant="compact" />
-            ))}
-          </div>
+          <EventLedger list={related} className="mt-10" />
         </section>
       )}
 

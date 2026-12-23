@@ -87,7 +87,7 @@ export default async function JourneyPage({ params }: PageProps<"/journeys/[slug
                       </span>
                     </span>
                     {image && (
-                      <span className="relative hidden aspect-[4/3] overflow-hidden border border-line sm:block">
+                      <span className="relative hidden aspect-[4/3] overflow-hidden bg-ink-800 sm:block">
                         <Image src={image.src} alt="" fill sizes="176px" className="photo object-cover" />
                       </span>
                     )}

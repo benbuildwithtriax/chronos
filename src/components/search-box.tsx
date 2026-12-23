@@ -118,7 +118,7 @@ export function SearchBox({ index, minYear, maxYear }: { index: SearchRecord[]; 
           Search the archive
         </label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-gold" strokeWidth={1.5} aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-0 top-1/2 h-6 w-6 -translate-y-1/2 text-gold" strokeWidth={1.5} aria-hidden="true" />
           <input
             id={inputId}
             type="search"
@@ -126,7 +126,7 @@ export function SearchBox({ index, minYear, maxYear }: { index: SearchRecord[]; 
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Ask a question, or search a person, place, year or invention…"
             autoComplete="off"
-            className="w-full border border-line-strong bg-ink-950/70 py-5 pl-16 pr-5 font-serif text-xl text-parchment placeholder:text-dim focus-visible:border-gold md:text-3xl"
+            className="w-full border-0 border-b border-line-strong bg-transparent py-5 pl-11 pr-2 font-serif text-xl text-parchment placeholder:text-dim focus-visible:border-gold md:text-3xl"
           />
         </div>
 
@@ -139,7 +139,7 @@ export function SearchBox({ index, minYear, maxYear }: { index: SearchRecord[]; 
               id={`${inputId}-decade`}
               value={decade ?? ""}
               onChange={(e) => setDecade(e.target.value ? Number(e.target.value) : undefined)}
-              className="border border-line-strong bg-ink-900 px-3 py-2 text-sm text-parchment focus-visible:border-gold"
+              className="border-0 border-b border-line-strong bg-ink-900 py-1.5 pl-0 pr-6 font-serif text-lg text-parchment focus-visible:border-gold"
             >
               <option value="">Any time</option>
               {decadeOptions.map((d) => (
@@ -179,10 +179,10 @@ export function SearchBox({ index, minYear, maxYear }: { index: SearchRecord[]; 
               ))}
             </ul>
             <p className="mt-8 text-xs uppercase tracking-[0.18em] text-dim">Or try</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
               {TOPICS.map((s) => (
                 <li key={s}>
-                  <button type="button" onClick={() => setQuery(s)} className="border border-line px-3.5 py-2 text-sm text-parchment/85 hover:border-gold hover:text-gold-bright">
+                  <button type="button" onClick={() => setQuery(s)} className="border-b border-line-strong py-1 font-serif text-xl italic text-parchment/85 hover:border-gold hover:text-gold-bright">
                     {s}
                   </button>
                 </li>
@@ -216,7 +216,7 @@ export function SearchBox({ index, minYear, maxYear }: { index: SearchRecord[]; 
       {outcome && (
         <>
           {outcome.answers.map((a) => (
-            <section key={a.kind + a.heading} className="mt-10 border-l-2 border-gold bg-ink-950/50 p-6 md:p-8" aria-label="From the archive" data-testid="search-answer">
+            <section key={a.kind + a.heading} className="mt-10 border-l border-gold pl-6 md:pl-9" aria-label="From the archive" data-testid="search-answer">
               <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-gold">From the archive</p>
               <h2 className="display mt-2 text-3xl text-parchment md:text-4xl">{a.heading}</h2>
               {a.lines.length > 0 && (
@@ -242,7 +242,7 @@ export function SearchBox({ index, minYear, maxYear }: { index: SearchRecord[]; 
             </section>
           ))}
 
-          <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter results by kind">
+          <div className="mt-12 flex flex-wrap gap-x-7 gap-y-1 border-b border-line" role="group" aria-label="Filter results by kind">
             <FilterChip label="Everything" count={total} on={type === "All"} onClick={() => setType("All")} />
             {TYPES.filter((t) => outcome.counts[t]).map((t) => (
               <FilterChip key={t} label={TYPE_LABEL[t]} count={outcome.counts[t]!} on={type === t} onClick={() => setType(type === t ? "All" : t)} />
@@ -287,11 +287,11 @@ function FilterChip({ label, count, on, onClick }: { label: string; count: numbe
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`inline-flex items-center gap-2 border px-3.5 py-2 text-xs transition-colors ${
-        on ? "border-gold bg-gold/15 text-gold-bright" : "border-line text-parchment/85 hover:border-gold hover:text-gold-bright"
+      className={`-mb-px inline-flex items-baseline gap-1.5 border-b py-2.5 font-serif text-xl transition-colors ${
+        on ? "border-gold text-gold-bright" : "border-transparent text-parchment/80 hover:text-gold-bright"
       }`}
     >
-      {label} <span className="tabular-nums text-dim">{count}</span>
+      {label} <span className="font-sans text-[0.68rem] tabular-nums text-dim">{count}</span>
     </button>
   );
 }

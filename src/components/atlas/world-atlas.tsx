@@ -183,7 +183,7 @@ export function WorldAtlas({ points, unplaced, views, categories, map, minYear, 
           <select
             value={category ?? ""}
             onChange={(e) => update({ theme: e.target.value || null })}
-            className="h-10 border border-line-strong bg-ink-950 px-3 text-sm normal-case tracking-normal text-parchment"
+            className="h-10 border-0 border-b border-line-strong bg-ink-900 pl-0 pr-6 font-serif text-lg normal-case tracking-normal text-parchment focus-visible:border-gold"
             data-testid="atlas-theme"
           >
             <option value="">All themes</option>
@@ -326,7 +326,7 @@ export function WorldAtlas({ points, unplaced, views, categories, map, minYear, 
                   type="button"
                   onClick={() => update({ place: null })}
                   aria-label="Clear the selected place"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-line-strong text-parchment/80 hover:border-gold hover:text-gold-bright"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center text-parchment/80 hover:text-gold-bright"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>

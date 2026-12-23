@@ -167,7 +167,7 @@ export function DayPicker({ month, day }: { month?: number; day?: number }) {
   const mm = m ?? today?.m ?? 0;
   const dd = Math.min(d ?? today?.d ?? 1, DAYS[mm]);
   const selectClass =
-    "appearance-none border border-line-strong bg-ink-900 px-4 py-3 pr-9 font-serif text-xl text-parchment focus-visible:border-gold";
+    "appearance-none border-0 border-b border-line-strong bg-transparent px-0 py-2.5 pr-9 font-serif text-2xl text-parchment focus-visible:border-gold";
 
   return (
     <form

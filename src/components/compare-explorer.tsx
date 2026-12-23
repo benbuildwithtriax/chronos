@@ -90,7 +90,7 @@ export function CompareExplorer({ modes }: { modes: ModeConfig[] }) {
   const ready = left?.profile && right?.profile ? { a: left.profile, b: right.profile } : null;
 
   const selectClass =
-    "w-full appearance-none border bg-ink-900 px-4 py-3.5 pr-10 font-serif text-xl text-parchment focus-visible:border-gold";
+    "w-full appearance-none border-0 border-b bg-ink-900 px-0 py-3 pr-10 font-serif text-3xl text-parchment focus-visible:border-gold";
 
   const picker = (side: Side, id: string, value: string, onChange: (v: string) => void) => {
     const groups = [...new Set(mode.options.map((o) => o.group))];
@@ -124,7 +124,7 @@ export function CompareExplorer({ modes }: { modes: ModeConfig[] }) {
               );
             })}
           </select>
-          <span className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${SIDE_TEXT[side]}`} aria-hidden="true">
+          <span className={`pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 ${SIDE_TEXT[side]}`} aria-hidden="true">
             ▾
           </span>
         </div>
@@ -134,7 +134,7 @@ export function CompareExplorer({ modes }: { modes: ModeConfig[] }) {
 
   return (
     <div data-testid="compare">
-      <div role="group" aria-label="What to compare" className="flex flex-wrap gap-px border border-line bg-line sm:inline-flex">
+      <div role="group" aria-label="What to compare" className="flex flex-wrap gap-x-9 gap-y-1 border-b border-line">
         {modes.map((m) => (
           <button
             key={m.kind}
@@ -142,8 +142,8 @@ export function CompareExplorer({ modes }: { modes: ModeConfig[] }) {
             data-testid={`compare-mode-${m.kind}`}
             aria-pressed={m.kind === mode.kind}
             onClick={() => go(m.kind)}
-            className={`flex-1 px-6 py-3.5 text-xs uppercase tracking-[0.18em] transition-colors sm:flex-none ${
-              m.kind === mode.kind ? "bg-gold text-ink-950" : "bg-ink-900 text-parchment hover:text-gold-bright"
+            className={`-mb-px border-b py-3 font-serif text-2xl transition-colors ${
+              m.kind === mode.kind ? "border-gold text-gold-bright" : "border-transparent text-parchment/75 hover:text-gold-bright"
             }`}
           >
             {m.label}
@@ -157,7 +157,7 @@ export function CompareExplorer({ modes }: { modes: ModeConfig[] }) {
           type="button"
           data-testid="compare-swap"
           onClick={() => go(mode.kind, b, a)}
-          className="mx-auto flex h-[3.4rem] w-[3.4rem] items-center justify-center border border-line-strong text-gold transition-colors hover:border-gold hover:text-gold-bright"
+          className="mx-auto flex h-12 w-12 items-center justify-center text-gold transition-colors hover:text-gold-bright"
           aria-label="Swap the two sides"
         >
           <ArrowLeftRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />

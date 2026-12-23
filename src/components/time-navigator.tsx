@@ -522,10 +522,10 @@ export function TimeNavigator({ min, max, initial, headlines, decades, children 
               }}
               aria-invalid={entryError ? true : undefined}
               aria-describedby={entryError ? errorId : undefined}
-              className="h-9 w-[4.5rem] border border-line-strong bg-ink-950/70 px-2 text-center font-serif text-lg tabular-nums text-parchment placeholder:text-dim focus-visible:border-gold"
+              className="h-9 w-[4.5rem] border-0 border-b border-line-strong bg-transparent px-1 text-center font-serif text-lg tabular-nums text-parchment placeholder:text-dim focus-visible:border-gold"
               data-testid="navigator-entry"
             />
-            <button type="submit" className="h-9 border border-line-strong px-3 uppercase tracking-[0.16em] text-parchment transition-colors hover:border-gold hover:text-gold-bright">
+            <button type="submit" className="h-9 border-b border-transparent px-1 uppercase tracking-[0.16em] text-gold transition-colors hover:border-gold hover:text-gold-bright">
               Set
             </button>
           </form>

@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ImageCredit } from "@/components/archive-figure";
-import { EventCard } from "@/components/event-card";
+import { EventLedger } from "@/components/event-ledger";
 import { Reveal } from "@/components/motion";
 import { PageHero, SectionHeading } from "@/components/page-hero";
 import { AfricaAtlas } from "@/components/atlas/africa-atlas";
 import mapMeta from "@/content/world-map.generated.json";
 import { atlasStates } from "@/lib/atlas";
-import { civilizations, events, eventYear, getDecade, getImage, getJourney } from "@/lib/content";
-import type { HistoricalEvent } from "@/lib/types";
+import { civilizations, events, getImage, getJourney } from "@/lib/content";
 import { AFRICA_BOX, MAP } from "@/lib/geo";
 
 export const metadata: Metadata = {
@@ -20,37 +19,6 @@ export const metadata: Metadata = {
 };
 
 const fmt = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);
-
-/** Modern events as a ledger: the decade stands in the margin and its events read down beside it. */
-function DecadeLedger({ list }: { list: HistoricalEvent[] }) {
-  const groups = new Map<number, HistoricalEvent[]>();
-  for (const e of list) {
-    const d = Math.floor(eventYear(e) / 10) * 10;
-    groups.set(d, [...(groups.get(d) ?? []), e]);
-  }
-  return (
-    <div className="mt-12 border-b border-line-strong">
-      {[...groups.entries()].map(([d, items]) => (
-        <div key={d} className="grid gap-x-10 gap-y-2 border-t border-line-strong py-8 md:grid-cols-[9rem_minmax(0,1fr)]">
-          <p>
-            {getDecade(`${d}s`) ? (
-              <Link href={`/decades/${d}s`} className="display text-4xl text-gold hover:text-gold-bright" aria-label={`The ${d}s`}>
-                {d}s
-              </Link>
-            ) : (
-              <span className="display text-4xl text-gold">{d}s</span>
-            )}
-          </p>
-          <div className="gap-x-12 lg:columns-2">
-            {items.map((e) => (
-              <EventCard key={e.slug} event={e} variant="compact" />
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function AfricaPage() {
   const nigeria = events.filter((e) => e.nigeria);
@@ -170,7 +138,7 @@ export default function AfricaPage() {
               )
             }
           />
-          <DecadeLedger list={nigeria} />
+          <EventLedger list={nigeria} />
         </section>
 
         <section className="mt-28" aria-labelledby="af-h">
@@ -187,7 +155,7 @@ export default function AfricaPage() {
               )
             }
           />
-          <DecadeLedger list={africa} />
+          <EventLedger list={africa} />
           <p className="mt-10">
             <Link href="/timeline?region=africa" className="btn btn-ghost">
               Open these on the timeline <ArrowRight className="h-4 w-4" aria-hidden="true" />
