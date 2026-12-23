@@ -59,6 +59,28 @@ test.describe("Africa through time", () => {
     await expect(page.getByRole("navigation", { name: "More African histories" }).getByRole("link")).toHaveCount(2);
   });
 
+  for (const [slug, heroCredit, figures] of [
+    ["ghana-wagadu", /Photo: c\.hug · CC BY-SA 2\.0/, 2],
+    ["oyo-empire", /Engraving: Unknown engraver.* · Public domain/, 2],
+  ] as const) {
+    test(`${slug} has a credited hero image and supporting figures that load`, async ({ page }) => {
+      const errors = watchErrors(page);
+      await open(page, `/africa/${slug}`);
+      const hero = page.getByTestId("page-hero");
+      await expect(hero).toContainText(heroCredit);
+      await expect(hero.locator("img")).toHaveJSProperty("complete", true);
+      expect(await hero.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      const figs = page.getByTestId("civilization-figures").locator("figure");
+      await expect(figs).toHaveCount(figures);
+      for (const fig of await figs.all()) {
+        await fig.scrollIntoViewIfNeeded();
+        await expect(fig.locator("figcaption a").first()).toHaveAttribute("href", /commons\.wikimedia\.org|archive\.org/);
+        await expect.poll(() => fig.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+
   test("an unknown history is a real 404", async ({ request }) => {
     expect((await request.get("/africa/atlantis")).status()).toBe(404);
     expect((await request.get("/journeys/nowhere")).status()).toBe(404);

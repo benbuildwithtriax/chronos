@@ -319,6 +319,18 @@ export interface ArchiveImage {
   licenseUrl?: string;
   /** Page of the file at the source archive. */
   sourceUrl: string;
+  /** What the image is, shown before the credit: "Map", "Engraving". Photographs omit it. */
+  kind?: string;
+  /** Title of the work at the source archive. */
+  title?: string;
+  /** The historical subject the image stands for. */
+  subject?: string;
+  /** Changes made to the original file. */
+  modifications?: string;
+  /** Full attribution line: title, creator, licence, source and changes. */
+  attribution?: string;
+  /** For public-domain works held outside Wikimedia Commons: how that status was established. */
+  basis?: string;
 }
 
 /** A titled block of prose carrying its own certainty label. */

@@ -1186,5 +1186,80 @@
     "file": "Lalibela, san giorgio, esterno 24.jpg",
     "alt": "A church in the shape of a cross, cut downwards into solid rock.",
     "caption": "The rock-hewn Church of Saint George at Lalibela, Ethiopia."
+  },
+  {
+    "key": "civilization:ghana-wagadu",
+    "file": "Oualata 03.jpg",
+    "subject": "The Ghana Empire (Wagadu): a caravan town of its region",
+    "alt": "A town of flat-roofed stone and earth houses spread across a sandy plain, seen from a rocky slope above.",
+    "caption": "Oualata, in south-eastern Mauritania. Known to medieval writers as Walata, this caravan town in the country Wagadu once dominated took over much of the trade in gold and salt as the kingdom declined. No photograph of the ruins of Koumbi Saleh with a verifiable free licence could be found."
+  },
+  {
+    "key": "civilization:ghana-wagadu:map",
+    "file": "The Ghana Empire.svg",
+    "kind": "Map",
+    "subject": "The Ghana Empire (Wagadu): approximate extent",
+    "alt": "A map of West Africa with modern borders and a shaded area covering parts of southern Mauritania and western Mali.",
+    "caption": "The approximate extent of Ghana at its height, drawn over modern borders. Its limits were never recorded, so any outline is an estimate. The modern Republic of Ghana, labelled at the bottom, lies far to the south-east."
+  },
+  {
+    "key": "civilization:ghana-wagadu:koumbi-saleh",
+    "file": "NouakchottNationalMuseum2.jpg",
+    "subject": "Koumbi Saleh: excavated painted stone plaque",
+    "alt": "A dark slab of stone with bands of red and white painted decoration along its upper edge.",
+    "caption": "A stone plaque from Koumbi Saleh painted with religious formulae and geometric decoration, now in the National Museum of Mauritania in Nouakchott."
+  },
+  {
+    "key": "civilization:oyo-empire",
+    "file": "archive.org:samuelcrowthersl00page/n116",
+    "kind": "Engraving",
+    "subject": "The Oyo Empire: the Alaafin’s palace at the new Oyo",
+    "alt": "An engraving of a large crowd in a courtyard before a long thatched building with tall pointed gables. A seated figure under state umbrellas faces men lying prostrate on the ground.",
+    "caption": "A reception at the Alaafin’s palace, engraved for a missionary biography published in 1888, which dates the scene to 1851. It shows the new Oyo, founded further south in the 1830s, not Oyo-Ile, and it is an engraver’s rendering made for readers abroad.",
+    "direct": {
+      "url": "https://archive.org/download/samuelcrowthersl00page/page/n116_w2400.jpg",
+      "rotate": 270,
+      "crop": {
+        "left": 300,
+        "top": 128,
+        "width": 2180,
+        "height": 1412
+      },
+      "title": "Palace of the King of Yoruba, and Reception of Missionaries by His Majesty",
+      "credit": "Unknown engraver, in Jesse Page, Samuel Crowther (F. H. Revell, 1888)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://archive.org/details/samuelcrowthersl00page/page/n116/mode/1up",
+      "basis": "Plate facing p. 113 of a book published in 1888 (New York: Fleming H. Revell; London edition by S. W. Partridge & Co.). Published before 1931, so public domain in the United States; no engraver is credited, and an anonymous work published in 1888 is out of copyright in the United Kingdom."
+    }
+  },
+  {
+    "key": "civilization:oyo-empire:ruins",
+    "file": "Old Oyo wall ruin.jpg",
+    "subject": "Oyo-Ile (Old Oyo): surviving wall",
+    "alt": "A weathered block of banded earthen wall standing among trees, with a red and white measuring rod leaning against it.",
+    "caption": "A surviving section of wall at Oyo-Ile, the capital abandoned in the 1830s. The site now lies inside Old Oyo National Park. The red and white rod is a surveyor’s scale."
+  },
+  {
+    "key": "civilization:oyo-empire:palace-1911",
+    "file": "archive.org:nigeriaitspeople00more/n132",
+    "subject": "The Oyo Empire: entrance to the Alaafin’s palace, about 1910",
+    "alt": "A broad, low gateway under a deep roof of layered thatch, with a woman carrying a bowl on her head standing in the entrance.",
+    "caption": "The entrance to the Afin, the Alaafin’s palace, at the new Oyo, published in 1911. The book’s author used photographs lent by others as well as his own, and this one is not credited.",
+    "direct": {
+      "url": "https://archive.org/download/nigeriaitspeople00more/page/n132_w2400.jpg",
+      "crop": {
+        "left": 230,
+        "top": 305,
+        "width": 1590,
+        "height": 2560
+      },
+      "title": "Entrance to the “Afin” or Residence of the Alafin of Oyo, Showing Typical Yoruba Thatching",
+      "credit": "Unknown photographer, in E. D. Morel, Nigeria: Its Peoples and Its Problems (1911)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://archive.org/details/nigeriaitspeople00more/page/n132/mode/1up",
+      "basis": "Plate facing p. 82 of a book published in London by Smith, Elder & Co. in 1911. Published before 1931, so public domain in the United States. The preface says photographs were lent by unnamed others; whether by Morel (died 1924) or an uncredited photographer, a 1911 publication is out of copyright in the United Kingdom."
+    }
   }
 ]

@@ -301,6 +301,16 @@ export function getImage(key: string): ArchiveImage | undefined {
   return images[key];
 }
 
+/**
+ * Supporting images for a page, in manifest order: every key that extends the
+ * given one, e.g. "civilization:oyo-empire" finds "civilization:oyo-empire:ruins".
+ */
+export function getImages(key: string): { key: string; image: ArchiveImage }[] {
+  return Object.entries(images)
+    .filter(([k]) => k.startsWith(`${key}:`))
+    .map(([k, image]) => ({ key: k, image }));
+}
+
 export function allImages(): { key: string; image: ArchiveImage }[] {
   return Object.entries(images).map(([key, image]) => ({ key, image }));
 }

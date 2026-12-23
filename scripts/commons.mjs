@@ -12,8 +12,20 @@
  *
  * Only public-domain and free-licence (CC0 / CC BY / CC BY-SA) files are accepted.
  * Credits are taken from the archive's own metadata, never written by hand.
+ *
+ * The one exception is a manifest entry with a "direct" block, for a
+ * public-domain work scanned by another archive (for example a plate in a
+ * nineteenth-century book at the Internet Archive) where Commons holds no
+ * usable copy. Its credit, licence and source are recorded in the manifest
+ * together with the basis on which the public-domain status was established.
+ *
+ * Optional manifest fields, carried into the generated record:
+ *   subject   the historical subject the image stands for
+ *   kind      what the image is, shown before the credit ("Map", "Engraving"); default "Photo"
+ *   crop      { left, top, width, height } in source pixels, applied before resizing
  */
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -191,6 +203,45 @@ async function exists(p) {
   }
 }
 
+/** Plain-text attribution line satisfying CC BY / BY-SA notice requirements. */
+function attributionOf(title, img) {
+  const by = img.credit && img.credit !== "Unknown author" ? ` by ${img.credit}` : "";
+  return `“${title}”${by}. ${img.license}${img.licenseUrl ? ` (${img.licenseUrl})` : ""}. Source: ${img.sourceUrl}. ${img.modifications}`;
+}
+
+function modificationsOf(entry, extra = []) {
+  const steps = [
+    ...extra,
+    ...(entry.direct?.rotate ? ["rotated upright"] : []),
+    ...(entry.crop || entry.direct?.crop ? ["cropped"] : []),
+    `resized to at most ${WIDTH} px wide`,
+    "re-encoded as JPEG",
+  ];
+  const text = steps.join(", ");
+  return `${text[0].toUpperCase()}${text.slice(1)}; darkened where used behind page headers.`;
+}
+
+/** Fields every record carries, whether freshly fetched or reused. */
+function recordOf(entry, base) {
+  const img = {
+    ...base,
+    alt: entry.alt,
+    caption: entry.caption,
+    title: entry.direct?.title ?? entry.file.replace(/\.[a-z]+$/i, ""),
+    ...(entry.subject ? { subject: entry.subject } : {}),
+    ...(entry.kind ? { kind: entry.kind } : {}),
+  };
+  if (!entry.kind) delete img.kind;
+  if (!entry.subject) delete img.subject;
+  img.modifications = modificationsOf(entry, base.rendered ? ["rendered from the vector original"] : []);
+  img.attribution = attributionOf(img.title, img);
+  return img;
+}
+
+/** Changes whenever an entry's crop or direct source changes, so the copy is rebuilt. */
+const cropKey = (entry) =>
+  createHash("sha1").update(JSON.stringify([entry.crop ?? null, entry.direct ?? null])).digest("hex").slice(0, 10);
+
 async function fetchAll(force) {
   const manifest = JSON.parse(await readFile(path.join(ROOT, "scripts/image-manifest.json"), "utf8"));
   const outDir = path.join(ROOT, "public/archive");
@@ -201,14 +252,32 @@ async function fetchAll(force) {
   const problems = [];
 
   for (const entry of manifest) {
-    const { key, file, alt, caption } = entry;
+    const { key, file } = entry;
     const fileName = `${key.replace(/[^a-z0-9-]/gi, "-")}.jpg`;
     const dest = path.join(outDir, fileName);
-    if (!force && previous[key]?.file === file && (await exists(dest))) {
-      result[key] = { ...previous[key], alt, caption };
+    if (!force && previous[key]?.file === file && (previous[key].cropKey ?? cropKey({})) === cropKey(entry) && (await exists(dest))) {
+      result[key] = recordOf(entry, previous[key]);
       continue;
     }
     try {
+      let meta, lic, src, descriptionUrl, candidates, rendered = false;
+      if (entry.direct) {
+        // Public-domain scan held outside Commons; provenance is in the manifest.
+        const d = entry.direct;
+        if (!d.url || !d.credit || !d.license || !d.sourceUrl || !d.basis) {
+          problems.push(`${key}: direct entry needs url, credit, license, sourceUrl and basis`);
+          continue;
+        }
+        lic = licenceOf({ LicenseShortName: { value: d.license }, LicenseUrl: { value: d.licenseUrl } });
+        if (!lic.ok) {
+          problems.push(`${key}: licence not accepted (${lic.short})`);
+          continue;
+        }
+        meta = { Artist: { value: d.credit } };
+        src = d.url;
+        candidates = [d.url];
+        descriptionUrl = d.sourceUrl;
+      } else {
       const data = await api({
         action: "query",
         titles: `File:${file}`,
@@ -222,21 +291,24 @@ async function fetchAll(force) {
         problems.push(`${key}: file not found — ${file}`);
         continue;
       }
-      const meta = ii.extmetadata ?? {};
-      const lic = licenceOf(meta);
+      meta = ii.extmetadata ?? {};
+      lic = licenceOf(meta);
       if (!lic.ok) {
         problems.push(`${key}: licence not accepted (${lic.short}) — ${file}`);
         continue;
       }
       // Non-JPEG originals (PNG, TIFF) are served by Commons as rendered thumbnails.
-      const src = ii.thumburl ?? ii.url;
+      src = ii.thumburl ?? ii.url;
+      rendered = /svg/i.test(ii.mime ?? "");
+      descriptionUrl = ii.descriptionurl;
       // Commons throttles hot-linked originals hard. When the original is the
       // only candidate (it is narrower than WIDTH), fall back to standard thumbnail sizes.
-      const candidates = [src];
+      candidates = [src];
       const base = ii.url.split("?")[0];
       const name = base.split("/").pop();
       for (const w of [960, 500, 330]) {
-        if (ii.width > w) candidates.push(`${base.replace("/commons/", "/commons/thumb/")}/${w}px-${name}`);
+        if (!rendered && ii.width > w) candidates.push(`${base.replace("/commons/", "/commons/thumb/")}/${w}px-${name}`);
+      }
       }
       let res;
       outer: for (const candidate of candidates) {
@@ -253,8 +325,12 @@ async function fetchAll(force) {
       }
       // Normalise every image to a web-sized progressive JPEG. Transparent
       // product shots are laid on a pale museum-card ground.
-      const { data: buf, info } = await sharp(Buffer.from(await res.arrayBuffer()))
-        .rotate()
+      let pipeline = sharp(Buffer.from(await res.arrayBuffer()));
+      pipeline = entry.direct?.rotate ? pipeline.rotate(entry.direct.rotate) : pipeline.rotate();
+      const crop = entry.crop ?? entry.direct?.crop;
+      // A crop follows the rotation, so it needs the rotated pixels first.
+      if (crop) pipeline = sharp(await pipeline.toBuffer()).extract(crop);
+      const { data: buf, info } = await pipeline
         .resize({ width: WIDTH, height: 1600, fit: "inside", withoutEnlargement: true })
         .flatten({ background: "#e4dfd3" })
         .jpeg({ quality: 80, mozjpeg: true })
@@ -265,18 +341,19 @@ async function fetchAll(force) {
       const height = info.height;
       let credit = strip(meta.Artist?.value ?? "") || strip(meta.Credit?.value ?? "") || "Unknown author";
       if (credit.length > 110) credit = `${credit.slice(0, 107).trimEnd()}…`;
-      result[key] = {
+      result[key] = recordOf(entry, {
         file,
         src: `/archive/${finalName}`,
         width,
         height,
-        alt,
-        caption,
         credit,
         license: lic.short,
         ...(lic.url ? { licenseUrl: lic.url } : {}),
-        sourceUrl: ii.descriptionurl,
-      };
+        sourceUrl: descriptionUrl,
+        ...(entry.direct ? { basis: entry.direct.basis } : {}),
+        ...(entry.crop || entry.direct ? { cropKey: cropKey(entry) } : {}),
+        ...(rendered ? { rendered: true } : {}),
+      });
       console.log(`ok   ${key} (${lic.short}; ${Math.round(buf.length / 1024)} KB)`);
       await sleep(400);
     } catch (err) {

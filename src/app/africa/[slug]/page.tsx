@@ -2,13 +2,15 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArchiveFigure } from "@/components/archive-figure";
 import { EventCard } from "@/components/event-card";
 import { JourneyThread } from "@/components/journey-thread";
 import { JsonLd } from "@/components/json-ld";
 import { LabelledSections } from "@/components/labelled-sections";
+import { Reveal } from "@/components/motion";
 import { PageHero } from "@/components/page-hero";
 import { References } from "@/components/references";
-import { civilizations, eventsBySlugs, getCivilization, getImage } from "@/lib/content";
+import { civilizations, eventsBySlugs, getCivilization, getImage, getImages } from "@/lib/content";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -38,6 +40,8 @@ export default async function CivilizationPage({ params }: PageProps<"/africa/[s
   const previous = civilizations[index - 1];
   const next = civilizations[index + 1];
   const related = eventsBySlugs(c.relatedEvents);
+  const figures = getImages(`civilization:${slug}`);
+  const figureRows = Array.from({ length: Math.ceil(figures.length / 2) }, (_, i) => figures.slice(i * 2, i * 2 + 2));
 
   return (
     <article>
@@ -66,6 +70,31 @@ export default async function CivilizationPage({ params }: PageProps<"/africa/[s
       <div className="container-page grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           <LabelledSections sections={c.sections} />
+          {figures.length > 0 && (
+            <section className="mt-16" aria-labelledby="record-h" data-testid="civilization-figures">
+              <h2 id="record-h" className="display text-3xl text-parchment md:text-4xl">
+                What can be seen today
+              </h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+                Each caption says what the image is: a map, an excavated object, a place as it stands now, or a record
+                made later.
+              </p>
+              {/* Pairs share a row at equal height: each figure's width follows its own proportions. */}
+              <div className="mt-8 space-y-10">
+                {figureRows.map((row) => (
+                  <div key={row[0].key} className="flex flex-col gap-x-8 gap-y-10 sm:flex-row">
+                    {row.map(({ key, image }) => (
+                      <div key={key} className="min-w-0" style={{ flex: `${image.width / image.height} 1 0%` }}>
+                          <Reveal>
+                            <ArchiveFigure image={image} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw" />
+                          </Reveal>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="mt-16" aria-labelledby="legacy-h">
             <h2 id="legacy-h" className="display text-3xl text-parchment md:text-4xl">
               What endured

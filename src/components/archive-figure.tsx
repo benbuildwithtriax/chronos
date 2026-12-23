@@ -48,7 +48,7 @@ export function ArchiveFigure({
 export function ImageCredit({ image, className = "" }: { image: ArchiveImage; className?: string }) {
   return (
     <span className={className}>
-      Photo:{" "}
+      {image.kind ?? "Photo"}:{" "}
       <a href={image.sourceUrl} rel="noopener noreferrer" target="_blank" className="underline-offset-2 hover:underline">
         {image.credit}
       </a>
