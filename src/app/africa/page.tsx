@@ -9,7 +9,8 @@ import { PageHero, SectionHeading } from "@/components/page-hero";
 import { AfricaAtlas } from "@/components/atlas/africa-atlas";
 import mapMeta from "@/content/world-map.generated.json";
 import { atlasStates } from "@/lib/atlas";
-import { civilizations, events, getImage, getJourney } from "@/lib/content";
+import { civilizations, events, eventYear, getDecade, getImage, getJourney } from "@/lib/content";
+import type { HistoricalEvent } from "@/lib/types";
 import { AFRICA_BOX, MAP } from "@/lib/geo";
 
 export const metadata: Metadata = {
@@ -19,6 +20,37 @@ export const metadata: Metadata = {
 };
 
 const fmt = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);
+
+/** Modern events as a ledger: the decade stands in the margin and its events read down beside it. */
+function DecadeLedger({ list }: { list: HistoricalEvent[] }) {
+  const groups = new Map<number, HistoricalEvent[]>();
+  for (const e of list) {
+    const d = Math.floor(eventYear(e) / 10) * 10;
+    groups.set(d, [...(groups.get(d) ?? []), e]);
+  }
+  return (
+    <div className="mt-12 border-b border-line-strong">
+      {[...groups.entries()].map(([d, items]) => (
+        <div key={d} className="grid gap-x-10 gap-y-2 border-t border-line-strong py-8 md:grid-cols-[9rem_minmax(0,1fr)]">
+          <p>
+            {getDecade(`${d}s`) ? (
+              <Link href={`/decades/${d}s`} className="display text-4xl text-gold hover:text-gold-bright" aria-label={`The ${d}s`}>
+                {d}s
+              </Link>
+            ) : (
+              <span className="display text-4xl text-gold">{d}s</span>
+            )}
+          </p>
+          <div className="gap-x-12 lg:columns-2">
+            {items.map((e) => (
+              <EventCard key={e.slug} event={e} variant="compact" />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function AfricaPage() {
   const nigeria = events.filter((e) => e.nigeria);
@@ -60,40 +92,8 @@ export default function AfricaPage() {
           title="Kingdoms, empires and trading worlds"
           lede="Fourteen histories, ordered by when each began. Every one separates what is well established from what historians still argue about, and says where the evidence is thin."
         />
-        <ol className="mt-12 grid gap-x-14 gap-y-16 md:grid-cols-2" data-testid="civilization-list">
-          {civilizations.map((c) => {
-            const image = getImage(`civilization:${c.slug}`);
-            return (
-              <Reveal as="li" key={c.slug} className="flex flex-col border-t border-line-strong pt-6">
-                <Link href={`/africa/${c.slug}`} className="group flex flex-1 flex-col">
-                  {image && (
-                    <span className="relative mb-6 block aspect-[16/9] overflow-hidden bg-ink-800">
-                      <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className="photo photo-zoom object-cover" />
-                    </span>
-                  )}
-                  <span className="text-[0.68rem] uppercase tracking-[0.2em] text-copper-bright">
-                    {c.region} · {c.period}
-                  </span>
-                  <span className="display mt-3 text-3xl text-parchment group-hover:text-gold-bright md:text-4xl">{c.name}</span>
-                  <span className="mt-3 leading-relaxed text-muted">{c.summary}</span>
-                  <span className="mt-auto flex items-center justify-between gap-4 pt-6 text-xs text-dim">
-                    <span>Today: {c.modernCountries.slice(0, 4).join(", ")}</span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </span>
-                </Link>
-                {/* Credit sits outside the card link: a link cannot contain another link. */}
-                {image && (
-                  <p className="mt-3 text-[0.65rem] text-dim">
-                    <ImageCredit image={image} />
-                  </p>
-                )}
-              </Reveal>
-            );
-          })}
-        </ol>
-
         {/* When each began, on one scale */}
-        <div className="mt-16 hidden md:block" aria-hidden="true">
+        <div className="mt-14 hidden md:block" aria-hidden="true">
           <p className="text-xs uppercase tracking-[0.18em] text-dim">When each history begins</p>
           <div className="relative mt-10 h-px bg-line-strong">
             {civilizations.map((c, i) => {
@@ -110,6 +110,52 @@ export default function AfricaPage() {
           <p className="mt-10 text-[0.68rem] text-dim">Scale compressed before year 1. Start dates are approximate; see each history for how they are known.</p>
         </div>
 
+        {/* A procession: number, the history in words, then its photograph, one rule apart. */}
+        <ol className="mt-16 border-b border-line-strong" data-testid="civilization-list">
+          {civilizations.map((c, i) => {
+            const image = getImage(`civilization:${c.slug}`);
+            const today = c.modernCountries.slice(0, 4).join(", ") + (c.modernCountries.length > 4 ? " and others" : "");
+            return (
+              <Reveal
+                as="li"
+                key={c.slug}
+                className="grid gap-x-10 gap-y-6 border-t border-line-strong py-10 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)] md:py-14 lg:grid-cols-[5rem_minmax(0,1fr)_minmax(0,26rem)]"
+              >
+                <span className="display text-3xl tabular-nums text-gold/70 max-md:hidden" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <p className="text-[0.68rem] uppercase tracking-[0.2em] text-copper-bright">{c.region}</p>
+                  <h3 className="mt-3">
+                    <Link href={`/africa/${c.slug}`} className="display text-4xl text-parchment hover:text-gold-bright md:text-5xl">
+                      {c.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 font-serif text-xl italic text-parchment/85">{c.period}</p>
+                  <p className="mt-5 max-w-[58ch] leading-relaxed text-muted">{c.summary}</p>
+                  <p className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-xs">
+                    <Link href={`/africa/${c.slug}`} className="group inline-flex items-center gap-2 uppercase tracking-[0.18em] text-gold" aria-label={`Read the history of ${c.name}`}>
+                      Read the history <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
+                    <span className="text-dim">Today: {today}</span>
+                  </p>
+                </div>
+                {image && (
+                  <div className="max-md:order-first">
+                    <Link href={`/africa/${c.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] overflow-hidden bg-ink-800">
+                      <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 416px, (min-width: 768px) 352px, 100vw" className="photo photo-zoom object-cover" />
+                    </Link>
+                    <p className="mt-3 text-[0.65rem] leading-relaxed text-dim">
+                      <span className="text-muted">{image.alt} </span>
+                      <ImageCredit image={image} />
+                    </p>
+                  </div>
+                )}
+              </Reveal>
+            );
+          })}
+        </ol>
+
         <section className="mt-28" aria-labelledby="ng-h">
           <SectionHeading
             id="ng-h"
@@ -124,11 +170,7 @@ export default function AfricaPage() {
               )
             }
           />
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {nigeria.map((e) => (
-              <EventCard key={e.slug} event={e} variant="compact" />
-            ))}
-          </div>
+          <DecadeLedger list={nigeria} />
         </section>
 
         <section className="mt-28" aria-labelledby="af-h">
@@ -145,11 +187,7 @@ export default function AfricaPage() {
               )
             }
           />
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {africa.map((e) => (
-              <EventCard key={e.slug} event={e} variant="compact" />
-            ))}
-          </div>
+          <DecadeLedger list={africa} />
           <p className="mt-10">
             <Link href="/timeline?region=africa" className="btn btn-ghost">
               Open these on the timeline <ArrowRight className="h-4 w-4" aria-hidden="true" />

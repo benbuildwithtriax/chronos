@@ -163,7 +163,17 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
     for (const e of filtered) map.set(e.year, [...(map.get(e.year) ?? []), e]);
     return [...map.entries()].sort((a, b) => a[0] - b[0]);
   }, [filtered]);
-  const selectClass = "border border-line-strong bg-ink-900 px-2.5 py-2 text-xs text-parchment focus-visible:border-gold";
+  // Controls are set as type on a rule, not as boxes: the pressed state is an underline and a change of colour.
+  const selectClass = "border-0 border-b border-line-strong bg-ink-900 py-1.5 pl-0 pr-6 font-serif text-base normal-case tracking-normal text-parchment focus-visible:border-gold";
+  const toggleClass = (on: boolean, tone: "gold" | "copper" = "gold") =>
+    `shrink-0 whitespace-nowrap border-b py-1.5 font-serif text-[1.05rem] transition-colors ${
+      on
+        ? tone === "gold"
+          ? "border-gold text-gold-bright"
+          : "border-copper text-copper-bright"
+        : `border-transparent text-parchment/80 ${tone === "gold" ? "hover:text-gold-bright" : "hover:text-copper-bright"}`
+    }`;
+  const countClass = "ml-1.5 font-sans text-[0.68rem] tabular-nums text-dim";
 
   return (
     <div className="container-page">
@@ -175,7 +185,7 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
           <div
             role="group"
             aria-labelledby="filter-label"
-            className="no-scrollbar -my-1 flex flex-1 gap-2 overflow-x-auto py-1"
+            className="no-scrollbar -my-1 flex flex-1 gap-x-6 overflow-x-auto py-1"
           >
             {categories.map((c) => {
               const on = active.has(c.slug);
@@ -185,16 +195,10 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(c.slug)}
-                  className={`shrink-0 whitespace-nowrap border px-3.5 py-2 text-xs transition-colors ${
-                    on
-                      ? "border-gold bg-gold text-ink-950"
-                      : "border-line text-parchment/85 hover:border-gold hover:text-gold-bright"
-                  }`}
+                  className={toggleClass(on)}
                 >
                   {c.label}
-                  <span className={`ml-2 tabular-nums ${on ? "text-ink-950/70" : "text-dim"}`}>
-                    {counts.get(c.slug) ?? 0}
-                  </span>
+                  <span className={countClass}>{counts.get(c.slug) ?? 0}</span>
                 </button>
               );
             })}
@@ -202,22 +206,16 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
               type="button"
               aria-pressed={nigeriaOnly}
               onClick={() => set({ nigeria: nigeriaOnly ? undefined : "1" })}
-              className={`shrink-0 whitespace-nowrap border px-3.5 py-2 text-xs transition-colors ${
-                nigeriaOnly
-                  ? "border-copper bg-copper text-ink-950"
-                  : "border-line text-parchment/85 hover:border-copper hover:text-copper-bright"
-              }`}
+              className={toggleClass(nigeriaOnly, "copper")}
             >
               Nigerian history
-              <span className={`ml-2 tabular-nums ${nigeriaOnly ? "text-ink-950/70" : "text-dim"}`}>{events.filter((e) => e.nigeria).length}</span>
+              <span className={countClass}>{events.filter((e) => e.nigeria).length}</span>
             </button>
             <button
               type="button"
               aria-pressed={majorOnly}
               onClick={() => set({ major: majorOnly ? undefined : "1" })}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border px-3.5 py-2 text-xs transition-colors ${
-                majorOnly ? "border-gold bg-gold text-ink-950" : "border-line text-parchment/85 hover:border-gold hover:text-gold-bright"
-              }`}
+              className={`inline-flex items-center gap-1.5 ${toggleClass(majorOnly)}`}
             >
               <Star className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" /> Landmarks only
             </button>
@@ -228,14 +226,14 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
             <label htmlFor="tl-q" className="sr-only">
               Search the timeline
             </label>
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-dim" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-dim" aria-hidden="true" />
             <input
               id="tl-q"
               type="search"
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Search the timeline"
-              className="w-full border border-line-strong bg-ink-900 py-2 pl-9 pr-3 text-xs text-parchment placeholder:text-dim focus-visible:border-gold"
+              className="w-full border-0 border-b border-line-strong bg-transparent py-1.5 pl-6 pr-2 font-serif text-base text-parchment placeholder:text-dim focus-visible:border-gold"
             />
           </div>
           <label className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.16em] text-dim">
@@ -271,13 +269,16 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
               value={jump}
               onChange={(e) => setJump(e.target.value.replace(/\D/g, ""))}
               placeholder="1960"
-              className="w-16 border border-line-strong bg-ink-900 px-2.5 py-2 text-xs text-parchment placeholder:text-dim focus-visible:border-gold"
+              className="w-14 border-0 border-b border-line-strong bg-transparent py-1.5 font-serif text-base tabular-nums text-parchment placeholder:text-dim focus-visible:border-gold"
             />
-            <button type="submit" className="border border-line-strong px-3 py-2 text-xs text-parchment hover:border-gold hover:text-gold-bright">
+            <button type="submit" className="border-b border-transparent py-1.5 text-[0.68rem] uppercase tracking-[0.16em] text-gold hover:border-gold hover:text-gold-bright">
               Go
             </button>
           </form>
-          <div role="group" aria-label="Zoom level" className="ml-auto flex border border-line-strong">
+          <div role="group" aria-label="Zoom level" className="ml-auto flex items-baseline gap-x-5">
+            <span className="text-[0.68rem] uppercase tracking-[0.16em] text-dim" aria-hidden="true">
+              Zoom
+            </span>
             {ZOOMS.map((z) => (
               <button
                 key={z.slug}
@@ -285,7 +286,7 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
                 aria-pressed={zoom === z.slug}
                 title={z.hint}
                 onClick={() => set({ zoom: z.slug === "decade" ? undefined : z.slug })}
-                className={`px-3 py-2 text-xs transition-colors ${zoom === z.slug ? "bg-gold text-ink-950" : "text-parchment/85 hover:text-gold-bright"}`}
+                className={toggleClass(zoom === z.slug)}
               >
                 {z.label}
               </button>
@@ -359,8 +360,8 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
       {zoom !== "century" && (
       <div className="mt-10" data-testid={`tl-view-${zoom}`}>
         {(zoom === "year" ? byYear : groups).map(([decade, list]) => (
-          <section key={decade} id={`d${decade}`} aria-labelledby={`d${decade}-h`} className="relative grid gap-x-10 md:grid-cols-[9rem_minmax(0,1fr)]">
-            <div className="md:sticky md:top-56 md:self-start md:pb-10">
+          <section key={decade} id={`d${decade}`} aria-labelledby={`d${decade}-h`} className="relative grid gap-x-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
+            <div className="lg:sticky lg:top-56 lg:self-start lg:pb-10">
               <h2 id={`d${decade}-h`} className="display text-5xl text-gold md:text-6xl">
                 {zoom === "year" ? decade : `${decade}s`}
               </h2>
@@ -371,9 +372,9 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
                 {zoom === "year" ? "The world this year" : "Enter the decade"}
               </Link>
             </div>
-            <ol className="relative mb-16 mt-6 border-l border-line-strong md:mt-3">
+            <ol className={`relative mb-16 mt-6 border-l border-line-strong lg:mt-3 ${zoom === "decade" ? "sm:ml-16" : ""}`}>
               <AnimatePresence initial={false} mode="popLayout">
-                {list.map((e) => (
+                {list.map((e, i) => (
                   <motion.li
                     key={e.slug}
                     id={`e-${e.slug}`}
@@ -390,7 +391,13 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
                       }`}
                       aria-hidden="true"
                     />
-                    <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:items-start">
+                    {/* In the decade view each year is written once, in the margin beside its first event. */}
+                    {zoom === "decade" && (i === 0 || list[i - 1].year !== e.year) && (
+                      <span className="absolute -left-16 top-0 hidden w-12 text-right font-serif text-xl tabular-nums text-muted sm:block" aria-hidden="true">
+                        {e.year}
+                      </span>
+                    )}
+                    <div className={`grid gap-x-8 gap-y-5 sm:items-start ${e.landmark ? "sm:grid-cols-[minmax(0,1fr)_16rem]" : "sm:grid-cols-[minmax(0,1fr)_8.5rem]"}`}>
                       <div>
                         <p className="flex flex-wrap items-center gap-x-3 text-xs uppercase tracking-[0.18em] text-gold">
                           {e.date}
@@ -400,7 +407,7 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
                             </span>
                           )}
                         </p>
-                        <h3 className="mt-1.5 font-serif text-2xl leading-tight text-parchment md:text-3xl">
+                        <h3 className={`mt-1.5 font-serif leading-tight text-parchment ${e.landmark ? "text-3xl md:text-4xl" : "text-2xl"}`}>
                           <Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 group-hover:text-gold-bright">
                             {e.title}
                           </Link>
@@ -419,8 +426,8 @@ export function TimelineExplorer({ events, categories, regions }: Props) {
                         </p>
                       </div>
                       {e.image && (
-                        <div className="relative hidden aspect-[4/3] overflow-hidden bg-ink-800 sm:block">
-                          <Image src={e.image.src} alt={e.image.alt} fill sizes="176px" className="photo photo-zoom object-cover" />
+                        <div className={`relative hidden overflow-hidden bg-ink-800 sm:block ${e.landmark ? "aspect-[3/2]" : "aspect-[4/3]"}`}>
+                          <Image src={e.image.src} alt={e.image.alt} fill sizes={e.landmark ? "256px" : "136px"} className="photo photo-zoom object-cover" />
                         </div>
                       )}
                     </div>

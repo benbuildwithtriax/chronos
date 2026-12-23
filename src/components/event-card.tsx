@@ -33,7 +33,7 @@ export function EventCard({
     return (
       <Link
         href={`/events/${event.slug}`}
-        className="group flex items-baseline gap-5 border-b border-line py-4 transition-colors hover:border-line-strong"
+        className="group flex break-inside-avoid items-baseline gap-5 border-b border-line py-4 transition-colors hover:border-line-strong"
       >
         <span className="w-14 shrink-0 font-serif text-xl text-gold">{event.date.slice(0, 4)}</span>
         <span className="flex-1">
