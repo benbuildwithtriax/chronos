@@ -98,5 +98,18 @@ const graph = buildGraph();
 const ids = new Set(graph.nodes.map((n) => n.id));
 for (const e of graph.edges) if (!ids.has(e.a) || !ids.has(e.b) || !e.reasons.length) bad(`connections: bad edge ${e.a} – ${e.b}`);
 console.log(`atlas: ${Object.keys(eventPlaces).length} events placed, ${Object.keys(unplacedEvents).length} listed beside the map; connections: ${graph.nodes.length} entries, ${graph.edges.length} links`);
+// Compare: every written date in the era surveys must be readable as years, and every offered period must have a profile.
+import { allCompareParams, compareProfile, parseSpan } from "../src/lib/compare";
+for (const era of eras) {
+  if (!parseSpan(era.range)) bad(`compare: cannot read the range of era ${era.slug}: "${era.range}"`);
+  for (const h of era.highlights) if (!parseSpan(h.when)) bad(`compare: cannot read the date "${h.when}" (${era.slug}: ${h.title})`);
+}
+const compared = allCompareParams();
+for (const p of compared) {
+  const profile = compareProfile(p.kind, p.id);
+  if (!profile) bad(`compare: no profile for ${p.kind}/${p.id}`);
+  else if (!profile.sections.some((x) => x.lines.length)) bad(`compare: ${p.kind}/${p.id} is empty`);
+}
+console.log(`compare: ${compared.length} periods`);
 console.log(problems.length ? problems.join("\n") : "No integrity problems.");
 process.exit(problems.length ? 1 : 0);

@@ -35,6 +35,7 @@ export const primaryNav = [
 
 export const secondaryNav = [
   { href: "/on-this-day", label: "On This Day" },
+  { href: "/compare", label: "Compare" },
   { href: "/journeys", label: "Journeys" },
   { href: "/everyday-life", label: "Everyday Life" },
   { href: "/eras", label: "Eras" },

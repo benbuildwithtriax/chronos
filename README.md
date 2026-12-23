@@ -33,6 +33,7 @@ so canonical URLs, the sitemap and Open Graph tags point at it.
 | `/timeline`, `/events/[slug]` | World Events Timeline with theme, region, decade and text filters, year jump and three zoom levels, all kept in the URL; one page per event |
 | `/atlas` | The Atlas: events marked where they happened, filled in year by year (view, year, theme and place kept in the URL), and African states on a map with a band showing which existed together |
 | `/connections` | The connections engine: any entry at the centre with what came before and after it, a remembered path, and the shortest stated route between two entries |
+| `/compare` | Two years, two decades or two centuries side by side, section by section; the mode and both choices live in the URL |
 | `/africa`, `/africa/[slug]` | Africa through time: fourteen kingdoms, empires and histories before 1900, with the states map |
 | `/everyday-life`, `/everyday-life/[slug]` | What ordinary days were like, with fact kept apart from the general picture |
 | `/journeys`, `/journeys/[slug]` | Curated pathways through connected events, each step with its stated reason |
@@ -71,6 +72,10 @@ field are in [`src/lib/types.ts`](src/lib/types.ts); pages read content only thr
 - **Connections** are not authored separately. [`src/lib/connections.ts`](src/lib/connections.ts) gathers the links that already
   exist (related events, people, journey steps with their stated reasons, gallery ties) into one graph, so adding a `related`
   slug or a journey step is all it takes.
+- **Compare** writes nothing new either. [`src/lib/compare.ts`](src/lib/compare.ts) turns a year, a decade or a century into one
+  profile shape from entries that already exist, and `/data/compare/[kind]/[id]` serves each as a static file so the page
+  fetches only the two it needs. Centuries before 1900 are assembled from the era surveys and the Africa gallery and say so.
+  `npm run check:content` fails if a written date in an era survey cannot be read as years.
 
 ### Integrity labels
 

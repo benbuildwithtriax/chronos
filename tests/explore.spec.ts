@@ -158,3 +158,53 @@ test.describe("lives and years", () => {
     await expect(page.getByTestId("atlas-panel").getByRole("heading", { name: "Berlin, Germany" })).toBeVisible();
   });
 });
+
+test.describe("compare", () => {
+  test("sets two years side by side and keeps the choice in the address", async ({ page }) => {
+    const errors = watchErrors(page);
+    await open(page, "/compare");
+    await expect(page.getByTestId("compare-summary-a")).toContainText("1960");
+    await expect(page.getByTestId("compare-summary-b")).toContainText("2020");
+    await expect(page.getByTestId("compare-distance")).toContainText("60 years apart");
+    expect(await page.getByTestId("compare-section").count()).toBeGreaterThan(5);
+
+    await page.getByTestId("compare-b").selectOption("1994");
+    await expect(page).toHaveURL(/mode=years&a=1960&b=1994/);
+    await expect(page.getByTestId("compare-distance")).toContainText("34 years apart");
+    await page.getByTestId("compare-swap").click();
+    await expect(page.getByTestId("compare-summary-a")).toContainText("1994");
+    await page.reload();
+    await expect(page.getByTestId("compare-summary-a")).toContainText("1994");
+    await expect(page.getByTestId("compare-summary-b")).toContainText("1960");
+    expect(errors).toEqual([]);
+  });
+
+  test("compares decades and centuries, and says when the record is thin", async ({ page }) => {
+    await open(page, "/compare");
+    await page.getByTestId("compare-mode-decades").click();
+    await expect(page).toHaveURL(/mode=decades/);
+    await expect(page.getByTestId("compare-summary-a")).toContainText("1960s");
+    await expect(page.getByTestId("compare-summary-b")).toContainText("2010s");
+    await expect(page.getByRole("heading", { name: "Nigeria", exact: true })).toBeVisible();
+
+    await open(page, "/compare?mode=centuries&a=14&b=20");
+    await expect(page.getByTestId("compare-summary-a")).toContainText("14th century");
+    await expect(page.getByTestId("compare-summary-a")).toContainText("year-by-year record begins in 1900");
+    await expect(page.getByTestId("compare-summary-b")).not.toContainText("year-by-year record");
+    await expect(page.getByTestId("compare").getByRole("link", { name: "Mali Empire" })).toBeVisible();
+    await expect(page.getByTestId("compare-distance")).toContainText("6 centuries apart");
+  });
+
+  test("an unknown choice falls back to the default and a failed load can be retried", async ({ page }) => {
+    await open(page, "/compare?mode=years&a=1066&b=banana");
+    await expect(page.getByTestId("compare-summary-a")).toContainText("1960");
+
+    let block = true;
+    await page.route("**/data/compare/years/1975", (route) => (block ? route.abort() : route.continue()));
+    await page.getByTestId("compare-a").selectOption("1975");
+    await expect(page.getByTestId("compare-error")).toBeVisible();
+    block = false;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.getByTestId("compare-summary-a")).toContainText("1975");
+  });
+});

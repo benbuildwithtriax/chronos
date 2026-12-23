@@ -8,6 +8,7 @@ const ROUTES = [
   "/timeline",
   "/atlas",
   "/connections",
+  "/compare",
   "/events/nigerian-independence",
   "/events/nigerian-oil-boom",
   "/technology",

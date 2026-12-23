@@ -140,6 +140,12 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
           </Enter>
           <Enter delay={0.2} className="mt-9">
             <ShareBar title={`The world in ${year} — CHRONOS`} text={`This is the world I was born into: ${year}.`} />
+            <Link
+              href={`/compare?mode=years&a=${year}&b=${year === site.lastYear ? site.firstYear : site.lastYear}`}
+              className="link-gold mt-5 inline-block text-sm"
+            >
+              Compare {year} with another year
+            </Link>
           </Enter>
           {hero && (
             <p className="mt-10 max-w-3xl text-[0.7rem] leading-relaxed text-parchment/60">

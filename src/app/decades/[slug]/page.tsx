@@ -230,6 +230,12 @@ export default async function DecadePage({ params }: PageProps<"/decades/[slug]"
                 </li>
               ))}
             </ul>
+            <Link
+              href={`/compare?mode=decades&a=${decade.slug}&b=${next?.slug ?? previous?.slug ?? decade.slug}`}
+              className="link-gold mt-6 inline-block text-sm"
+            >
+              Compare the {decade.slug} with another decade
+            </Link>
           </Enter>
           {hero && (
             <p className="mt-10 max-w-3xl text-[0.7rem] leading-relaxed text-parchment/60">
