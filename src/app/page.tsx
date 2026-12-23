@@ -1,9 +1,7 @@
 import { ArrowRight, FlaskConical } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Backdrop, ImageCredit } from "@/components/archive-figure";
-import { DecadeTile } from "@/components/decade-tile";
+import { ArchiveFigure, Backdrop, ImageCredit } from "@/components/archive-figure";
 import { EventCard } from "@/components/event-card";
 import { JsonLd } from "@/components/json-ld";
 import { Enter, Reveal } from "@/components/motion";
@@ -40,19 +38,13 @@ const FEATURED = [
   "invention-of-the-world-wide-web",
 ];
 
-/** The earliest exhibit in a gallery that has a photograph, behind the tile. Decorative. */
-function TechBackdrop({ ids }: { ids: string[] }) {
-  const image = ids.map((id) => getImage(`tech:${id}`)).find(Boolean);
-  if (!image) return null;
-  return (
-    <>
-      <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="photo photo-zoom -z-20 object-cover opacity-45 transition-opacity duration-700 group-hover:opacity-65" />
-      <span className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/40" aria-hidden="true" />
-    </>
-  );
-}
+/** The decade the homepage opens on: the one the archive is built around. */
+const LEAD_DECADE = "1960s";
 
 export default function HomePage() {
+  const leadDecade = decades.find((d) => d.slug === LEAD_DECADE) ?? decades[0];
+  const leadImage = leadDecade && getImage(`decade:${leadDecade.slug}`);
+  const techImage = techCategories.flatMap((c) => c.items).map((item) => getImage(`tech:${item.id}`)).find(Boolean);
   const hero = getImage("home:hero");
   const headlines: Record<number, string> = {};
   for (const y of availableYears) {
@@ -139,15 +131,44 @@ export default function HomePage() {
             }
           />
         </Reveal>
-        <div className="no-scrollbar -mx-5 mt-12 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0" tabIndex={0} role="region" aria-label="Decades">
-          <ol className="flex w-max gap-4 lg:grid lg:w-auto lg:grid-cols-4">
-            {[...decades].reverse().map((d, i) => (
-              <li key={d.slug} className={`w-64 shrink-0 lg:w-auto ${i === 0 || i >= decades.length - 2 ? "lg:col-span-2" : ""}`}>
-                <DecadeTile decade={d} className="h-full" />
+        {/* One decade opened wide, then the whole century as an index you can read down. */}
+        {leadDecade && (
+          <div style={{ "--accent": decadeTheme(leadDecade.slug).accent } as CSSProperties}>
+          <Reveal className="mt-12 grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            {leadImage && <ArchiveFigure image={leadImage} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 55vw, 100vw" />}
+            <div className={leadImage ? "lg:pb-10" : "lg:col-span-2"}>
+              <p className="text-xs uppercase tracking-[0.18em] text-muted">
+                {leadDecade.startYear} – {leadDecade.startYear + 9}
+              </p>
+              <Link href={`/decades/${leadDecade.slug}`} className="group mt-2 block">
+                <span className="display block text-[5.5rem] leading-[0.85] text-accent sm:text-[8rem]">{leadDecade.slug}</span>
+                <span className="display mt-4 block text-balance text-4xl text-parchment transition-colors group-hover:text-accent md:text-5xl">{leadDecade.title}</span>
+              </Link>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-parchment/80">{leadDecade.tagline}</p>
+              <Link href={`/decades/${leadDecade.slug}`} className="group mt-7 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-accent">
+                Enter the {leadDecade.slug} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+          </div>
+        )}
+        <ol className="mt-14 gap-x-16 border-t border-line-strong md:columns-2" aria-label="Decades, from the 1900s to the present">
+          {decades.map((d) => {
+            const theme = decadeTheme(d.slug);
+            return (
+              <li key={d.slug} className="break-inside-avoid border-b border-line" style={{ "--accent": theme.accent } as CSSProperties}>
+                <Link href={`/decades/${d.slug}`} className="group grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-baseline gap-x-5 py-5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+                  <span className="display text-4xl text-accent sm:text-5xl">{d.slug}</span>
+                  <span>
+                    <span className="block font-serif text-2xl leading-tight text-parchment transition-colors group-hover:text-accent">{d.title}</span>
+                    <span className="mt-1 block text-xs uppercase tracking-[0.16em] text-dim">{theme.mood}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 self-center text-dim transition-transform group-hover:translate-x-1 group-hover:text-accent" aria-hidden="true" />
+                </Link>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       </section>
 
       {/* ── Today ── */}
@@ -260,34 +281,36 @@ export default function HomePage() {
             }
           />
         </Reveal>
-        <ol className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {techCategories.map((c, i) => (
-            <Reveal as="li" key={c.slug} delay={(i % 4) * 0.04} className={`bg-ink-900 ${i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
-              <Link href={`/technology/${c.slug}`} className="group relative isolate flex h-full min-h-[15rem] flex-col justify-between overflow-hidden p-6">
-                <TechBackdrop ids={c.items.map((item) => item.id)} />
-                <span className="flex items-baseline justify-between text-xs text-parchment/70">
-                  <span className="font-serif text-lg text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="tabular-nums">
-                    {c.items[0].year} → {c.items[c.items.length - 1].year}
-                  </span>
-                </span>
-                <span>
-                  <span className="display block text-3xl text-parchment group-hover:text-gold-bright">{c.name}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-parchment/75">
-                    {c.items[0].name} to {c.items[c.items.length - 1].name}
-                  </span>
-                </span>
-              </Link>
+        {/* A photograph of the first machine beside a ruled list of the seven galleries. */}
+        <div className={`mt-12 grid gap-x-16 gap-y-10 ${techImage ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}>
+          {techImage && (
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <ArchiveFigure image={techImage} aspect="aspect-[4/5]" sizes="(min-width: 1024px) 38vw, 100vw" />
             </Reveal>
-          ))}
-          <li className="hidden bg-ink-900 lg:block">
-            <Link href="/technology" className="group flex h-full min-h-[15rem] flex-col justify-end p-6 hover:bg-ink-850">
-              <span className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold">
-                All galleries <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </Link>
-          </li>
-        </ol>
+          )}
+          <ol className="border-t border-line-strong">
+            {techCategories.map((c, i) => {
+              const first = c.items[0];
+              const last = c.items[c.items.length - 1];
+              return (
+                <Reveal as="li" key={c.slug} delay={Math.min(i, 4) * 0.04} className="border-b border-line">
+                  <Link href={`/technology/${c.slug}`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-6 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline">
+                    <span className="font-serif text-xl tabular-nums text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span className="display block text-4xl text-parchment transition-colors group-hover:text-gold-bright md:text-5xl">{c.name}</span>
+                      <span className="mt-2 block leading-relaxed text-muted">
+                        {first.name} to {last.name}
+                      </span>
+                    </span>
+                    <span className="col-start-2 mt-2 text-xs uppercase tracking-[0.18em] tabular-nums text-dim sm:col-start-3 sm:mt-0">
+                      {first.year} → {last.year}
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ol>
+        </div>
       </section>
 
       {/* ── Everyday life ── */}

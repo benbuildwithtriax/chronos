@@ -56,7 +56,7 @@ export default function TechnologyPage() {
                   </h2>
                   <p className="mt-4 max-w-md text-lg leading-relaxed text-parchment/75">{c.tagline}</p>
                   <p className="mt-6 max-w-md border-l border-gold/40 pl-4 text-sm leading-relaxed text-muted">
-                    From the {first.name} of {first.year} to the {last.name} of {last.year}.
+                    {first.name}, {first.year}, to {last.name}, {last.year}.
                   </p>
                   <Link href={`/technology/${c.slug}`} className="group mt-7 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold hover:text-gold-bright">
                     Walk {c.items.length} generations
