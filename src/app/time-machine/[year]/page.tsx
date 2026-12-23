@@ -6,10 +6,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { Backdrop, ImageCredit } from "@/components/archive-figure";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EventCard } from "@/components/event-card";
+import { LifeLedger } from "@/components/life-ledger";
 import { Enter, Reveal } from "@/components/motion";
 import { ShareBar } from "@/components/share-bar";
 import { YearForm } from "@/components/year-form";
-import { allTechItems, eventsInYear, getDecade, getImage, getYear, lifeFeatures, techCategories } from "@/lib/content";
+import { allTechItems, eventsBetween, eventsInYear, getDecade, getImage, getYear, lifeFeatures, techCategories } from "@/lib/content";
 import { decadeSlugOf } from "@/lib/dates";
 import { decadeTheme } from "@/lib/decade-themes";
 import { site } from "@/lib/site";
@@ -89,7 +90,8 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
   const yearEvents = eventsInYear(year);
   const icon = "h-4 w-4";
 
-  const milestones = [10, 18, 30, 50]
+  const lifetime = eventsBetween(year, site.lastYear);
+  const milestones = [10, 18, 25, 40, 60]
     .map((age) => ({ age, year: year + age, headline: getYear(year + age)?.world[0] }))
     .filter((m): m is { age: number; year: number; headline: string } => Boolean(m.headline));
 
@@ -290,10 +292,10 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
                 Imagine growing up from {year}
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-                The leading entry in the archive for the years you would have turned ten, eighteen, thirty and fifty. Open any of them for the full year.
+                The leading entry in the archive for the years you would have turned ten, eighteen, twenty-five, forty and sixty. Open any of them for the full year.
               </p>
             </Reveal>
-            <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
               {milestones.map((m) => (
                 <li key={m.age} className="border-t border-accent/50 pt-5">
                   <Link href={`/time-machine/${m.year}`} className="group block">
@@ -306,6 +308,24 @@ export default async function YearPage({ params }: PageProps<"/time-machine/[yea
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+      )}
+
+      {lifetime.length > 1 && (
+        <section aria-labelledby="lifetime-h" className="container-page mt-20" data-testid="lifetime">
+          <Reveal>
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent">A life alongside history</p>
+            <h2 id="lifetime-h" className="display mt-3 text-4xl text-parchment md:text-5xl">
+              How old you were when it happened
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              Every event in the archive from {year} onward, {lifetime.length} of them, beside the age of someone born that year. Ages count whole
+              years, so yours may be one less if your birthday came later in the year.
+            </p>
+          </Reveal>
+          <div className="mt-10">
+            <LifeLedger birthYear={year} events={lifetime} />
           </div>
         </section>
       )}

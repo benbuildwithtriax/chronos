@@ -19,8 +19,11 @@ import {
   getImage,
   getPerson,
   getTechCategory,
+  getYear,
+  placeOfEvent,
   regionLabel,
 } from "@/lib/content";
+import { atlasHref } from "@/lib/atlas";
 import { decadeSlugOf, daySlug, formatDateRange, monthDayKey } from "@/lib/dates";
 import { absoluteUrl, site } from "@/lib/site";
 import type { HistoricalEvent } from "@/lib/types";
@@ -69,6 +72,19 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const tech = event.techCategory ? getTechCategory(event.techCategory) : undefined;
   const { previous, next } = adjacentEvents(slug);
   const dayKey = monthDayKey(event.date);
+  const place = placeOfEvent(slug);
+  const mapHref = atlasHref(slug);
+  // What else the year held, from the year collection: the same moment seen from elsewhere.
+  const entry = getYear(year);
+  const meanwhile = entry
+    ? [
+        { label: "Around the world", lines: entry.world.slice(0, 2) },
+        { label: year < 1914 ? "In the territories that became Nigeria" : "In Nigeria", lines: entry.nigeria.slice(0, 1) },
+        { label: "Across Africa", lines: entry.africa.slice(0, 1) },
+        { label: "In the laboratory and workshop", lines: entry.technology.slice(0, 1) },
+        { label: "On the radio", lines: entry.music.slice(0, 1) },
+      ].filter((g) => g.lines.length > 0)
+    : [];
 
   return (
     <article>
@@ -245,6 +261,20 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                   </Link>
                 </li>
               )}
+              {mapHref && place && (
+                <li>
+                  <Link href={mapHref} className="group block">
+                    <span className="block text-xs text-dim">The place</span>
+                    <span className="font-serif text-xl text-parchment group-hover:text-gold-bright">{place.name.split(",")[0]} on the Atlas</span>
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link href={`/connections?at=event:${slug}`} className="group block">
+                  <span className="block text-xs text-dim">The web around it</span>
+                  <span className="font-serif text-xl text-parchment group-hover:text-gold-bright">What led here, and what followed</span>
+                </Link>
+              </li>
               {tech && (
                 <li>
                   <Link href={`/technology/${tech.slug}`} className="group block">
@@ -289,6 +319,34 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </div>
         </aside>
       </div>
+
+      {meanwhile.length > 0 && (
+        <section aria-labelledby="meanwhile" className="mt-24 border-y border-line bg-ink-950/60 py-16" data-testid="meanwhile">
+          <div className="container-page">
+            <p className="eyebrow">The same year, elsewhere</p>
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
+              <h2 id="meanwhile" className="display text-4xl text-parchment md:text-5xl">
+                Meanwhile, in {year}
+              </h2>
+              <Link href={`/time-machine/${year}`} className="link-gold text-sm">
+                The whole of {year}
+              </Link>
+            </div>
+            <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {meanwhile.map((group) => (
+                <div key={group.label} className="border-t border-line-strong pt-4">
+                  <dt className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-copper-bright">{group.label}</dt>
+                  {group.lines.map((line) => (
+                    <dd key={line} className="mt-3 font-serif text-xl leading-snug text-parchment/90">
+                      {line}
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related" className="container-page mt-24">

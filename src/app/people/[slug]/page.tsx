@@ -3,12 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveFigure } from "@/components/archive-figure";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ArrowRight } from "lucide-react";
 import { EventCard } from "@/components/event-card";
+import { LifeLedger } from "@/components/life-ledger";
 import { JsonLd } from "@/components/json-ld";
 import { Enter, Reveal } from "@/components/motion";
 import { References } from "@/components/references";
-import { eventsForPerson, getDecade, getImage, getPerson, people, regionLabel } from "@/lib/content";
-import { daySlug, formatDate, monthDayKey } from "@/lib/dates";
+import { eventsBetween, eventsForPerson, getDecade, getImage, getPerson, isLandmark, people, regionLabel } from "@/lib/content";
+import { daySlug, formatDate, monthDayKey, parseDate } from "@/lib/dates";
+import { site } from "@/lib/site";
 import { decadeTheme } from "@/lib/decade-themes";
 import { absoluteUrl } from "@/lib/site";
 
@@ -48,6 +51,12 @@ export default async function PersonPage({ params }: PageProps<"/people/[slug]">
   const linkedEvents = eventsForPerson(slug);
   const linkedDecades = person.decades.map(getDecade).filter((d) => d !== undefined);
   const birthKey = person.birthDate ? monthDayKey(person.birthDate) : undefined;
+  // The archive's landmark events that fell within this life, with the ones the person is tied to.
+  const birthYear = person.birthDate ? parseDate(person.birthDate).year : undefined;
+  const lastYear = person.deathDate ? parseDate(person.deathDate).year : site.lastYear;
+  const linkedSlugs = new Set(linkedEvents.map((e) => e.slug));
+  const lifetime = birthYear ? eventsBetween(birthYear, lastYear).filter((e) => linkedSlugs.has(e.slug) || isLandmark(e.slug)) : [];
+  const surname = person.name.split(" ").slice(-1)[0];
   const others = people.filter((p) => p.slug !== slug && p.region === person.region).slice(0, 4);
 
   return (
@@ -159,6 +168,28 @@ export default async function PersonPage({ params }: PageProps<"/people/[slug]">
             {linkedEvents.slice(0, 6).map((e) => (
               <EventCard key={e.slug} event={e} />
             ))}
+          </div>
+        </section>
+      )}
+
+      {birthYear && lifetime.length > 2 && (
+        <section aria-labelledby="lifetime-h" className="mt-24 border-y border-line bg-ink-950/60 py-16 md:py-20" data-testid="lifetime">
+          <div className="container-page">
+            <p className="eyebrow">The world in one lifetime</p>
+            <h2 id="lifetime-h" className="display mt-3 max-w-3xl text-balance text-4xl text-parchment md:text-5xl">
+              What {surname} lived through
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              The turning points of {birthYear < site.firstYear ? site.firstYear : birthYear}–{person.deathDate ? lastYear : "today"} in the archive, with {person.name}’s age in
+              each year. Being alive at the time is not the same as taking part; the events the archive links to {surname} are marked.
+              {birthYear < site.firstYear ? ` The archive begins in ${site.firstYear}.` : ""}
+            </p>
+            <div className="mt-10">
+              <LifeLedger birthYear={birthYear} events={lifetime} marked={linkedSlugs} markLabel="Linked to this life" subject={person.name} />
+            </div>
+            <Link href={`/connections?at=person:${slug}`} className="btn btn-ghost mt-10">
+              See {surname}’s connections <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </section>
       )}
