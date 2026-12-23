@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { ArchiveFigure } from "@/components/archive-figure";
-import { DecadeTile } from "@/components/decade-tile";
+import { DecadeIndex } from "@/components/decade-index";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/motion";
 import { Pager } from "@/components/pager";
@@ -137,13 +137,7 @@ export default async function EraPage({ params }: PageProps<"/eras/[slug]">) {
           <h2 id="era-decades" className="display mt-3 text-4xl text-parchment md:text-5xl">
             Decade by decade
           </h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {eraDecades.map((d) => (
-              <li key={d.slug}>
-                <DecadeTile decade={d} className="h-full" />
-              </li>
-            ))}
-          </ul>
+          <DecadeIndex decades={eraDecades} label={`Decades of ${era.name}`} className="mt-10" />
         </section>
       )}
 

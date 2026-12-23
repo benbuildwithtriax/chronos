@@ -2,6 +2,7 @@ import { ArrowRight, FlaskConical } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArchiveFigure, Backdrop, ImageCredit } from "@/components/archive-figure";
+import { DecadeIndex } from "@/components/decade-index";
 import { EventCard } from "@/components/event-card";
 import { JsonLd } from "@/components/json-ld";
 import { Enter, Reveal } from "@/components/motion";
@@ -152,23 +153,7 @@ export default function HomePage() {
           </Reveal>
           </div>
         )}
-        <ol className="mt-14 gap-x-16 border-t border-line-strong md:columns-2" aria-label="Decades, from the 1900s to the present">
-          {decades.map((d) => {
-            const theme = decadeTheme(d.slug);
-            return (
-              <li key={d.slug} className="break-inside-avoid border-b border-line" style={{ "--accent": theme.accent } as CSSProperties}>
-                <Link href={`/decades/${d.slug}`} className="group grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-baseline gap-x-5 py-5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
-                  <span className="display text-4xl text-accent sm:text-5xl">{d.slug}</span>
-                  <span>
-                    <span className="block font-serif text-2xl leading-tight text-parchment transition-colors group-hover:text-accent">{d.title}</span>
-                    <span className="mt-1 block text-xs uppercase tracking-[0.16em] text-dim">{theme.mood}</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 self-center text-dim transition-transform group-hover:translate-x-1 group-hover:text-accent" aria-hidden="true" />
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
+        <DecadeIndex decades={decades} label="Decades, from the 1900s to the present" className="mt-14" />
       </section>
 
       {/* ── Today ── */}
