@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { primaryNav, secondaryNav } from "@/lib/site";
+import { primaryNav, secondaryNav, site } from "@/lib/site";
+import { QuickSearch } from "./quick-search";
 import { LogoMark, Wordmark } from "./logo";
 
 export function SiteHeader() {
@@ -66,7 +67,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 2xl:gap-8">
             {primaryNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -91,14 +92,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <Link
-            href="/search"
-            aria-label="Search the archive"
-            className="flex h-11 w-11 items-center justify-center text-parchment/80 transition-colors hover:text-gold-bright"
-            onClick={() => setOpen(false)}
-          >
-            <Search className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
-          </Link>
+          <QuickSearch minYear={site.firstYear} maxYear={site.lastYear} />
           <button
             ref={toggleRef}
             type="button"
